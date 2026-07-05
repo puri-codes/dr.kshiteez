@@ -2,7 +2,8 @@ import { query } from './db';
 
 export interface ContentSection {
   heading: string;
-  items: string[];
+  contentHtml?: string;
+  items?: string[];
   imageUrl?: string;
 }
 

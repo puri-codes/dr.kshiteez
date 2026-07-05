@@ -64,7 +64,11 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
         month: 'long',
         year: 'numeric',
       })
-    : 'Draft';
+    : new Date(post.createdAt).toLocaleDateString('en-US', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      });
 
   return (
     <div className="min-h-screen bg-white text-[#171717] font-sans selection:bg-[#1a36e8] selection:text-white overflow-x-hidden">
@@ -128,16 +132,18 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
                     <h2 className="text-2xl sm:text-3xl font-medium text-[#171717] tracking-tight border-b border-gray-100 pb-3">
                       {section.heading}
                     </h2>
-                    {section.items && section.items.length > 0 && (
-                      <ul className="space-y-4 text-gray-600 text-base leading-relaxed">
+                    {section.contentHtml ? (
+                      <div
+                        className="prose prose-lg max-w-none text-gray-600 prose-headings:text-[#171717] prose-a:text-[#1a36e8] prose-ul:list-disc prose-ol:list-decimal prose-ul:pl-6 prose-ol:pl-6 prose-li:my-1 prose-p:my-3"
+                        dangerouslySetInnerHTML={{ __html: section.contentHtml }}
+                      />
+                    ) : section.items && section.items.length > 0 ? (
+                      <div className="space-y-4 text-gray-600 text-base leading-relaxed">
                         {section.items.map((item, idx) => (
-                          <li key={idx} className="flex items-start gap-3">
-                            <span className="mt-2.5 h-2 w-2 rounded-full bg-[#1a36e8] flex-shrink-0" />
-                            <span>{item}</span>
-                          </li>
+                          <p key={idx}>{item}</p>
                         ))}
-                      </ul>
-                    )}
+                      </div>
+                    ) : null}
                     {section.imageUrl && (
                       <div className="my-8 overflow-hidden rounded-2xl border border-gray-100 bg-gray-50 shadow-sm">
                         <img
@@ -164,9 +170,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
                     <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 block">
                       Date
                     </span>
-                    <span className="text-sm font-semibold text-gray-700">
-                      {formattedDate}
-                    </span>
+                      <span className="text-sm font-semibold text-gray-700">{formattedDate}</span>
                   </div>
                   {post.category && (
                     <div>

@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 interface ContentSection {
   heading: string;
-  items: string[];
+  contentHtml: string;
   imageUrl?: string;
 }
 
@@ -32,6 +32,12 @@ interface BlogPost {
 
 type ImageFieldKey = 'imageUrl' | 'bannerImageUrl';
 
+const emptySection: ContentSection = {
+  heading: '',
+  contentHtml: '<p></p>',
+  imageUrl: '',
+};
+
 const emptyBlog: Omit<BlogPost, 'id'> = {
   title: '',
   slug: '',
@@ -57,6 +63,45 @@ function classNames(...classes: (string | undefined | false)[]) {
   return classes.filter(Boolean).join(' ');
 }
 
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function normalizeSection(section: Partial<ContentSection> & { items?: string[] }) {
+  if (section.contentHtml) {
+    return {
+      heading: section.heading || '',
+      contentHtml: section.contentHtml,
+      imageUrl: section.imageUrl || '',
+    };
+  }
+
+  const items = section.items || [];
+  return {
+    heading: section.heading || '',
+    contentHtml: items.length
+      ? items.map((item) => `<p>${escapeHtml(item)}</p>`).join('')
+      : '<p></p>',
+    imageUrl: section.imageUrl || '',
+  };
+}
+
+function syncSelectionWithEditor(editor: HTMLDivElement) {
+  editor.focus();
+  const selection = window.getSelection();
+  if (!selection || selection.rangeCount === 0) return null;
+
+  const range = selection.getRangeAt(0);
+  if (!editor.contains(range.commonAncestorContainer)) return null;
+
+  return range;
+}
+
 export const BlogAdminManager: React.FC = () => {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
@@ -66,11 +111,10 @@ export const BlogAdminManager: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const [uploadingField, setUploadingField] = useState<ImageFieldKey | null>(null);
   const [uploadingSectionIndex, setUploadingSectionIndex] = useState<number | null>(null);
-  const [previewSections, setPreviewSections] = useState<string[]>([]);
-
-  // Split keywords states
   const [primaryKeyword, setPrimaryKeyword] = useState('');
   const [secondaryKeywords, setSecondaryKeywords] = useState('');
+  const editorRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const editorHtmlCache = useRef<Record<number, string>>({});
 
   const selectedPost = useMemo(
     () => posts.find((post) => post.id === selectedId) ?? null,
@@ -78,7 +122,7 @@ export const BlogAdminManager: React.FC = () => {
   );
 
   useEffect(() => {
-    fetchPosts();
+    void fetchPosts();
   }, []);
 
   useEffect(() => {
@@ -90,7 +134,7 @@ export const BlogAdminManager: React.FC = () => {
         tags: selectedPost.tags,
         summary: selectedPost.summary,
         intro: selectedPost.intro,
-        contentSections: selectedPost.contentSections,
+        contentSections: selectedPost.contentSections.map((section) => normalizeSection(section)),
         imageUrl: selectedPost.imageUrl,
         bannerImageUrl: selectedPost.bannerImageUrl,
         readTime: selectedPost.readTime,
@@ -103,17 +147,15 @@ export const BlogAdminManager: React.FC = () => {
         canonicalUrl: selectedPost.canonicalUrl,
         metaRobots: selectedPost.metaRobots,
       });
-      setPreviewSections(selectedPost.contentSections.map((section) => section.heading));
 
-      // Load split keywords
       const keywordsList = selectedPost.seoKeywords.split(',').map((k) => k.trim()).filter(Boolean);
       setPrimaryKeyword(keywordsList[0] || '');
       setSecondaryKeywords(keywordsList.slice(1).join(', '));
     } else {
       setFormState(emptyBlog);
-      setPreviewSections([]);
       setPrimaryKeyword('');
       setSecondaryKeywords('');
+      editorRefs.current = [];
     }
   }, [selectedPost]);
 
@@ -135,14 +177,13 @@ export const BlogAdminManager: React.FC = () => {
     }
   };
 
-  const generateSlug = (text: string): string => {
-    return text
+  const generateSlug = (text: string): string =>
+    text
       .toLowerCase()
       .trim()
-      .replace(/[^\w\s-]/g, '')     // Remove non-alphanumeric (except spaces/hyphens)
-      .replace(/[\s_]+/g, '-')       // Replace spaces/underscores with hyphens
-      .replace(/-+/g, '-');          // Remove duplicate hyphens
-  };
+      .replace(/[^\w\s-]/g, '')
+      .replace(/[\s_]+/g, '-')
+      .replace(/-+/g, '-');
 
   const handleTitleChange = (title: string) => {
     setFormState((prev) => {
@@ -151,8 +192,7 @@ export const BlogAdminManager: React.FC = () => {
       return {
         ...prev,
         title,
-        // Auto fill slug, seoTitle, and canonicalUrl
-        slug: slug,
+        slug,
         seoTitle: title,
         canonicalUrl: `${origin}/blogs/${slug}`,
       };
@@ -175,7 +215,6 @@ export const BlogAdminManager: React.FC = () => {
     setFormState((prev) => ({
       ...prev,
       summary,
-      // Auto fill SEO description from summary
       seoDescription: summary,
     }));
   };
@@ -184,7 +223,6 @@ export const BlogAdminManager: React.FC = () => {
     setFormState((prev) => ({
       ...prev,
       isPublished: checked,
-      // Meta robots auto fill based on publication status
       metaRobots: checked ? 'index, follow' : 'noindex, nofollow',
     }));
   };
@@ -193,27 +231,50 @@ export const BlogAdminManager: React.FC = () => {
     setFormState((prev) => ({ ...prev, [key]: value }));
   };
 
-  const handleSectionChange = (index: number, field: 'heading' | 'items' | 'imageUrl', value: string) => {
+  const handleSectionChange = (index: number, field: keyof ContentSection, value: string) => {
     setFormState((prev) => {
       const sections = [...prev.contentSections];
-      if (!sections[index]) {
-        sections[index] = { heading: '', items: [], imageUrl: '' };
-      }
-      if (field === 'heading') {
-        sections[index].heading = value;
-      } else if (field === 'imageUrl') {
-        sections[index].imageUrl = value;
-      } else {
-        sections[index].items = value.split('\n').map((item) => item.trim()).filter(Boolean);
-      }
+      sections[index] = sections[index] || emptySection;
+      sections[index] = { ...sections[index], [field]: value };
       return { ...prev, contentSections: sections };
     });
+  };
+
+  const insertBlockHtml = (index: number, html: string) => {
+    const editor = editorRefs.current[index];
+    if (!editor) return;
+
+    editor.focus();
+    const selection = window.getSelection();
+    if (!selection || selection.rangeCount === 0 || !editor.contains(selection.anchorNode)) {
+      editor.insertAdjacentHTML('beforeend', html);
+      syncEditorToState(index);
+      return;
+    }
+
+    const range = selection.getRangeAt(0);
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    const fragment = template.content;
+    range.deleteContents();
+    range.insertNode(fragment);
+    editor.normalize();
+    syncEditorToState(index);
+  };
+
+  const syncEditorToState = (index: number) => {
+    const editor = editorRefs.current[index];
+    if (!editor) return;
+
+    const html = editor.innerHTML || '<p></p>';
+    editorHtmlCache.current[index] = html;
+    handleSectionChange(index, 'contentHtml', html);
   };
 
   const handleAddSection = () => {
     setFormState((prev) => ({
       ...prev,
-      contentSections: [...prev.contentSections, { heading: '', items: [], imageUrl: '' }],
+      contentSections: [...prev.contentSections, emptySection],
     }));
   };
 
@@ -222,6 +283,100 @@ export const BlogAdminManager: React.FC = () => {
       ...prev,
       contentSections: prev.contentSections.filter((_, idx) => idx !== index),
     }));
+  };
+
+  const insertEditorHtml = (index: number, html: string) => {
+    const editor = editorRefs.current[index];
+    if (!editor) return;
+
+    editor.focus();
+
+    const selection = window.getSelection();
+    if (selection && selection.rangeCount > 0) {
+      const range = selection.getRangeAt(0);
+      if (editor.contains(range.commonAncestorContainer)) {
+        range.deleteContents();
+        const template = document.createElement('template');
+        template.innerHTML = html;
+        range.insertNode(template.content);
+        editor.normalize();
+        syncEditorToState(index);
+        return;
+      }
+    }
+
+    editor.insertAdjacentHTML('beforeend', html);
+    syncEditorToState(index);
+  };
+
+  const execEditorCommand = (index: number, command: string, value?: string) => {
+    const editor = editorRefs.current[index];
+    if (!editor) return;
+
+    editor.focus();
+
+    const beforeHtml = editor.innerHTML;
+    const selection = window.getSelection();
+    const selectionIsInsideEditor = Boolean(
+      selection &&
+        selection.rangeCount > 0 &&
+        editor.contains(selection.anchorNode)
+    );
+
+    window.requestAnimationFrame(() => {
+      if (!selectionIsInsideEditor) {
+        const range = document.createRange();
+        const targetNode = editor.lastChild || editor;
+        range.selectNodeContents(targetNode);
+        range.collapse(false);
+
+        if (selection) {
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+      }
+
+      try {
+        if (command === 'insertUnorderedList') {
+          document.execCommand('insertUnorderedList', false, undefined);
+        } else if (command === 'insertOrderedList') {
+          document.execCommand('insertOrderedList', false, undefined);
+        } else if (command === 'formatBlock' && value === 'p') {
+          document.execCommand('formatBlock', false, '<p>');
+        } else {
+          document.execCommand(command, false, value);
+        }
+      } catch (error) {
+        console.warn('Rich text formatting command failed:', error);
+      }
+
+      window.setTimeout(() => {
+        editor.normalize();
+        if (!editor.innerHTML.trim()) {
+          editor.innerHTML = '<p></p>';
+        }
+
+        if (editor.innerHTML === beforeHtml) {
+          if (command === 'insertUnorderedList') {
+            insertEditorHtml(index, '<ul><li><br></li></ul>');
+          } else if (command === 'insertOrderedList') {
+            insertEditorHtml(index, '<ol><li><br></li></ol>');
+          } else if (command === 'formatBlock' && value === 'p') {
+            insertEditorHtml(index, '<p><br></p>');
+          }
+          return;
+        }
+
+        syncEditorToState(index);
+      }, 0);
+    });
+  };
+
+  const handleEditorPaste = (index: number, event: React.ClipboardEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    const text = event.clipboardData.getData('text/plain');
+    document.execCommand('insertText', false, text);
+    window.setTimeout(() => syncEditorToState(index), 0);
   };
 
   const handleSectionImageUpload = async (index: number, file: File) => {
@@ -250,13 +405,8 @@ export const BlogAdminManager: React.FC = () => {
     }
   };
 
-  const handleSelectPost = (id: string) => {
-    setSelectedId(id);
-  };
-
-  const handleNewPost = () => {
-    setSelectedId(null);
-  };
+  const handleSelectPost = (id: string) => setSelectedId(id);
+  const handleNewPost = () => setSelectedId(null);
 
   const handleImageUpload = async (field: ImageFieldKey, file: File) => {
     setError(null);
@@ -289,7 +439,6 @@ export const BlogAdminManager: React.FC = () => {
     setError(null);
 
     try {
-      // Re-compile split keywords
       const combinedKeywords = [
         primaryKeyword.trim(),
         ...secondaryKeywords.split(',').map((k) => k.trim()).filter(Boolean),
@@ -302,7 +451,7 @@ export const BlogAdminManager: React.FC = () => {
         metaRobots: formState.isPublished ? 'index, follow' : 'noindex, nofollow',
         contentSections: formState.contentSections.map((section) => ({
           heading: section.heading,
-          items: section.items.filter(Boolean),
+          contentHtml: section.contentHtml || '<p></p>',
           imageUrl: section.imageUrl || '',
         })),
       };
@@ -311,9 +460,7 @@ export const BlogAdminManager: React.FC = () => {
       const method = selectedId ? 'PUT' : 'POST';
       const response = await fetch(url, {
         method,
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
 
@@ -339,10 +486,7 @@ export const BlogAdminManager: React.FC = () => {
     setError(null);
 
     try {
-      const response = await fetch(`/api/admin/blogs/${selectedId}`, {
-        method: 'DELETE',
-      });
-
+      const response = await fetch(`/api/admin/blogs/${selectedId}`, { method: 'DELETE' });
       if (!response.ok) {
         throw new Error(await response.text());
       }
@@ -360,18 +504,14 @@ export const BlogAdminManager: React.FC = () => {
   };
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-[320px_1fr] gap-8">
+    <div className="grid grid-cols-1 gap-8 xl:grid-cols-[320px_1fr]">
       <div className="space-y-6 rounded-[2rem] border border-gray-200 bg-white p-6 shadow-sm">
         <div className="flex items-center justify-between gap-4">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#1a36e8]">Blog list</p>
             <h2 className="text-xl font-semibold text-[#0f172a]">Existing posts</h2>
           </div>
-          <button
-            type="button"
-            onClick={handleNewPost}
-            className="rounded-full bg-[#1a36e8] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#1226c7]"
-          >
+          <button type="button" onClick={handleNewPost} className="rounded-full bg-[#1a36e8] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#1226c7]">
             New Post
           </button>
         </div>
@@ -391,9 +531,7 @@ export const BlogAdminManager: React.FC = () => {
                 onClick={() => handleSelectPost(post.id)}
                 className={classNames(
                   'w-full rounded-3xl border px-4 py-4 text-left transition',
-                  selectedId === post.id
-                    ? 'border-[#1a36e8] bg-[#eff6ff]'
-                    : 'border-gray-200 bg-white hover:border-gray-300'
+                  selectedId === post.id ? 'border-[#1a36e8] bg-[#eff6ff]' : 'border-gray-200 bg-white hover:border-gray-300'
                 )}
               >
                 <p className="font-semibold text-[#111827]">{post.title}</p>
@@ -415,23 +553,13 @@ export const BlogAdminManager: React.FC = () => {
               <p className="text-sm font-semibold uppercase tracking-[0.24em] text-gray-500">Blog editor</p>
               <h2 className="text-2xl font-semibold text-[#111827]">{selectedId ? 'Edit post' : 'Create new post'}</h2>
             </div>
-            <div className="flex gap-3 flex-wrap">
+            <div className="flex flex-wrap gap-3">
               {selectedId && (
-                <button
-                  type="button"
-                  onClick={handleDelete}
-                  disabled={saving}
-                  className="rounded-full border border-red-200 bg-red-50 px-4 py-2 text-sm font-medium text-red-700 transition hover:bg-red-100 disabled:opacity-50"
-                >
+                <button type="button" onClick={handleDelete} disabled={saving} className="rounded-full border border-red-200 bg-red-50 px-4 py-2 text-sm font-medium text-red-700 transition hover:bg-red-100 disabled:opacity-50">
                   Delete
                 </button>
               )}
-              <button
-                type="button"
-                onClick={handleSave}
-                disabled={saving || uploadingField !== null}
-                className="rounded-full bg-[#1a36e8] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#1226c7] disabled:opacity-50"
-              >
+              <button type="button" onClick={handleSave} disabled={saving || uploadingField !== null} className="rounded-full bg-[#1a36e8] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#1226c7] disabled:opacity-50">
                 {saving ? 'Saving...' : 'Save post'}
               </button>
             </div>
@@ -440,40 +568,22 @@ export const BlogAdminManager: React.FC = () => {
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_1fr]">
             <label className="block">
               <span className="text-sm font-medium text-gray-700">Title</span>
-              <input
-                value={formState.title}
-                onChange={(e) => handleTitleChange(e.target.value)}
-                className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none"
-              />
+              <input value={formState.title} onChange={(e) => handleTitleChange(e.target.value)} className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none" />
             </label>
             <label className="block">
               <span className="text-sm font-medium text-gray-700">Slug</span>
-              <input
-                value={formState.slug}
-                onChange={(e) => handleSlugChange(e.target.value)}
-                className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none"
-                placeholder="post-title-url"
-              />
+              <input value={formState.slug} onChange={(e) => handleSlugChange(e.target.value)} className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none" placeholder="post-title-url" />
             </label>
           </div>
 
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_1fr]">
             <label className="block">
               <span className="text-sm font-medium text-gray-700">Category</span>
-              <input
-                value={formState.category}
-                onChange={(e) => handleChange('category', e.target.value)}
-                className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none"
-              />
+              <input value={formState.category} onChange={(e) => handleChange('category', e.target.value)} className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none" />
             </label>
             <label className="block">
               <span className="text-sm font-medium text-gray-700">Read time</span>
-              <input
-                value={formState.readTime}
-                onChange={(e) => handleChange('readTime', e.target.value)}
-                className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none"
-                placeholder="5 min read"
-              />
+              <input value={formState.readTime} onChange={(e) => handleChange('readTime', e.target.value)} className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none" placeholder="5 min read" />
             </label>
           </div>
 
@@ -481,24 +591,14 @@ export const BlogAdminManager: React.FC = () => {
             <label className="block">
               <span className="text-sm font-medium text-gray-700">Featured</span>
               <div className="mt-2 flex items-center gap-3">
-                <input
-                  type="checkbox"
-                  checked={formState.featured}
-                  onChange={(e) => handleChange('featured', e.target.checked)}
-                  className="h-5 w-5 rounded border-gray-300 text-[#1a36e8] focus:ring-[#1a36e8]"
-                />
+                <input type="checkbox" checked={formState.featured} onChange={(e) => handleChange('featured', e.target.checked)} className="h-5 w-5 rounded border-gray-300 text-[#1a36e8] focus:ring-[#1a36e8]" />
                 <span className="text-sm text-gray-600">Show on index page</span>
               </div>
             </label>
             <label className="block">
               <span className="text-sm font-medium text-gray-700">Published</span>
               <div className="mt-2 flex items-center gap-3">
-                <input
-                  type="checkbox"
-                  checked={formState.isPublished}
-                  onChange={(e) => handlePublishChange(e.target.checked)}
-                  className="h-5 w-5 rounded border-gray-300 text-[#1a36e8] focus:ring-[#1a36e8]"
-                />
+                <input type="checkbox" checked={formState.isPublished} onChange={(e) => handlePublishChange(e.target.checked)} className="h-5 w-5 rounded border-gray-300 text-[#1a36e8] focus:ring-[#1a36e8]" />
                 <span className="text-sm text-gray-600">Make this blog live</span>
               </div>
             </label>
@@ -506,197 +606,88 @@ export const BlogAdminManager: React.FC = () => {
 
           <label className="block">
             <span className="text-sm font-medium text-gray-700">Tags</span>
-            <input
-              value={formState.tags.join(', ')}
-              onChange={(e) => handleChange('tags', e.target.value.split(',').map((tag) => tag.trim()))}
-              className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none"
-              placeholder="orthopedics, recovery, sport"
-            />
+            <input value={formState.tags.join(', ')} onChange={(e) => handleChange('tags', e.target.value.split(',').map((tag) => tag.trim()))} className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none" placeholder="orthopedics, recovery, sport" />
           </label>
 
           <label className="block">
             <span className="text-sm font-medium text-gray-700">Summary</span>
-            <textarea
-              value={formState.summary}
-              onChange={(e) => handleSummaryChange(e.target.value)}
-              rows={3}
-              className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none"
-            />
+            <textarea value={formState.summary} onChange={(e) => handleSummaryChange(e.target.value)} rows={3} className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none" />
           </label>
 
           <label className="block">
             <span className="text-sm font-medium text-gray-700">Intro paragraph</span>
-            <textarea
-              value={formState.intro}
-              onChange={(e) => handleChange('intro', e.target.value)}
-              rows={4}
-              className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none"
-            />
+            <textarea value={formState.intro} onChange={(e) => handleChange('intro', e.target.value)} rows={4} className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none" />
           </label>
 
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_1fr]">
             <label className="block">
               <span className="text-sm font-medium text-gray-700">Banner image URL</span>
-              <input
-                value={formState.bannerImageUrl}
-                onChange={(e) => handleChange('bannerImageUrl', e.target.value)}
-                className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none"
-                placeholder="/images/blog-banner.jpg"
-              />
+              <input value={formState.bannerImageUrl} onChange={(e) => handleChange('bannerImageUrl', e.target.value)} className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none" placeholder="/images/blog-banner.jpg" />
               <div className="mt-3 space-y-2">
-                <input
-                  type="file"
-                  accept="image/jpeg,image/png"
-                  onChange={(event) => {
-                    const file = event.target.files?.[0];
-                    if (file) {
-                      void handleImageUpload('bannerImageUrl', file);
-                      event.target.value = '';
-                    }
-                  }}
-                  disabled={saving || uploadingField === 'bannerImageUrl'}
-                  className="block w-full text-sm text-gray-600 file:mr-4 file:rounded-full file:border-0 file:bg-[#1a36e8] file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-[#1226c7] disabled:opacity-50"
-                />
-                <p className="text-xs leading-relaxed text-gray-500">
-                  Upload from device or paste a URL. JPEG and PNG uploads are compressed before Neon storage.
-                </p>
-                {formState.bannerImageUrl && (
-                  <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
-                    <img src={formState.bannerImageUrl} alt="Banner preview" className="h-40 w-full object-cover" />
-                  </div>
-                )}
+                <input type="file" accept="image/jpeg,image/png" onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  if (file) {
+                    void handleImageUpload('bannerImageUrl', file);
+                    event.target.value = '';
+                  }
+                }} disabled={saving || uploadingField === 'bannerImageUrl'} className="block w-full text-sm text-gray-600 file:mr-4 file:rounded-full file:border-0 file:bg-[#1a36e8] file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-[#1226c7] disabled:opacity-50" />
+                {formState.bannerImageUrl && <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white"><img src={formState.bannerImageUrl} alt="Banner preview" className="h-40 w-full object-cover" /></div>}
               </div>
             </label>
             <label className="block">
               <span className="text-sm font-medium text-gray-700">Card image URL</span>
-              <input
-                value={formState.imageUrl}
-                onChange={(e) => handleChange('imageUrl', e.target.value)}
-                className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none"
-                placeholder="/images/blog.jpg"
-              />
+              <input value={formState.imageUrl} onChange={(e) => handleChange('imageUrl', e.target.value)} className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none" placeholder="/images/blog.jpg" />
               <div className="mt-3 space-y-2">
-                <input
-                  type="file"
-                  accept="image/jpeg,image/png"
-                  onChange={(event) => {
-                    const file = event.target.files?.[0];
-                    if (file) {
-                      void handleImageUpload('imageUrl', file);
-                      event.target.value = '';
-                    }
-                  }}
-                  disabled={saving || uploadingField === 'imageUrl'}
-                  className="block w-full text-sm text-gray-600 file:mr-4 file:rounded-full file:border-0 file:bg-[#1a36e8] file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-[#1226c7] disabled:opacity-50"
-                />
-                <p className="text-xs leading-relaxed text-gray-500">
-                  Upload from device or paste a URL. JPEG and PNG uploads are compressed before Neon storage.
-                </p>
-                {formState.imageUrl && (
-                  <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
-                    <img src={formState.imageUrl} alt="Card preview" className="h-40 w-full object-cover" />
-                  </div>
-                )}
+                <input type="file" accept="image/jpeg,image/png" onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  if (file) {
+                    void handleImageUpload('imageUrl', file);
+                    event.target.value = '';
+                  }
+                }} disabled={saving || uploadingField === 'imageUrl'} className="block w-full text-sm text-gray-600 file:mr-4 file:rounded-full file:border-0 file:bg-[#1a36e8] file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-[#1226c7] disabled:opacity-50" />
+                {formState.imageUrl && <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white"><img src={formState.imageUrl} alt="Card preview" className="h-40 w-full object-cover" /></div>}
               </div>
             </label>
           </div>
 
           <label className="block">
             <span className="text-sm font-medium text-gray-700">Featured SEO title (Automated)</span>
-            <input
-              value={formState.seoTitle}
-              onChange={(e) => handleChange('seoTitle', e.target.value)}
-              className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none"
-              placeholder="Orthopedic blog title for search engines"
-            />
+            <input value={formState.seoTitle} onChange={(e) => handleChange('seoTitle', e.target.value)} className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none" placeholder="Orthopedic blog title for search engines" />
           </label>
 
           <label className="block">
             <span className="text-sm font-medium text-gray-700">SEO description (Automated)</span>
-            <textarea
-              value={formState.seoDescription}
-              onChange={(e) => handleChange('seoDescription', e.target.value)}
-              rows={3}
-              className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none"
-            />
+            <textarea value={formState.seoDescription} onChange={(e) => handleChange('seoDescription', e.target.value)} rows={3} className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none" />
           </label>
 
-          {/* Keywords section with user directions split into Primary and Secondary */}
-          <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_1fr] bg-blue-50/30 p-5 rounded-3xl border border-blue-100/50">
+          <div className="grid grid-cols-1 gap-4 rounded-3xl border border-blue-100/50 bg-blue-50/30 p-5 xl:grid-cols-[1fr_1fr]">
             <label className="block">
               <span className="text-sm font-semibold text-gray-700">Primary SEO Keyword</span>
-              <p className="text-xs text-gray-500 mt-1">Specify exactly one primary keyword target for this post (e.g. <i>knee pain</i>).</p>
-              <input
-                value={primaryKeyword}
-                onChange={(e) => setPrimaryKeyword(e.target.value)}
-                className="mt-2 w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none"
-                placeholder="Primary keyword"
-              />
+              <p className="mt-1 text-xs text-gray-500">Specify exactly one primary keyword target for this post.</p>
+              <input value={primaryKeyword} onChange={(e) => setPrimaryKeyword(e.target.value)} className="mt-2 w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none" placeholder="Primary keyword" />
             </label>
             <label className="block">
               <span className="text-sm font-semibold text-gray-700">Secondary SEO Keywords</span>
-              <p className="text-xs text-gray-500 mt-1">Add additional secondary keywords (comma-separated, no more than 4).</p>
-              <input
-                value={secondaryKeywords}
-                onChange={(e) => setSecondaryKeywords(e.target.value)}
-                className="mt-2 w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none"
-                placeholder="keyword 2, keyword 3, keyword 4"
-              />
+              <p className="mt-1 text-xs text-gray-500">Add additional secondary keywords (comma-separated, no more than 4).</p>
+              <input value={secondaryKeywords} onChange={(e) => setSecondaryKeywords(e.target.value)} className="mt-2 w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none" placeholder="keyword 2, keyword 3, keyword 4" />
             </label>
           </div>
 
           <label className="block">
             <span className="text-sm font-medium text-gray-700">Canonical URL (Automated)</span>
-            <input
-              value={formState.canonicalUrl}
-              onChange={(e) => handleChange('canonicalUrl', e.target.value)}
-              className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none"
-              placeholder="https://example.com/blog/post-title"
-            />
+            <input value={formState.canonicalUrl} onChange={(e) => handleChange('canonicalUrl', e.target.value)} className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none" placeholder="https://example.com/blog/post-title" />
           </label>
 
           <label className="block">
             <span className="text-sm font-medium text-gray-700">Meta Robots (Automated)</span>
-            <input
-              value={formState.isPublished ? 'index, follow' : 'noindex, nofollow'}
-              readOnly
-              className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-100 px-4 py-3 text-sm text-gray-500 outline-none cursor-not-allowed"
-            />
-            <p className="text-xs text-gray-500 mt-1.5">
-              Set dynamically based on publication status: <b>index, follow</b> for live posts, and <b>noindex, nofollow</b> for drafts.
-            </p>
+            <input value={formState.isPublished ? 'index, follow' : 'noindex, nofollow'} readOnly className="mt-2 w-full cursor-not-allowed rounded-3xl border border-gray-200 bg-gray-100 px-4 py-3 text-sm text-gray-500 outline-none" />
           </label>
-
-          <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_1fr]">
-            <label className="block">
-              <span className="text-sm font-medium text-gray-700">Preview sections</span>
-              <textarea
-                value={previewSections.join('\n')}
-                onChange={(e) => setPreviewSections(e.target.value.split('\n').map((item) => item.trim()).filter(Boolean))}
-                rows={3}
-                className="mt-2 w-full rounded-3xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none"
-                placeholder="Section headings, one per line"
-              />
-            </label>
-            <div className="rounded-3xl border border-gray-200 bg-[#f8fafc] p-4">
-              <p className="text-sm font-semibold text-gray-700">SEO preview</p>
-              <p className="mt-4 text-sm text-gray-500">Title</p>
-              <p className="mt-1 text-base font-semibold text-gray-900">{formState.seoTitle || formState.title || 'Blog title goes here'}</p>
-              <p className="mt-3 text-sm text-gray-500">{formState.seoDescription || formState.summary || 'SEO description goes here.'}</p>
-              <p className="mt-4 text-xs uppercase tracking-[0.2em] text-gray-400">
-                {[
-                  primaryKeyword.trim(),
-                  ...secondaryKeywords.split(',').map((k) => k.trim()).filter(Boolean),
-                ].filter(Boolean).join(', ') || 'SEO keywords'}
-              </p>
-            </div>
-          </div>
 
           <div className="grid grid-cols-1 gap-4">
             <div className="rounded-3xl border border-gray-200 bg-[#f8fafc] p-6 space-y-4">
               <div>
                 <h3 className="text-base font-semibold text-gray-900">Content section editor</h3>
-                <p className="text-sm text-gray-500 mt-1">Add dynamic sections with headings, items, and custom images.</p>
+                <p className="mt-1 text-sm text-gray-500">Use the toolbar to add richer formatting. Content is stored as editable HTML instead of forced bullets.</p>
               </div>
 
               {formState.contentSections.length === 0 ? (
@@ -708,82 +699,86 @@ export const BlogAdminManager: React.FC = () => {
                   {formState.contentSections.map((section, idx) => (
                     <div key={idx} className="relative space-y-4 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#1a36e8]">
-                          Section {idx + 1}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => handleRemoveSection(idx)}
-                          className="text-xs font-semibold text-red-600 hover:text-red-800 transition"
-                        >
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#1a36e8]">Section {idx + 1}</span>
+                        <button type="button" onClick={() => handleRemoveSection(idx)} className="text-xs font-semibold text-red-600 transition hover:text-red-800">
                           Remove Section
                         </button>
                       </div>
 
                       <label className="block">
                         <span className="text-sm font-medium text-gray-700">Section Heading</span>
-                        <input
-                          value={section.heading}
-                          onChange={(e) => handleSectionChange(idx, 'heading', e.target.value)}
-                          className="mt-2 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none"
-                          placeholder="Section heading"
-                        />
+                        <input value={section.heading} onChange={(e) => handleSectionChange(idx, 'heading', e.target.value)} className="mt-2 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none" placeholder="Section heading" />
                       </label>
 
-                      <label className="block">
-                        <span className="text-sm font-medium text-gray-700">Items (one per line)</span>
-                        <textarea
-                          value={section.items.join('\n')}
-                          onChange={(e) => handleSectionChange(idx, 'items', e.target.value)}
-                          rows={4}
-                          className="mt-2 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none"
-                          placeholder="Bullet text separated by new lines"
+                      <div className="block">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <span className="text-sm font-medium text-gray-700">Body content</span>
+                          <div className="flex flex-wrap gap-2">
+                            {[
+                              { command: 'bold', label: 'Bold' },
+                              { command: 'italic', label: 'Italic' },
+                              { command: 'underline', label: 'Underline' },
+                              { command: 'insertUnorderedList', label: 'Bullets' },
+                              { command: 'insertOrderedList', label: 'Numbered' },
+                              { command: 'formatBlock', value: 'p', label: 'Paragraph' },
+                              { command: 'removeFormat', label: 'Clear' },
+                            ].map(({ command, label, value }) => (
+                              <button
+                                key={command}
+                                type="button"
+                                onMouseDown={(event) => event.preventDefault()}
+                                onClick={() => execEditorCommand(idx, command, value)}
+                                className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs font-semibold text-gray-700 hover:border-[#1a36e8] hover:text-[#1a36e8]"
+                              >
+                                {label}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div
+                          ref={(node) => {
+                            editorRefs.current[idx] = node;
+                          }}
+                          contentEditable
+                          suppressContentEditableWarning
+                          onInput={(event) => {
+                            const html = (event.currentTarget as HTMLDivElement).innerHTML;
+                            editorHtmlCache.current[idx] = html;
+                          }}
+                          onBlur={() => syncEditorToState(idx)}
+                          onPaste={(event) => handleEditorPaste(idx, event)}
+                          className="prose prose-sm prose-slate mt-2 min-h-40 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 outline-none focus:border-[#1a36e8] prose-p:my-2 prose-ul:my-2 prose-ol:my-2 prose-li:my-1 prose-ul:list-disc prose-ol:list-decimal prose-ul:pl-6 prose-ol:pl-6 prose-li:marker:text-gray-500"
+                          role="textbox"
+                          aria-label={`Section ${idx + 1} content editor`}
+                          dangerouslySetInnerHTML={{ __html: section.contentHtml || '<p></p>' }}
                         />
-                      </label>
+                        <p className="mt-2 text-xs text-gray-500">
+                          Paste text here, then use the toolbar for formatting. This prevents everything turning into bullet rows.
+                        </p>
+                        <div className="mt-4 rounded-2xl border border-dashed border-gray-200 bg-white p-4">
+                          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-gray-400">Preview</p>
+                          <div
+                            className="prose prose-sm max-w-none text-gray-600 prose-headings:text-[#111827] prose-a:text-[#1a36e8] prose-p:my-2 prose-ul:my-2 prose-ol:my-2 prose-li:my-1 prose-ul:list-disc prose-ol:list-decimal prose-ul:pl-6 prose-ol:pl-6"
+                            dangerouslySetInnerHTML={{ __html: section.contentHtml || '<p></p>' }}
+                          />
+                        </div>
+                      </div>
 
                       <div className="border-t border-gray-100 pt-4">
                         <label className="block">
                           <span className="text-sm font-medium text-gray-700">Section Image URL (Optional)</span>
-                          <input
-                            value={section.imageUrl || ''}
-                            onChange={(e) => handleSectionChange(idx, 'imageUrl', e.target.value)}
-                            className="mt-2 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none"
-                            placeholder="/images/section-img.jpg"
-                          />
+                          <input value={section.imageUrl || ''} onChange={(e) => handleSectionChange(idx, 'imageUrl', e.target.value)} className="mt-2 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-[#1a36e8] focus:outline-none" placeholder="/images/section-img.jpg" />
                         </label>
-
                         <div className="mt-3 space-y-2">
-                          <input
-                            type="file"
-                            accept="image/jpeg,image/png"
-                            onChange={(event) => {
-                              const file = event.target.files?.[0];
-                              if (file) {
-                                void handleSectionImageUpload(idx, file);
-                                event.target.value = '';
-                              }
-                            }}
-                            disabled={saving || uploadingSectionIndex === idx}
-                            className="block w-full text-xs text-gray-600 file:mr-4 file:rounded-full file:border-0 file:bg-[#1a36e8]/10 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-[#1a36e8] hover:file:bg-[#1a36e8]/20 disabled:opacity-50"
-                          />
-                          <p className="text-xs text-gray-500">
-                            Upload a specific image to display right after this content section.
-                          </p>
-                          {section.imageUrl && (
-                            <div className="mt-3 relative max-w-xs overflow-hidden rounded-2xl border border-gray-200 bg-white">
-                              <img src={section.imageUrl} alt={`Section ${idx + 1} preview`} className="h-32 w-full object-cover" />
-                              <button
-                                type="button"
-                                onClick={() => handleSectionChange(idx, 'imageUrl', '')}
-                                className="absolute top-2 right-2 rounded-full bg-black/70 p-1 text-white hover:bg-black transition"
-                                title="Remove section image"
-                              >
-                                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                                </svg>
-                              </button>
-                            </div>
-                          )}
+                          <input type="file" accept="image/jpeg,image/png" onChange={(event) => {
+                            const file = event.target.files?.[0];
+                            if (file) {
+                              void handleSectionImageUpload(idx, file);
+                              event.target.value = '';
+                            }
+                          }} disabled={saving || uploadingSectionIndex === idx} className="block w-full text-xs text-gray-600 file:mr-4 file:rounded-full file:border-0 file:bg-[#1a36e8]/10 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-[#1a36e8] hover:file:bg-[#1a36e8]/20 disabled:opacity-50" />
+                          {section.imageUrl && <div className="mt-3 overflow-hidden rounded-2xl border border-gray-200 bg-white"><img src={section.imageUrl} alt={`Section ${idx + 1} preview`} className="h-32 w-full object-cover" /></div>}
                         </div>
                       </div>
                     </div>
@@ -791,16 +786,8 @@ export const BlogAdminManager: React.FC = () => {
                 </div>
               )}
 
-              {/* Add Section Button moved below the content editor sections */}
               <div className="flex justify-center pt-4">
-                <button
-                  type="button"
-                  onClick={handleAddSection}
-                  className="group rounded-full bg-[#1a36e8] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#1226c7] shadow-sm flex items-center gap-2 hover:scale-[1.03] active:scale-[0.98]"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                  </svg>
+                <button type="button" onClick={handleAddSection} className="group flex items-center gap-2 rounded-full bg-[#1a36e8] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:scale-[1.03] hover:bg-[#1226c7] active:scale-[0.98]">
                   <span>Add Section</span>
                 </button>
               </div>

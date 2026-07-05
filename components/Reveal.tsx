@@ -32,7 +32,7 @@ export const Reveal: React.FC<RevealProps> = ({
   const style: React.CSSProperties = {
     opacity: isVisible ? 1 : 0,
     transform: isVisible ? 'translate(0)' : getTransform(),
-    transition: `opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)`,
+    transition: `opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)`,
     transitionDelay: `${delay}ms`,
     willChange: 'opacity, transform',
   };

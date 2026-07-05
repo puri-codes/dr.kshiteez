@@ -4,6 +4,7 @@ import { Navbar } from '../../components/Navbar';
 import { BlogHero } from '../../components/BlogHero';
 import { Reveal } from '../../components/Reveal';
 import { ParallaxImage } from '../../components/ParallaxImage';
+import { Footer } from '../../components/Footer';
 import { getFeaturedBlogPosts, getPublishedBlogPosts } from '../../lib/blog';
 import Link from 'next/link';
 
@@ -281,6 +282,7 @@ export default async function BlogsPage() {
           </div>
         </section>
       </main>
+      <Footer />
     </div>
   );
 }

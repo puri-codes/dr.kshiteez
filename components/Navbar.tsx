@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 
 const Menu = ({ size = 24 }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -43,11 +44,15 @@ export const Navbar: React.FC = () => {
     >
       <div className="bg-white/80 backdrop-blur-md border border-gray-100 shadow-sm rounded-full px-6 py-3 flex items-center justify-between">
         {/* Logo */}
-        <a href="/#home" className="flex-shrink-0">
-          <img 
-            src="/images/kshiteez.png" 
-            alt="Sapir Logo" 
-            className="h-6 w-auto"
+        <a href="/#home" className="flex flex-shrink-0 items-center">
+          <Image
+            src="/images/kshiteez.png"
+            alt="Dr. Kshiteez Puri logo"
+            width={132}
+            height={40}
+            priority
+            sizes="(max-width: 768px) 110px, 132px"
+            className="h-8 w-auto object-contain"
           />
         </a>
 
