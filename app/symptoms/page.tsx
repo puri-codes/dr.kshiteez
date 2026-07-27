@@ -13,6 +13,9 @@ export const metadata: Metadata = {
     title: 'Orthopedic Symptoms Guide | Dr. Kshiteez Puri Nepal',
     description: 'Comprehensive guide to orthopedic symptoms and when to seek medical care.',
   },
+  alternates: {
+    canonical: 'https://kshiteezpuri.com.np/symptoms',
+  },
 };
 
 export default function SymptomsPage() {

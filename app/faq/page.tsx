@@ -12,6 +12,9 @@ export const metadata: Metadata = {
     title: 'FAQs — Orthopedic Surgery & Treatment | Dr. Kshiteez Puri Nepal',
     description: 'Expert answers to common orthopedic questions about surgery, treatment, recovery, and rehabilitation.',
   },
+  alternates: {
+    canonical: 'https://kshiteezpuri.com.np/faq',
+  },
 };
 
 const faqCategories = [

@@ -13,6 +13,9 @@ export const metadata: Metadata = {
     description:
       'Book an orthopedic consultation with Dr. Kshiteez Puri. Call +977 9866366061 for appointments.',
   },
+  alternates: {
+    canonical: 'https://kshiteezpuri.com.np/contact',
+  },
 };
 
 export default function ContactPage() {
@@ -60,7 +63,7 @@ export default function ContactPage() {
               </div>
               <h3 className="text-lg font-medium text-gray-900 mb-2">Location</h3>
               <p className="text-gray-600">
-                Bairiya (R.N.P-10), Chitwan, Nepal
+                Bharatpur 44200, Chitwan, Nepal
               </p>
             </div>
           </div>

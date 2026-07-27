@@ -90,7 +90,7 @@ export const metadata: Metadata = {
     url: 'https://kshiteezpuri.com.np',
     images: [
       {
-        url: '/images/kshiteez.png',
+        url: '/images/dr-kshiteez.png',
         width: 800,
         height: 400,
         alt: 'Dr. Kshiteez Puri — Orthopedic Surgeon Nepal',
@@ -102,15 +102,13 @@ export const metadata: Metadata = {
     title: 'Dr. Kshiteez Puri — Orthopedic Surgeon Nepal',
     description:
       'Orthopedic Surgeon in Nepal specializing in knee replacement, hip replacement, sports injury treatment, fracture care, and arthritis management.',
-    images: ['/images/kshiteez.png'],
+    images: ['/images/dr-kshiteez.png'],
     creator: '@kshiteez7',
   },
   verification: {
     google: 'YOUR_GOOGLE_VERIFICATION_CODE',
   },
-  alternates: {
-    canonical: 'https://kshiteezpuri.com.np',
-  },
+
   other: {
     'geo.region': 'NP-3',
     'geo.placename': 'Chitwan',
@@ -184,14 +182,14 @@ export default function RootLayout({
               '@id': 'https://kshiteezpuri.com.np/#organization',
               name: 'Dr. Kshiteez Puri — Orthopedic Surgeon',
               url: 'https://kshiteezpuri.com.np',
-              logo: 'https://kshiteezpuri.com.np/images/kshiteez.png',
-              image: 'https://kshiteezpuri.com.np/images/pic3.jpeg',
+              logo: 'https://kshiteezpuri.com.np/images/dr-kshiteez.png',
+              image: 'https://kshiteezpuri.com.np/images/dr-kshiteez-puri.jpeg',
               description: 'Orthopedic Surgeon in Nepal providing knee replacement, sports injury treatment, fracture care, arthritis and back pain treatments.',
               telephone: '+9779866366061',
               email: 'kshiteez_puri@outlook.com',
               address: {
                 '@type': 'PostalAddress',
-                streetAddress: 'Bairiya (R.N.P-10)',
+                streetAddress: 'Bharatpur 44200',
                 addressLocality: 'Chitwan',
                 addressRegion: 'Bagmati',
                 addressCountry: 'NP',
@@ -216,7 +214,7 @@ export default function RootLayout({
                 'Spine care',
               ],
               areaServed: ['Kathmandu', 'Chitwan', 'Lalitpur', 'Pokhara', 'Nepal', 'Online'],
-              hasMap: 'https://maps.google.com/?q=Bairiya+Chitwan+Nepal',
+              hasMap: 'https://maps.app.goo.gl/ksx2PhYvu8b7TEay9',
               openingHours: 'Mo-Fr 09:00-17:00',
             }),
           }}
@@ -261,12 +259,12 @@ export default function RootLayout({
               '@type': 'LocalBusiness',
               '@id': 'https://kshiteezpuri.com.np/#localbusiness',
               name: 'Dr. Kshiteez Puri Orthopedic Clinic',
-              image: 'https://kshiteezpuri.com.np/images/pic3.jpeg',
+              image: 'https://kshiteezpuri.com.np/images/dr-kshiteez-puri.jpeg',
               telephone: '+9779866366061',
               email: 'kshiteez_puri@outlook.com',
               address: {
                 '@type': 'PostalAddress',
-                streetAddress: 'Bairiya (R.N.P-10)',
+                streetAddress: 'Bharatpur 44200',
                 addressLocality: 'Chitwan',
                 addressRegion: 'Bagmati',
                 addressCountry: 'NP',

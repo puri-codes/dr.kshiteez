@@ -8,6 +8,16 @@
     <lastmod>2026-07-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
+    <image:image>
+      <image:loc>https://kshiteezpuri.com.np/images/dr-kshiteez-puri.jpeg</image:loc>
+      <image:title>Dr. Kshiteez Puri — Orthopedic Surgeon Nepal</image:title>
+      <image:caption>Dr. Kshiteez Puri, Orthopedic Surgeon in Nepal specializing in knee replacement, sports injury treatment, fracture care and arthritis management.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kshiteezpuri.com.np/images/dr-kshiteez.png</image:loc>
+      <image:title>Dr. Kshiteez Puri Logo</image:title>
+      <image:caption>Dr. Kshiteez Puri — Orthopedic Surgeon Nepal — Bone & Joint Specialist</image:caption>
+    </image:image>
   </url>
 
   <!-- Main Pages -->
@@ -16,6 +26,11 @@
     <lastmod>2026-07-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://kshiteezpuri.com.np/images/dr-kshiteez-puri.jpeg</image:loc>
+      <image:title>Dr. Kshiteez Puri — Orthopedic Surgeon Nepal</image:title>
+      <image:caption>Dr. Kshiteez Puri, Orthopedic Surgeon in Nepal and Kathmandu. Bone & joint specialist offering knee replacement, hip replacement, sports injury treatment, fracture care, arthritis and back pain management.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://kshiteezpuri.com.np/contact</loc>
@@ -34,6 +49,21 @@
     <lastmod>2026-07-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://kshiteezpuri.com.np/images/clinical_examinations.jpg</image:loc>
+      <image:title>Orthopedic Clinical Examination & Diagnosis</image:title>
+      <image:caption>Orthopedic clinical examination and diagnosis by Dr. Kshiteez Puri in Nepal. Systematic musculoskeletal assessment for joint function, range of motion, and neurological status.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kshiteezpuri.com.np/images/Fracture_management.jpg</image:loc>
+      <image:title>Fracture Management & Immobilization</image:title>
+      <image:caption>Fracture management and immobilization by Dr. Kshiteez Puri. Expertise in casting, splinting, internal and external fixation for simple and complex fractures.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kshiteezpuri.com.np/images/Trauma.jpg</image:loc>
+      <image:title>Trauma & Emergency Orthopedic Care</image:title>
+      <image:caption>Trauma and emergency orthopedic care by Dr. Kshiteez Puri. Acute trauma management, damage control orthopedics, and post-trauma rehabilitation planning.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://kshiteezpuri.com.np/work</loc>
@@ -48,6 +78,11 @@
     <lastmod>2026-07-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://kshiteezpuri.com.np/images/blog.jpg</image:loc>
+      <image:title>Dr. Kshiteez Puri Orthopedic Blog</image:title>
+      <image:caption>Orthopedic blog posts by Dr. Kshiteez Puri covering knee pain, fractures, sports injuries, arthritis, recovery planning and patient education.</image:caption>
+    </image:image>
   </url>
 
   <!-- Services -->

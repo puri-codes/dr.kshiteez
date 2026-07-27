@@ -183,7 +183,7 @@ export const Footer: React.FC = () => {
                   </a>
                 </p>
                 <p className="text-sm text-blue-200/80">
-                  <span className="font-semibold text-white">Address:</span> Bairiya (R.N.P-10), Chitwan
+                  <span className="font-semibold text-white">Address:</span> Bharatpur 44200, Chitwan
                 </p>
               </div>
 
@@ -224,7 +224,7 @@ export const Footer: React.FC = () => {
                   height="100%"
                   frameBorder="0"
                   title="Dr. Kshiteez Puri Location"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3533.7497127686356!2d84.43254377551348!3d27.675318074206267!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb198a307e7e69%3A0x12345678!2sBharatpur%2C%20Chitwan%2044200!5e0!3m2!1sen!2snp!4v1234567890"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3533.7497127686356!2d84.43254377551348!3d27.675318074206267!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb198a307e7e69%3A0x12345678!2sBharatpur%2044200%2C%20Chitwan!5e0!3m2!1sen!2snp!4v1234567890"
                   allowFullScreen={true}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

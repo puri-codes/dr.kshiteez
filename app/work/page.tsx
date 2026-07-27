@@ -15,6 +15,9 @@ export const metadata: Metadata = {
       'Selected design and development projects by Dr. Kshiteez Puri.',
   },
   robots: 'index, follow',
+  alternates: {
+    canonical: 'https://kshiteezpuri.com.np/work',
+  },
 };
 
 export default function WorkPage() {

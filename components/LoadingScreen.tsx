@@ -38,8 +38,8 @@ export function LoadingScreen() {
             }}
           />
           <img
-            src="/images/kshiteez.png"
-            alt="Dr. Kshiteez Puri"
+            src="/images/dr-kshiteez.png"
+            alt="Dr. Kshiteez Puri — Orthopedic Surgeon Nepal"
             style={{
               width: '72px',
               height: '72px',

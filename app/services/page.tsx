@@ -14,6 +14,9 @@ export const metadata: Metadata = {
     description:
       'Complete orthopedic services in Nepal: joint replacement, sports medicine, fracture care, and spine treatment.',
   },
+  alternates: {
+    canonical: 'https://kshiteezpuri.com.np/services',
+  },
 };
 
 const servicesList = [

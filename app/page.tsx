@@ -22,6 +22,9 @@ export const metadata: Metadata = {
     description:
       'Expert orthopedic care in Nepal. Knee replacement, hip replacement, sports injury treatment, fracture care, arthritis and back pain management.',
   },
+  alternates: {
+    canonical: 'https://kshiteezpuri.com.np',
+  },
 };
 
 export default async function Page() {

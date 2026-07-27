@@ -14,8 +14,6 @@ Crawl-delay: 10
 # Sitemaps
 Sitemap: https://kshiteezpuri.com.np/sitemap.xml
 
-# Host
-Host: https://kshiteezpuri.com.np
 
 # Google-specific directives
 User-agent: Googlebot

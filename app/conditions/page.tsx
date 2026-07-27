@@ -13,6 +13,9 @@ export const metadata: Metadata = {
     title: 'Orthopedic Conditions Treated | Dr. Kshiteez Puri Nepal',
     description: 'Learn about common orthopedic conditions and their treatment options.',
   },
+  alternates: {
+    canonical: 'https://kshiteezpuri.com.np/conditions',
+  },
 };
 
 export default function ConditionsPage() {
@@ -28,7 +31,7 @@ export default function ConditionsPage() {
                 <p className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-4">ORTHOPEDIC CONDITIONS</p>
               </Reveal>
               <Reveal delay={100}>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-[#1a36e8] tracking-tight">Conditions We Treat</h1>
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-[#1a36e8] tracking-tight">Conditions I Treat</h1>
               </Reveal>
               <Reveal delay={200}>
                 <p className="mt-6 text-gray-600 max-w-3xl mx-auto">Detailed information about common orthopedic conditions, their causes, symptoms, and available treatment options.</p>

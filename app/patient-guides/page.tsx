@@ -12,6 +12,9 @@ export const metadata: Metadata = {
     title: 'Patient Education Guides | Dr. Kshiteez Puri Nepal',
     description: 'Comprehensive patient education resources for orthopedic care.',
   },
+  alternates: {
+    canonical: 'https://kshiteezpuri.com.np/patient-guides',
+  },
 };
 
 const guides = [

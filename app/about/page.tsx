@@ -14,6 +14,9 @@ export const metadata: Metadata = {
     description:
       'Learn about Dr. Kshiteez Puri, an orthopedic surgeon in Nepal with specialist training from Grande International Hospital and NBMS.',
   },
+  alternates: {
+    canonical: 'https://kshiteezpuri.com.np/about',
+  },
 };
 
 export default function AboutPage() {
@@ -50,8 +53,8 @@ export default function AboutPage() {
                 <Reveal delay={300}>
                   <div className="relative w-full max-w-[340px] aspect-[3/4] rounded-2xl overflow-hidden shadow-lg">
                     <img
-                      src="/images/pic3.jpeg"
-                      alt="Dr. Kshiteez Puri — Orthopedic Surgeon Nepal"
+                      src="/images/dr-kshiteez-puri.jpeg"
+                      alt="Dr. Kshiteez Puri — Orthopedic Surgeon Nepal — Bone & Joint Specialist"
                       className="w-full h-full object-cover"
                       loading="eager"
                     />
@@ -281,12 +284,12 @@ export default function AboutPage() {
             medicalSpecialty: 'Orthopedics',
             description: 'Orthopedic Surgeon in Nepal with specialist training from Grande International Hospital and NBMS. Expertise in joint replacement, fracture care, sports injuries, and spine care.',
             url: 'https://kshiteezpuri.com.np/about',
-            image: 'https://kshiteezpuri.com.np/images/pic3.jpeg',
+            image: 'https://kshiteezpuri.com.np/images/dr-kshiteez-puri.jpeg',
             telephone: '+9779866366061',
             email: 'kshiteez_puri@outlook.com',
             address: {
               '@type': 'PostalAddress',
-              addressLocality: 'Bairiya (R.N.P-10), Chitwan',
+              addressLocality: 'Bharatpur 44200, Chitwan',
               addressCountry: 'NP',
             },
             qualification: [

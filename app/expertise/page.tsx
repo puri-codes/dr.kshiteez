@@ -14,6 +14,9 @@ export const metadata: Metadata = {
     description:
       'Comprehensive orthopedic expertise including fracture management, trauma care, joint replacement, sports injury treatment, and spine care in Nepal.',
   },
+  alternates: {
+    canonical: 'https://kshiteezpuri.com.np/expertise',
+  },
 };
 
 const coreCompetencies = [

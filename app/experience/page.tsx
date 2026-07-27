@@ -13,6 +13,9 @@ export const metadata: Metadata = {
     description:
       'Professional journey of Dr. Kshiteez Puri — orthopedic specialist trained at Grande International Hospital, Kathmandu.',
   },
+  alternates: {
+    canonical: 'https://kshiteezpuri.com.np/experience',
+  },
 };
 
 const experiences = [

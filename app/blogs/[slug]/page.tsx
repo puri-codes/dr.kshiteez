@@ -203,8 +203,8 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
                 <div className="flex items-center gap-3">
                   <div className="h-12 w-12 rounded-full overflow-hidden border border-gray-200 flex-shrink-0">
                     <img
-                      src="/images/pic3.jpeg"
-                      alt="Dr. Kshiteez Puri"
+                      src="/images/dr-kshiteez-puri.jpeg"
+                      alt="Dr. Kshiteez Puri — Orthopedic Surgeon Nepal"
                       className="h-full w-full object-cover"
                     />
                   </div>

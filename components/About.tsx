@@ -34,8 +34,8 @@ export const About: React.FC = () => {
             <Reveal delay={300}>
               <div className="relative w-full max-w-[340px] aspect-[3/4] rounded-2xl overflow-hidden">
                   <img 
-                  src="/images/pic3.jpeg" 
-                  alt="Dr. Kshiteez Puri — Orthopedic Surgeon Nepal" 
+                  src="/images/dr-kshiteez-puri.jpeg" 
+                  alt="Dr. Kshiteez Puri — Orthopedic Surgeon Nepal — Bone & Joint Specialist" 
                   className="w-full h-full object-cover"
                   loading="lazy"
                 />

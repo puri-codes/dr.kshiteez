@@ -13,6 +13,9 @@ export const metadata: Metadata = {
     title: 'Recovery Guides | Dr. Kshiteez Puri Nepal',
     description: 'Expert recovery guides for orthopedic surgery and rehabilitation.',
   },
+  alternates: {
+    canonical: 'https://kshiteezpuri.com.np/recovery',
+  },
 };
 
 export default function RecoveryPage() {

@@ -48,8 +48,8 @@ export const Navbar: React.FC = () => {
         {/* Logo */}
         <a href="/#home" className="flex flex-shrink-0 items-center">
           <Image
-            src="/images/kshiteez.png"
-            alt="Dr. Kshiteez Puri logo"
+            src="/images/dr-kshiteez.png"
+            alt="Dr. Kshiteez Puri — Orthopedic Surgeon Nepal"
             width={132}
             height={40}
             sizes="(max-width: 768px) 110px, 132px"

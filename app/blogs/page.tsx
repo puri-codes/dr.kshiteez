@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   title: 'Blogs | Dr. Kshiteez Puri',
   description:
     'Professional orthopedic blogs with patient-friendly guidance on knee pain, fractures, sports injuries, arthritis, and recovery planning.',
+  alternates: {
+    canonical: 'https://kshiteezpuri.com.np/blogs',
+  },
 };
 
 export default async function BlogsPage() {
