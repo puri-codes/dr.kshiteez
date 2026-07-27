@@ -52,8 +52,9 @@ export const Expertise: React.FC = () => {
                 <div className="w-full aspect-square rounded-xl overflow-hidden mb-6 bg-gray-50">
                   <img 
                     src={item.image} 
-                    alt={item.title} 
+                    alt={item.title + " — Dr. Kshiteez Puri Orthopedic Expertise"} 
                     className="w-full h-full object-cover mix-blend-multiply"
+                    loading="lazy"
                   />
                 </div>
                 <div className="px-2 pb-4 flex-grow flex flex-col">

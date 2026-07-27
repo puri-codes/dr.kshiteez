@@ -226,6 +226,37 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
         </div>
       </main>
 
+      {/* Article Schema */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: post.title,
+            description: post.summary,
+            image: post.bannerImageUrl || post.imageUrl || 'https://kshiteezpuri.com.np/images/blog.jpg',
+            datePublished: post.publishedAt || post.createdAt,
+            dateModified: post.updatedAt,
+            author: {
+              '@type': 'Person',
+              name: 'Dr. Kshiteez Puri',
+              url: 'https://kshiteezpuri.com.np/about',
+              jobTitle: 'Orthopedic Surgeon',
+            },
+            publisher: {
+              '@type': 'Person',
+              name: 'Dr. Kshiteez Puri',
+              url: 'https://kshiteezpuri.com.np',
+            },
+            mainEntityOfPage: {
+              '@type': 'WebPage',
+              '@id': `https://kshiteezpuri.com.np/blogs/${post.slug}`,
+            },
+          }),
+        }}
+      />
+
       <Footer />
     </div>
   );

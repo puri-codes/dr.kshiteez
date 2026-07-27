@@ -33,10 +33,11 @@ export const About: React.FC = () => {
           <div className="flex-1 flex justify-center lg:justify-end mb-8 lg:mb-0">
             <Reveal delay={300}>
               <div className="relative w-full max-w-[340px] aspect-[3/4] rounded-2xl overflow-hidden">
-                <img 
+                  <img 
                   src="/images/pic3.jpeg" 
-                  alt="Dr. Kshiteez Puri Potrait" 
+                  alt="Dr. Kshiteez Puri — Orthopedic Surgeon Nepal" 
                   className="w-full h-full object-cover"
+                  loading="lazy"
                 />
               </div>
             </Reveal>

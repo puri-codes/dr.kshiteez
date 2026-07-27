@@ -29,16 +29,18 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { name: 'Home', href: '/#home' },
-    { name: 'About', href: '/#about' },
-    { name: 'Expertise', href: '/#expertise' },
-    { name: 'Experience', href: '/#experience' },
+    { name: 'About', href: '/about' },
+    { name: 'Services', href: '/services' },
+    { name: 'Conditions', href: '/conditions' },
+    { name: 'Experience', href: '/experience' },
     { name: 'Blogs', href: '/blogs' },
-    { name: 'Contact', href: '#footer-top' },
+    { name: 'FAQs', href: '/faq' },
+    { name: 'Contact', href: '/contact' },
   ];
 
   return (
     <header 
-      className={`fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl transition-all duration-300 ${
+      className={`fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl transition-all duration-200 ${
         isScrolled ? 'py-2' : 'py-4'
       }`}
     >
@@ -50,7 +52,6 @@ export const Navbar: React.FC = () => {
             alt="Dr. Kshiteez Puri logo"
             width={132}
             height={40}
-            priority
             sizes="(max-width: 768px) 110px, 132px"
             className="h-8 w-auto object-contain"
           />

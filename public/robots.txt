@@ -1,14 +1,45 @@
-# robots.txt for site crawling
-# Allow all crawlers full access. Replace example.com with your domain.
+# robots.txt for Dr. Kshiteez Puri - Orthopedic Surgeon Nepal
+# https://kshiteezpuri.com.np
+
 User-agent: *
 Allow: /
-
-# Sitemap and Host (replace with your live domain)
-Sitemap: https://kshiteezpuri.com.np/sitemap.xml
-Host: https://kshiteezpuri.com.np
-
-# If you ever want to block staging or preview environments, add rules like:
-# User-agent: *
 Disallow: /preview/
 Disallow: /admin/
 Disallow: /blogs/admin/
+Disallow: /api/
+
+# Crawl delay for polite crawling
+Crawl-delay: 10
+
+# Sitemaps
+Sitemap: https://kshiteezpuri.com.np/sitemap.xml
+
+# Host
+Host: https://kshiteezpuri.com.np
+
+# Google-specific directives
+User-agent: Googlebot
+Allow: /
+Allow: /*.xml
+Disallow: /preview/
+Disallow: /admin/
+Disallow: /blogs/admin/
+Disallow: /api/
+
+User-agent: Googlebot-Image
+Allow: /images/
+Allow: /*.jpg
+Allow: /*.jpeg
+Allow: /*.png
+Allow: /*.webp
+Allow: /*.svg
+
+User-agent: Googlebot-Video
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+Disallow: /preview/
+Disallow: /admin/
+Disallow: /blogs/admin/
+Disallow: /api/

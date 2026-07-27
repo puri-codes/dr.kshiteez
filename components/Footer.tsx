@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { Reveal } from './Reveal';
 
 const FOOTER_KEYWORDS = [
@@ -99,20 +100,21 @@ const socialLinks = [
     title: 'WhatsApp',
     label: 'wa',
     svgPath: (
-      <>
-        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.506 3.945 1.396 5.614L0 24l6.618-1.883A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.96c-1.877 0-3.666-.434-5.267-1.201l-.378-.211-3.915 1.114.996-3.636-.242-.38C2.5 15.666 2.04 13.876 2.04 12c0-5.523 4.497-10.02 10.02-10.02 5.523 0 10.02 4.497 10.02 10.02 0 5.523-4.497 10.02-10.02 10.02z" />
-        <path fill="#fff" d="M17.372 14.226c-.298-.15-1.762-.87-2.036-.968-.274-.1-.475-.15-.672.15-.2.3-.77.968-.944 1.167-.174.2-.348.225-.646.075-.298-.15-1.259-.463-2.397-1.476-.887-.79-1.486-1.768-1.66-2.066-.174-.299-.018-.46.13-.609.135-.135.3-.35.45-.525.15-.175.2-.3.3-.5.1-.2.05-.374-.025-.524-.075-.15-.672-1.62-.92-2.214-.24-.58-.485-.5-.672-.51-.173-.01-.372-.01-.57-.01-.2 0-.523.075-.796.375-.274.3-1.044 1.02-1.044 2.485 0 1.465 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.083 4.5.71.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.572-.086 1.763-.72 2.01-1.414.248-.694.248-1.289.174-1.414-.074-.124-.274-.2-.572-.348z" />
-      </>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.506 3.945 1.396 5.614L0 24l6.618-1.883A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.96c-1.877 0-3.666-.434-5.267-1.201l-.378-.211-3.915 1.114.996-3.636-.242-.38C2.5 15.666 2.04 13.876 2.04 12c0-5.523 4.497-10.02 10.02-10.02 5.523 0 10.02 4.497 10.02 10.02 0 5.523-4.497 10.02-10.02 10.02z" />
     ),
   },
 ];
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="relative overflow-hidden bg-brand-light/40 pt-24 pb-8 font-sans">
-      <div id="footer-top" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#1a36e8]/30 to-transparent" />
-      <div className="absolute -top-24 right-[-8rem] h-64 w-64 rounded-full bg-[#1a36e8]/10 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-[-7rem] h-72 w-72 rounded-full bg-white/80 blur-3xl pointer-events-none" />
+    <footer className="relative overflow-hidden bg-[#0B1437] pt-20 pb-8 font-sans">
+      {/* Background accent shapes */}
+      <div className="absolute -top-32 right-[-6rem] h-80 w-80 rounded-full bg-[#1A2770]/30 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-[-8rem] h-96 w-96 rounded-full bg-[#1A2770]/20 blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 left-1/4 h-64 w-64 rounded-full bg-[#2533A0]/10 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/3 h-48 w-48 rounded-full bg-[#1A2770]/15 blur-3xl pointer-events-none" />
+
+      <div id="footer-top" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#4A6CF7]/40 to-transparent" />
 
       <div className="container mx-auto px-6 max-w-7xl relative z-10">
         {/* Hidden keyword list for SEO across pages (visually hidden) */}
@@ -121,60 +123,73 @@ export const Footer: React.FC = () => {
             <li key={k}>{k}</li>
           ))}
         </ul>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <Reveal className="lg:col-span-3">
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          {/* Left Column — Brand & Navigation */}
+          <Reveal className="lg:col-span-4">
             <div className="space-y-6">
               <div className="space-y-3">
-                <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-[#1a36e8]">
+                <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white">
                   Dr. Kshiteez Puri
                 </h2>
-                <p className="max-w-md text-base leading-relaxed text-gray-600">
+                <p className="max-w-md text-sm leading-relaxed text-blue-200/70">
                   Orthopedic Surgeon focused on clear diagnosis, thoughtful treatment, and patient-first care.
                 </p>
               </div>
+              <nav className="space-y-2.5" aria-label="Quick links">
+                <Link href="/services" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
+                  Services
+                </Link>
+                <Link href="/conditions" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
+                  Conditions
+                </Link>
+                <Link href="/symptoms" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
+                  Symptoms
+                </Link>
+                <Link href="/recovery" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
+                  Recovery
+                </Link>
+                <Link href="/faq" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
+                  FAQs
+                </Link>
+                <Link href="/patient-guides" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
+                  Patient Guides
+                </Link>
+              </nav>
             </div>
           </Reveal>
 
-          <Reveal delay={80} className="lg:col-span-3">
-            <div className="overflow-hidden rounded-3xl bg-white/70 shadow-sm backdrop-blur-sm">
-              <img
-                src="/images/pic3.jpeg"
-                alt="Dr. Kshiteez Puri portrait"
-                className="h-[360px] w-full object-contain object-center"
-              />
-            </div>
-          </Reveal>
-
-          <Reveal delay={100} className="lg:col-span-3">
-            <div className="rounded-3xl border border-gray-200 bg-white/80 p-6 md:p-8 shadow-sm backdrop-blur-sm">
-              <h3 className="text-sm font-medium uppercase tracking-widest text-gray-500 mb-5">
+          {/* Middle Column — Reach Out Card */}
+          <Reveal delay={80} className="lg:col-span-4">
+            <div className="rounded-[16px] border border-white/10 bg-[#101B4A]/80 p-6 md:p-7 shadow-lg backdrop-blur-sm h-full">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-300/80 mb-6">
                 Reach Out
               </h3>
 
               <div className="space-y-4">
-                <p className="text-sm text-gray-600">
-                  <span className="font-semibold text-gray-900">Phone:</span>{' '}
-                  <a href="tel:+9779866366061" className="transition-colors hover:text-[#1a36e8]">
+                <p className="text-sm text-blue-200/80">
+                  <span className="font-semibold text-white">Phone:</span>{' '}
+                  <a href="tel:+9779866366061" className="transition-colors duration-200 hover:text-white">
                     +977 9866366061
                   </a>
                 </p>
-                <p className="text-sm text-gray-600">
-                  <span className="font-semibold text-gray-900">Email:</span>{' '}
+                <p className="text-sm text-blue-200/80">
+                  <span className="font-semibold text-white">Email:</span>{' '}
                   <a
                     href="mailto:kshiteez_puri@outlook.com"
-                    className="transition-colors hover:text-[#1a36e8]"
+                    className="transition-colors duration-200 hover:text-white"
                   >
                     kshiteez_puri@outlook.com
                   </a>
                 </p>
-                <p className="text-sm text-gray-600">
-                  <span className="font-semibold text-gray-900">Address:</span> Bairiya (R.N.P-10), Chitwan
+                <p className="text-sm text-blue-200/80">
+                  <span className="font-semibold text-white">Address:</span> Bairiya (R.N.P-10), Chitwan
                 </p>
               </div>
 
-              <div className="mt-6 h-px bg-gradient-to-r from-[#1a36e8]/20 via-gray-200 to-transparent" />
+              <div className="mt-6 h-px bg-gradient-to-r from-white/10 via-white/5 to-transparent" />
 
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap gap-2.5">
                 {socialLinks.map((link) => (
                   <a
                     key={link.title}
@@ -183,9 +198,9 @@ export const Footer: React.FC = () => {
                     rel="noopener noreferrer"
                     title={link.title}
                     aria-label={link.title}
-                    className="group inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-xs font-medium uppercase tracking-widest text-gray-600 transition-all hover:border-[#1a36e8]/25 hover:text-[#1a36e8] hover:shadow-sm"
+                    className="group inline-flex items-center gap-2 rounded-[8px] border border-white/15 bg-white/5 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-blue-200/70 transition-all duration-200 hover:bg-white hover:text-[#0B1437] hover:border-white hover:-translate-y-0.5"
                   >
-                    <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       {link.svgPath}
                     </svg>
                     <span>{link.label}</span>
@@ -195,14 +210,15 @@ export const Footer: React.FC = () => {
             </div>
           </Reveal>
 
-          <Reveal delay={150} className="lg:col-span-3">
-            <div className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
-              <div className="border-b border-gray-100 px-5 py-4">
-                <p className="text-sm font-medium uppercase tracking-widest text-gray-500">
+          {/* Right Column — Map Card */}
+          <Reveal delay={120} className="lg:col-span-4">
+            <div className="rounded-[16px] border border-white/10 bg-[#101B4A]/80 shadow-lg backdrop-blur-sm overflow-hidden h-full flex flex-col">
+              <div className="px-6 py-4 border-b border-white/10">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-300/80">
                   Find the clinic
                 </p>
               </div>
-              <div className="h-56 md:h-64">
+              <div className="flex-1 min-h-[220px]">
                 <iframe
                   width="100%"
                   height="100%"
@@ -212,19 +228,20 @@ export const Footer: React.FC = () => {
                   allowFullScreen={true}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="h-full w-full"
+                  className="h-full w-full min-h-[220px]"
                 />
               </div>
             </div>
           </Reveal>
         </div>
 
-        <div className="mt-12 border-t border-gray-200 pt-6">
-          <Reveal delay={200} className="flex flex-col items-center justify-between gap-3 text-center md:flex-row md:text-left">
-            <p className="text-xs text-gray-500">
+        {/* Bottom bar */}
+        <div className="mt-12 border-t border-white/10 pt-6">
+          <Reveal delay={160} className="flex flex-col items-center justify-between gap-3 text-center md:flex-row md:text-left">
+            <p className="text-xs text-blue-300/50">
               &copy; 2026 Dr. Kshiteez Puri Orthopedic Surgeon
             </p>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-blue-300/40">
               A calm, clinical presence carried through every section of the site.
             </p>
           </Reveal>

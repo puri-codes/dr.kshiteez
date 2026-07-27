@@ -1,0 +1,56 @@
+import type { Metadata } from 'next';
+import React from 'react';
+import { Navbar } from '../../components/Navbar';
+import { Footer } from '../../components/Footer';
+import { Reveal } from '../../components/Reveal';
+import Link from 'next/link';
+import { conditions } from '../../lib/content/conditions';
+
+export const metadata: Metadata = {
+  title: 'Orthopedic Conditions Treated | Dr. Kshiteez Puri Nepal',
+  description: 'Comprehensive information about orthopedic conditions treated by Dr. Kshiteez Puri including osteoarthritis, ACL tears, meniscus tears, frozen shoulder, and rheumatoid arthritis.',
+  openGraph: {
+    title: 'Orthopedic Conditions Treated | Dr. Kshiteez Puri Nepal',
+    description: 'Learn about common orthopedic conditions and their treatment options.',
+  },
+};
+
+export default function ConditionsPage() {
+  const entries = Object.values(conditions);
+  return (
+    <div className="min-h-screen bg-white text-[#171717] font-sans selection:bg-[#1a36e8] selection:text-white">
+      <Navbar />
+      <main className="pt-32">
+        <section className="py-16 md:py-24 bg-white">
+          <div className="container mx-auto px-6 max-w-7xl">
+            <div className="text-center max-w-4xl mx-auto mb-16">
+              <Reveal>
+                <p className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-4">ORTHOPEDIC CONDITIONS</p>
+              </Reveal>
+              <Reveal delay={100}>
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-[#1a36e8] tracking-tight">Conditions We Treat</h1>
+              </Reveal>
+              <Reveal delay={200}>
+                <p className="mt-6 text-gray-600 max-w-3xl mx-auto">Detailed information about common orthopedic conditions, their causes, symptoms, and available treatment options.</p>
+              </Reveal>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {entries.map((c, i) => (
+                <Reveal key={i} delay={100 + i * 50}>
+                  <Link href={`/conditions/${c.slug}`} className="block h-full">
+                    <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md hover:border-[#1a36e8]/20 transition-all h-full">
+                      <h2 className="text-lg font-medium text-gray-900 mb-3 capitalize">{c.title}</h2>
+                      <p className="text-sm text-gray-500 leading-relaxed line-clamp-3">{c.summary}</p>
+                      <span className="inline-flex items-center gap-1 mt-3 text-sm font-semibold text-[#1a36e8] hover:gap-2 transition-all">Read more &rarr;</span>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+}

@@ -103,7 +103,7 @@ export default async function BlogsPage() {
                           >
                             <ParallaxImage
                               src={post.imageUrl || '/images/blog.jpg'}
-                              alt={post.title}
+                              alt={post.title + " — Dr. Kshiteez Puri Blog"}
                               speed={0.12 + index * 0.02}
                             />
                           </Link>
@@ -193,8 +193,9 @@ export default async function BlogsPage() {
                             >
                               <img
                                 src={article.imageUrl || '/images/blog.jpg'}
-                                alt={article.title}
+                                alt={article.title + " — Dr. Kshiteez Puri Orthopedic Blog"}
                                 className="w-full h-48 object-cover"
+                                loading="lazy"
                               />
                             </Link>
                           </Reveal>

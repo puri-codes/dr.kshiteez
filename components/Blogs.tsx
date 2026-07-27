@@ -95,7 +95,7 @@ export const Blogs: React.FC<BlogsProps> = ({ posts }) => {
                         href={`/blogs/${item.slug}`}
                         className="block rounded-[2rem] overflow-hidden hover:scale-[1.01] transition-transform duration-300 shadow-sm"
                       >
-                        <ParallaxImage src={item.imageUrl || '/images/blog.jpg'} alt={item.title} speed={0.12 + index * 0.02} />
+                        <ParallaxImage src={item.imageUrl || '/images/blog.jpg'} alt={item.title + " — Dr. Kshiteez Puri"} speed={0.12 + index * 0.02} />
                       </Link>
                     </Reveal>
                   </div>
