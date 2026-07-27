@@ -3,6 +3,22 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    const redirects = [];
+
+    // Trailing slash removal — redirect /path/ to /path (except root)
+    redirects.push({
+      source: '/:path+/',
+      destination: '/:path+',
+      permanent: true,
+    });
+
+    // Redirect known moved pages
+    // Add new entries here as URLs change over time
+    // Format: { source: '/old-path', destination: '/new-path', permanent: true }
+
+    return redirects;
+  },
   async headers() {
     return [
       {
