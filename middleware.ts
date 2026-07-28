@@ -18,10 +18,14 @@ const PUBLIC_PATHS = [
 ];
 
 export function middleware(request: NextRequest) {
-  const { pathname, search } = request.nextUrl;
+  const { pathname } = request.nextUrl;
   const url = request.nextUrl.clone();
 
-  // Case-insensitive URLs — redirect uppercase/mixed to lowercase
+  if (pathname === '/BingSiteAuth.xml' || pathname === '/bingsiteauth.xml') {
+    return NextResponse.next();
+  }
+
+  // Case-insensitive URLs - redirect uppercase/mixed to lowercase
   if (pathname !== pathname.toLowerCase()) {
     url.pathname = pathname.toLowerCase();
     return NextResponse.redirect(url, 301);
