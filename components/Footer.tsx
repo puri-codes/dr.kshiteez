@@ -140,11 +140,20 @@ export const Footer: React.FC = () => {
                 <Link href="/services" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
                   Services
                 </Link>
+                <Link href="/orthopedic" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
+                  Orthopedic
+                </Link>
                 <Link href="/conditions" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
                   Conditions
                 </Link>
+                <Link href="/ortho-doctor-near-me" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
+                  Ortho Doctor Near Me
+                </Link>
                 <Link href="/symptoms" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
                   Symptoms
+                </Link>
+                <Link href="/best-ortho-doctor-in-chitwan" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
+                  Chitwan Guide
                 </Link>
                 <Link href="/recovery" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
                   Recovery

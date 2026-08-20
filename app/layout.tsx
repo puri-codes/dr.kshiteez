@@ -125,6 +125,11 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <head>
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5747270303666379"
+          crossOrigin="anonymous"
+        />
         <meta name="keywords" content={KEYWORDS.join(', ')} />
         <meta name="author" content="Dr. Kshiteez Puri" />
         <meta name="robots" content="index, follow" />

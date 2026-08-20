@@ -63,12 +63,15 @@ export default async function Page() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {[
                 { title: 'Services', desc: 'Knee replacement, hip replacement, sports injuries, fracture care and more.', href: '/services', count: '8 Services' },
+                { title: 'Orthopedic', desc: 'A pillar guide to orthopedics, symptoms, consultations, and treatment pathways.', href: '/orthopedic', count: 'Pillar' },
                 { title: 'Conditions', desc: 'Osteoarthritis, ACL tears, meniscus tears, frozen shoulder & more.', href: '/conditions', count: '5 Conditions' },
                 { title: 'Symptoms', desc: 'Knee pain, hip pain, shoulder pain, back pain & joint swelling.', href: '/symptoms', count: '6 Symptoms' },
                 { title: 'Recovery', desc: 'Recovery guides for surgery, rehabilitation and fracture healing.', href: '/recovery', count: '4 Guides' },
+                { title: 'Ortho Doctor Near Me', desc: 'Local-search guidance for patients looking for an orthopedic doctor nearby.', href: '/ortho-doctor-near-me', count: 'Local' },
+                { title: 'Chitwan Guide', desc: 'How to choose an orthopedic doctor in Chitwan using verified information.', href: '/best-ortho-doctor-in-chitwan', count: 'Local' },
                 { title: 'FAQs', desc: 'Answers to common questions about orthopedic care and treatment.', href: '/faq', count: '20+ Questions' },
                 { title: 'Patient Guides', desc: 'Preparation, nutrition, pain management and home recovery tips.', href: '/patient-guides', count: '8 Guides' },
-                { title: 'Blogs', desc: 'Clinical publications and case reports on orthopedic care.', href: '/blogs', count: 'Articles' },
+                { title: 'Blogs', desc: 'Clinical articles and educational posts on orthopedic care.', href: '/blogs', count: 'Articles' },
                 { title: 'About', desc: 'Learn about Dr. Kshiteez Puri, qualifications and approach.', href: '/about', count: 'Profile' },
               ].map((item, i) => (
                 <Reveal key={i} delay={100 + i * 50}>
