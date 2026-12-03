@@ -178,7 +178,7 @@ export const conditions: Record<string, ConditionPage> = {
   'frozen-shoulder': {
     slug: 'frozen-shoulder',
     title: 'Frozen Shoulder (Adhesive Capsulitis)',
-    metaTitle: 'Frozen Shoulder Doctor and Treatment in Chitwan',
+    metaTitle: 'Frozen Shoulder Treatment in Chitwan',
     metaDescription: 'Frozen shoulder treatment by Dr. Kshiteez Puri. Management of adhesive capsulitis with physical therapy, injections, and mobilization techniques.',
     h1: 'Frozen Shoulder — Causes, Symptoms & Treatment',
     summary: 'Frozen shoulder, also known as adhesive capsulitis, is a condition characterized by progressive stiffness and pain in the shoulder joint, often developing gradually over months.',

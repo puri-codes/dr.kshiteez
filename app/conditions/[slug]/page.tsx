@@ -10,6 +10,7 @@ import { RelatedLinks, buildRelated } from '../../../components/RelatedLinks';
 import { breadcrumbLd, faqLd, medicalPageLd } from '../../../lib/seo';
 import { conditions } from '../../../lib/content/conditions';
 import { services } from '../../../lib/content/services';
+import { symptoms } from '../../../lib/content/symptoms';
 import { Label } from '../../../components/Label';
 
 interface Props {
@@ -131,7 +132,7 @@ export default async function ConditionPage({ params }: Props) {
                     <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-500 mb-3">Common Symptoms</h3>
                     <ul className="space-y-2">
                       {condition.relatedSymptoms.map((s) => (
-                        <li key={s}><Link href={`/symptoms/${s}`} className="text-sm text-[#1a36e8] hover:underline capitalize">{s.replace(/-/g, ' ')}</Link></li>
+                        <li key={s}>{symptoms[s] ? <Link href={`/symptoms/${s}`} className="text-sm text-[#1a36e8] hover:underline capitalize">{s.replace(/-/g, ' ')}</Link> : <span className="text-sm text-gray-600 capitalize">{s.replace(/-/g, ' ')}</span>}</li>
                       ))}
                     </ul>
                   </div>

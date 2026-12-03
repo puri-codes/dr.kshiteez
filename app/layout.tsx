@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: '%s | Dr. Kshiteez Puri',
   },
   description:
-    'Dr. Kshiteez Puri is an orthopedic doctor and surgeon in Bharatpur, Chitwan. Treatment for knee, hip, shoulder and back pain, spine problems, sports injuries, fractures and arthritis. Patients also visit from Kathmandu, Pokhara and across Nepal.',
+    'Orthopedic doctor and surgeon in Bharatpur, Chitwan. Care for knee, hip, shoulder and back pain, spine problems, sports injuries, fractures and arthritis.',
   applicationName: 'Dr. Kshiteez Puri',
   authors: [{ name: 'Dr. Kshiteez Puri', url: 'https://kshiteezpuri.com.np/about' }],
   creator: 'Dr. Kshiteez Puri',

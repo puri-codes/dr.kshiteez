@@ -17,10 +17,10 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   description:
-    'Dr. Kshiteez Puri is an orthopedic surgeon in Bharatpur, Chitwan. He treats knee and hip problems, sports injuries, fractures, arthritis and back pain, and sees patients in Chitwan, Kathmandu and online.',
+    'Orthopedic doctor and surgeon in Bharatpur, Chitwan. Care for knee, hip, shoulder and back pain, spine problems, sports injuries, fractures and arthritis.',
   openGraph: {
     title: 'Orthopedic Doctor in Bharatpur, Chitwan | Dr. Kshiteez Puri',
-    description: 'Dr. Kshiteez Puri is an orthopedic doctor and surgeon in Bharatpur, Chitwan. Treatment for knee, hip, shoulder and back pain, spine problems, sports injuries, fractures and arthritis. Patients also visit from Kathmandu, Pokhara and across Nepal.',
+    description: 'Orthopedic doctor and surgeon in Bharatpur, Chitwan. Care for knee, hip, shoulder and back pain, spine problems, sports injuries, fractures and arthritis.',
   },
   alternates: {
     canonical: 'https://kshiteezpuri.com.np',

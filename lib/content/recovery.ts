@@ -82,7 +82,7 @@ export const recovery: Record<string, RecoveryPage> = {
     slug: 'arthroscopy-recovery',
     title: 'Arthroscopy Recovery',
     metaTitle: 'Arthroscopy Recovery Guide',
-    metaDescription: 'Arthroscopic surgery recovery guide by Dr. Kshiteez Puri. Recovery timeline for knee and shoulder arthroscopy including meniscal surgery, ACL reconstruction, and rotator cuff repair.',
+    metaDescription: 'Recovery after knee and shoulder arthroscopy, including meniscal surgery, ACL reconstruction and rotator cuff repair.',
     h1: 'Arthroscopy Recovery — What to Expect',
     summary: 'Arthroscopy recovery is generally faster than open surgery, but the timeline varies significantly depending on the specific procedure performed.',
     introParagraphs: [

@@ -88,7 +88,7 @@ export const symptoms: Record<string, SymptomPage> = {
   'shoulder-pain': {
     slug: 'shoulder-pain',
     title: 'Shoulder Pain',
-    metaTitle: 'Shoulder Pain Treatment in Chitwan and Kathmandu',
+    metaTitle: 'Shoulder Pain Treatment, Chitwan & Kathmandu',
     metaDescription: 'Shoulder pain treatment by Dr. Kshiteez Puri. Rotator cuff injuries, frozen shoulder, impingement, and shoulder arthritis diagnosis and treatment.',
     h1: 'Shoulder Pain — Causes, Diagnosis & Treatment',
     summary: 'Shoulder pain can arise from various structures including the rotator cuff, labrum, bursa, or the joint itself. Proper diagnosis is key to effective treatment.',

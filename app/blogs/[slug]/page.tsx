@@ -27,7 +27,9 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
   }
 
   const title = post.seoTitle || post.title;
-  const description = post.seoDescription || post.summary;
+  const rawDescription = (post.seoDescription || post.summary || '').replace(/\s+/g, ' ').trim();
+  const description =
+    rawDescription.length > 160 ? rawDescription.slice(0, 157).replace(/\s+\S*$/, '') + '...' : rawDescription;
   const image = post.bannerImageUrl || post.imageUrl || '/images/blog.jpg';
   const url = post.canonicalUrl || `${SITE_URL}/blogs/${post.slug}`;
 

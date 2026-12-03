@@ -11,7 +11,7 @@ import { breadcrumbLd, pageLd } from '../../lib/seo';
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Dr. Kshiteez Puri is an orthopedic surgeon in Chitwan, Nepal, with specialist training at Grande International Hospital (NBMS). His focus is joint replacement, fractures, sports injuries and spine care.',
+    'Orthopedic doctor in Bharatpur, Chitwan, trained at Grande International Hospital (NBMS). Focus: joint replacement, fractures, sports injuries and spine care.',
   twitter: { card: 'summary_large_image', images: ['/opengraph-image'] },
   openGraph: {
     images: ['/opengraph-image'],
@@ -39,7 +39,7 @@ export default function AboutPage() {
                 </Reveal>
                 <Reveal delay={100}>
                   <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium text-[#1a36e8] leading-tight tracking-tight">
-                    Dr. Kshiteez Puri
+                    About Dr. Kshiteez Puri
                   </h1>
                 </Reveal>
                 <Reveal delay={200}>

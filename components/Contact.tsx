@@ -5,7 +5,8 @@ import { Reveal } from './Reveal';
 import { Label } from './Label';
 import { useAmbientBackground } from '../hooks/useAmbientBackground';
 
-export const Contact: React.FC = () => {
+export const Contact: React.FC<{ headingLevel?: 'h1' | 'h2' }> = ({ headingLevel = 'h2' }) => {
+  const Heading = headingLevel;
   const { sectionRef, canvasRef } = useAmbientBackground();
 
   // No backend is configured, so send through the visitor's mail app,
@@ -38,9 +39,9 @@ ${data.get('email') ?? ''}`;
         </Reveal>
         
         <Reveal delay={100}>
-          <h2 className="text-4xl md:text-5xl lg:text-7xl text-[#1a36e8] tracking-tight mb-12 md:mb-16 max-w-3xl leading-[1.05]">
+          <Heading className="text-4xl md:text-5xl lg:text-7xl text-[#1a36e8] tracking-tight mb-12 md:mb-16 max-w-3xl leading-[1.05]">
             Reach Me Out
-          </h2>
+          </Heading>
         </Reveal>
 
 

@@ -26,7 +26,7 @@ export default function ContactPage() {
     <div className="min-h-screen bg-white text-[#171717] font-sans selection:bg-[#1a36e8] selection:text-white">
       <Navbar />
       <main id="main-content" className="pt-32">
-        <Contact />
+        <Contact headingLevel="h1" />
       </main>
 
       {/* Contact Info Section */}

@@ -9,6 +9,8 @@ import { JsonLd } from '../../../components/JsonLd';
 import { RelatedLinks, buildRelated } from '../../../components/RelatedLinks';
 import { breadcrumbLd, faqLd, medicalPageLd } from '../../../lib/seo';
 import { services } from '../../../lib/content/services';
+import { conditions } from '../../../lib/content/conditions';
+import { symptoms } from '../../../lib/content/symptoms';
 import { Label } from '../../../components/Label';
 
 interface Props {
@@ -235,9 +237,13 @@ export default async function ServicePage({ params }: Props) {
                     <ul className="space-y-2">
                       {service.relatedConditions.map((c) => (
                         <li key={c}>
-                          <Link href={`/conditions/${c}`} className="text-sm text-[#1a36e8] hover:underline capitalize">
-                            {c.replace(/-/g, ' ')}
-                          </Link>
+                          {conditions[c] ? (
+                            <Link href={`/conditions/${c}`} className="text-sm text-[#1a36e8] hover:underline capitalize">
+                              {c.replace(/-/g, ' ')}
+                            </Link>
+                          ) : (
+                            <span className="text-sm text-gray-600 capitalize">{c.replace(/-/g, ' ')}</span>
+                          )}
                         </li>
                       ))}
                     </ul>
@@ -251,9 +257,13 @@ export default async function ServicePage({ params }: Props) {
                     <ul className="space-y-2">
                       {service.symptoms.map((s) => (
                         <li key={s}>
-                          <Link href={`/symptoms/${s}`} className="text-sm text-[#1a36e8] hover:underline capitalize">
-                            {s.replace(/-/g, ' ')}
-                          </Link>
+                          {symptoms[s] ? (
+                            <Link href={`/symptoms/${s}`} className="text-sm text-[#1a36e8] hover:underline capitalize">
+                              {s.replace(/-/g, ' ')}
+                            </Link>
+                          ) : (
+                            <span className="text-sm text-gray-600 capitalize">{s.replace(/-/g, ' ')}</span>
+                          )}
                         </li>
                       ))}
                     </ul>

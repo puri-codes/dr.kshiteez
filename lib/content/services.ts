@@ -27,7 +27,7 @@ export const services: Record<string, ContentPage> = {
     slug: 'knee-replacement',
     title: 'Knee Replacement Surgery',
     metaTitle: 'Knee Replacement Surgery in Chitwan, Nepal',
-    metaDescription: 'Total and partial knee replacement surgery by Dr. Kshiteez Puri. Advanced knee replacement for arthritis, deformity, and chronic knee pain. Consultation in Chitwan and Kathmandu.',
+    metaDescription: 'Total and partial knee replacement for arthritis, deformity and chronic knee pain, with Dr. Kshiteez Puri in Chitwan and Kathmandu.',
     h1: 'Knee Replacement Surgery',
     summary: 'Knee replacement surgery is a highly effective procedure for patients with advanced knee arthritis, deformity, or chronic knee pain that has not responded to conservative treatments. Dr. Kshiteez Puri provides comprehensive knee replacement services including total knee replacement (TKR) and partial knee replacement.',
     introParagraphs: [
@@ -264,7 +264,7 @@ export const services: Record<string, ContentPage> = {
   'back-pain-treatment': {
     slug: 'back-pain-treatment',
     title: 'Back Pain Treatment',
-    metaTitle: 'Back Pain and Spine Treatment in Chitwan, Nepal',
+    metaTitle: 'Back Pain and Spine Treatment in Chitwan',
     metaDescription: 'Back pain treatment by Dr. Kshiteez Puri. Evaluation and management of back pain, neck pain, sciatica, and spine conditions in Chitwan and Kathmandu.',
     h1: 'Back Pain Treatment',
     summary: 'Back pain is one of the most common reasons people seek medical care. Dr. Kshiteez Puri provides comprehensive evaluation and treatment for back pain, neck pain, and related spine conditions.',
