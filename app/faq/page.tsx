@@ -4,6 +4,7 @@ import { Navbar } from '../../components/Navbar';
 import { Footer } from '../../components/Footer';
 import { Reveal } from '../../components/Reveal';
 import Link from 'next/link';
+import { Label } from '../../components/Label';
 
 export const metadata: Metadata = {
   title: 'FAQs — Orthopedic Surgery & Treatment | Dr. Kshiteez Puri Nepal',
@@ -69,12 +70,12 @@ export default function FAQPage() {
   return (
     <div className="min-h-screen bg-white text-[#171717] font-sans selection:bg-[#1a36e8] selection:text-white">
       <Navbar />
-      <main className="pt-32">
+      <main id="main-content" className="pt-32">
         <section className="py-16 md:py-24 bg-white">
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="text-center max-w-4xl mx-auto mb-16">
               <Reveal>
-                <p className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-4">FAQs</p>
+                <Label className="mb-4">FAQs</Label>
               </Reveal>
               <Reveal delay={100}>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-[#1a36e8] tracking-tight">Frequently Asked Questions</h1>
@@ -91,7 +92,7 @@ export default function FAQPage() {
                     <h2 className="text-2xl font-medium text-[#1a36e8] mb-6 border-b border-gray-200 pb-3">{cat.category}</h2>
                     <div className="space-y-4">
                       {cat.faqs.map((faq, j) => (
-                        <div key={j} className="bg-brand-light/30 rounded-2xl p-6 border border-gray-100">
+                        <div key={j} className="bg-brand-light rounded-md p-6 border border-gray-100">
                           <h3 className="text-base font-medium text-gray-900 mb-2">{faq.q}</h3>
                           <p className="text-sm text-gray-600 leading-relaxed">{faq.a}</p>
                         </div>
@@ -120,10 +121,10 @@ export default function FAQPage() {
           }}
         />
 
-        <section className="py-16 md:py-24 bg-brand-light/30">
+        <section className="py-16 md:py-24 bg-brand-light">
           <div className="container mx-auto px-6 max-w-4xl text-center">
             <Reveal>
-              <h2 className="text-3xl md:text-4xl font-medium text-[#1a36e8] tracking-tight mb-4">Still Have Questions?</h2>
+              <h2 className="text-3xl md:text-4xl text-[#1a36e8] tracking-tight mb-4">Still Have Questions?</h2>
               <p className="text-gray-600 max-w-2xl mx-auto mb-8">Every patient&apos;s situation is unique. A consultation provides personalized answers specific to your condition.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/contact" className="group inline-flex items-center justify-center gap-3 rounded-full bg-black px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-neutral-800 hover:scale-105">

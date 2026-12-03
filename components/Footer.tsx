@@ -2,74 +2,6 @@ import React from 'react';
 import Link from 'next/link';
 import { Reveal } from './Reveal';
 
-const FOOTER_KEYWORDS = [
-  'Dr. Kshiteez Puri',
-  'Kshiteez Puri',
-  'Doctor in Nepal',
-  'Best doctor in Nepal',
-  'Experienced doctor in Nepal',
-  'Medical specialist Nepal',
-  'Healthcare expert Nepal',
-  'Medical consultation Nepal',
-  'Online doctor consultation Nepal',
-  'Nepal healthcare services',
-  'Specialist doctor Kathmandu',
-  'Trusted doctor Nepal',
-  'Doctor in Kathmandu',
-  'Best doctor in Kathmandu',
-  'Doctor in Lalitpur',
-  'Doctor in Bhaktapur',
-  'Specialist doctor in Pokhara',
-  'Doctor near me Nepal',
-  'Medical clinic Kathmandu',
-  'Healthcare services Kathmandu',
-  'Nepal medical center',
-  'Hospital specialist Kathmandu',
-  'Orthopedic surgeon Nepal',
-  'Best orthopedic surgeon in Nepal',
-  'Orthopedic doctor Kathmandu',
-  'Bone specialist Nepal',
-  'Joint specialist Kathmandu',
-  'Sports injury specialist Nepal',
-  'Trauma surgeon Nepal',
-  'Knee replacement Nepal',
-  'Hip replacement Nepal',
-  'Fracture treatment Nepal',
-  'Arthritis treatment Nepal',
-  'Back pain specialist Nepal',
-  'Spine specialist Nepal',
-  'Orthopedic consultation Kathmandu',
-  'Pediatric orthopedic surgeon Nepal',
-  'Knee pain treatment Nepal',
-  'Back pain treatment Kathmandu',
-  'Joint pain specialist Nepal',
-  'Fracture treatment Kathmandu',
-  'Sports injury treatment Nepal',
-  'Arthritis doctor Nepal',
-  'Shoulder pain treatment Nepal',
-  'Neck pain specialist Kathmandu',
-  'Orthopedic surgery Nepal',
-  'Bone and joint care Nepal',
-  'Best orthopedic surgeon in Kathmandu',
-  'Orthopedic consultation in Nepal',
-  'Knee replacement surgeon Nepal',
-  'Bone specialist near me',
-  'Sports injury doctor Kathmandu',
-  'Fracture specialist Nepal',
-  'Arthritis treatment specialist Nepal',
-  'Back pain doctor Kathmandu',
-  'Joint replacement surgeon Nepal',
-  'Orthopedic clinic Kathmandu',
-  'Orthopedic Surgeon Nepal',
-  'Orthopedic Surgeon Kathmandu',
-  'Bone & Joint Specialist Nepal',
-  'Knee Replacement Surgery Nepal',
-  'Sports Injury Treatment Nepal',
-  'Fracture Care Kathmandu',
-  'Arthritis Treatment Nepal',
-  'Back Pain Specialist Nepal',
-];
-
 const socialLinks = [
   {
     href: 'https://www.linkedin.com/in/dr-kshiteez-puri-9044a6251/',
@@ -108,60 +40,47 @@ const socialLinks = [
 export const Footer: React.FC = () => {
   return (
     <footer className="relative overflow-hidden bg-[#0B1437] pt-20 pb-8 font-sans">
-      {/* Background accent shapes */}
-      <div className="absolute -top-32 right-[-6rem] h-80 w-80 rounded-full bg-[#1A2770]/30 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-[-8rem] h-96 w-96 rounded-full bg-[#1A2770]/20 blur-3xl pointer-events-none" />
-      <div className="absolute top-1/3 left-1/4 h-64 w-64 rounded-full bg-[#2533A0]/10 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/3 h-48 w-48 rounded-full bg-[#1A2770]/15 blur-3xl pointer-events-none" />
-
       <div id="footer-top" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#4A6CF7]/40 to-transparent" />
 
       <div className="container mx-auto px-6 max-w-7xl relative z-10">
-        {/* Hidden keyword list for SEO across pages (visually hidden) */}
-        <ul className="sr-only">
-          {FOOTER_KEYWORDS.map((k) => (
-            <li key={k}>{k}</li>
-          ))}
-        </ul>
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
           {/* Left Column — Brand & Navigation */}
           <Reveal className="lg:col-span-4">
             <div className="space-y-6">
               <div className="space-y-3">
-                <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white">
+                <h2 className="text-4xl md:text-5xl leading-none tracking-tight text-white">
                   Dr. Kshiteez Puri
                 </h2>
-                <p className="max-w-md text-sm leading-relaxed text-blue-200/70">
+                <p className="max-w-md text-sm leading-relaxed text-blue-100/80">
                   Orthopedic Surgeon focused on clear diagnosis, thoughtful treatment, and patient-first care.
                 </p>
               </div>
-              <nav className="space-y-2.5" aria-label="Quick links">
-                <Link href="/services" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
+              <nav className="grid grid-cols-2 gap-x-6 gap-y-1" aria-label="Quick links">
+                <Link href="/services" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
                   Services
                 </Link>
-                <Link href="/orthopedic" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
+                <Link href="/orthopedic" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
                   Orthopedic
                 </Link>
-                <Link href="/conditions" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
+                <Link href="/conditions" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
                   Conditions
                 </Link>
-                <Link href="/ortho-doctor-near-me" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
+                <Link href="/ortho-doctor-near-me" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
                   Ortho Doctor Near Me
                 </Link>
-                <Link href="/symptoms" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
+                <Link href="/symptoms" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
                   Symptoms
                 </Link>
-                <Link href="/best-ortho-doctor-in-chitwan" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
+                <Link href="/best-ortho-doctor-in-chitwan" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
                   Chitwan Guide
                 </Link>
-                <Link href="/recovery" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
+                <Link href="/recovery" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
                   Recovery
                 </Link>
-                <Link href="/faq" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
+                <Link href="/faq" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
                   FAQs
                 </Link>
-                <Link href="/patient-guides" className="block text-sm text-blue-200/60 hover:text-white transition-colors duration-200">
+                <Link href="/patient-guides" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
                   Patient Guides
                 </Link>
               </nav>
@@ -170,19 +89,19 @@ export const Footer: React.FC = () => {
 
           {/* Middle Column — Reach Out Card */}
           <Reveal delay={80} className="lg:col-span-4">
-            <div className="rounded-[16px] border border-white/10 bg-[#101B4A]/80 p-6 md:p-7 shadow-lg backdrop-blur-sm h-full">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-300/80 mb-6">
+            <div className="border-t border-white/20 pt-6 h-full">
+              <h3 className="font-display text-xl text-white mb-6">
                 Reach Out
               </h3>
 
               <div className="space-y-4">
-                <p className="text-sm text-blue-200/80">
+                <p className="text-sm text-blue-100/85">
                   <span className="font-semibold text-white">Phone:</span>{' '}
                   <a href="tel:+9779866366061" className="transition-colors duration-200 hover:text-white">
                     +977 9866366061
                   </a>
                 </p>
-                <p className="text-sm text-blue-200/80">
+                <p className="text-sm text-blue-100/85">
                   <span className="font-semibold text-white">Email:</span>{' '}
                   <a
                     href="mailto:kshiteez_puri@outlook.com"
@@ -191,7 +110,7 @@ export const Footer: React.FC = () => {
                     kshiteez_puri@outlook.com
                   </a>
                 </p>
-                <p className="text-sm text-blue-200/80">
+                <p className="text-sm text-blue-100/85">
                   <span className="font-semibold text-white">Address:</span> Bharatpur 44200, Chitwan
                 </p>
               </div>
@@ -207,7 +126,7 @@ export const Footer: React.FC = () => {
                     rel="noopener noreferrer"
                     title={link.title}
                     aria-label={link.title}
-                    className="group inline-flex items-center gap-2 rounded-[8px] border border-white/15 bg-white/5 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-blue-200/70 transition-all duration-200 hover:bg-white hover:text-[#0B1437] hover:border-white hover:-translate-y-0.5"
+                    className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-blue-100/80 transition-all duration-200 hover:bg-white hover:text-[#0B1437] hover:border-white hover:-translate-y-0.5"
                   >
                     <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       {link.svgPath}
@@ -221,9 +140,9 @@ export const Footer: React.FC = () => {
 
           {/* Right Column — Map Card */}
           <Reveal delay={120} className="lg:col-span-4">
-            <div className="rounded-[16px] border border-white/10 bg-[#101B4A]/80 shadow-lg backdrop-blur-sm overflow-hidden h-full flex flex-col">
-              <div className="px-6 py-4 border-b border-white/10">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-300/80">
+            <div className="overflow-hidden h-full flex flex-col border-t border-white/20">
+              <div className="pt-6 pb-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-200/90">
                   Find the clinic
                 </p>
               </div>
@@ -247,10 +166,10 @@ export const Footer: React.FC = () => {
         {/* Bottom bar */}
         <div className="mt-12 border-t border-white/10 pt-6">
           <Reveal delay={160} className="flex flex-col items-center justify-between gap-3 text-center md:flex-row md:text-left">
-            <p className="text-xs text-blue-300/50">
+            <p className="text-xs text-blue-200/70">
               &copy; 2026 Dr. Kshiteez Puri Orthopedic Surgeon
             </p>
-            <p className="text-xs text-blue-300/40">
+            <p className="text-xs text-blue-200/65">
               A calm, clinical presence carried through every section of the site.
             </p>
           </Reveal>

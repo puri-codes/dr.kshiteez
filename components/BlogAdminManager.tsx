@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { RichTextEditor } from './RichTextEditor';
 
 interface ContentSection {
   heading: string;
@@ -91,17 +92,6 @@ function normalizeSection(section: Partial<ContentSection> & { items?: string[] 
   };
 }
 
-function syncSelectionWithEditor(editor: HTMLDivElement) {
-  editor.focus();
-  const selection = window.getSelection();
-  if (!selection || selection.rangeCount === 0) return null;
-
-  const range = selection.getRangeAt(0);
-  if (!editor.contains(range.commonAncestorContainer)) return null;
-
-  return range;
-}
-
 export const BlogAdminManager: React.FC = () => {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
@@ -113,8 +103,6 @@ export const BlogAdminManager: React.FC = () => {
   const [uploadingSectionIndex, setUploadingSectionIndex] = useState<number | null>(null);
   const [primaryKeyword, setPrimaryKeyword] = useState('');
   const [secondaryKeywords, setSecondaryKeywords] = useState('');
-  const editorRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const editorHtmlCache = useRef<Record<number, string>>({});
 
   const selectedPost = useMemo(
     () => posts.find((post) => post.id === selectedId) ?? null,
@@ -155,7 +143,6 @@ export const BlogAdminManager: React.FC = () => {
       setFormState(emptyBlog);
       setPrimaryKeyword('');
       setSecondaryKeywords('');
-      editorRefs.current = [];
     }
   }, [selectedPost]);
 
@@ -240,37 +227,6 @@ export const BlogAdminManager: React.FC = () => {
     });
   };
 
-  const insertBlockHtml = (index: number, html: string) => {
-    const editor = editorRefs.current[index];
-    if (!editor) return;
-
-    editor.focus();
-    const selection = window.getSelection();
-    if (!selection || selection.rangeCount === 0 || !editor.contains(selection.anchorNode)) {
-      editor.insertAdjacentHTML('beforeend', html);
-      syncEditorToState(index);
-      return;
-    }
-
-    const range = selection.getRangeAt(0);
-    const template = document.createElement('template');
-    template.innerHTML = html;
-    const fragment = template.content;
-    range.deleteContents();
-    range.insertNode(fragment);
-    editor.normalize();
-    syncEditorToState(index);
-  };
-
-  const syncEditorToState = (index: number) => {
-    const editor = editorRefs.current[index];
-    if (!editor) return;
-
-    const html = editor.innerHTML || '<p></p>';
-    editorHtmlCache.current[index] = html;
-    handleSectionChange(index, 'contentHtml', html);
-  };
-
   const handleAddSection = () => {
     setFormState((prev) => ({
       ...prev,
@@ -283,100 +239,6 @@ export const BlogAdminManager: React.FC = () => {
       ...prev,
       contentSections: prev.contentSections.filter((_, idx) => idx !== index),
     }));
-  };
-
-  const insertEditorHtml = (index: number, html: string) => {
-    const editor = editorRefs.current[index];
-    if (!editor) return;
-
-    editor.focus();
-
-    const selection = window.getSelection();
-    if (selection && selection.rangeCount > 0) {
-      const range = selection.getRangeAt(0);
-      if (editor.contains(range.commonAncestorContainer)) {
-        range.deleteContents();
-        const template = document.createElement('template');
-        template.innerHTML = html;
-        range.insertNode(template.content);
-        editor.normalize();
-        syncEditorToState(index);
-        return;
-      }
-    }
-
-    editor.insertAdjacentHTML('beforeend', html);
-    syncEditorToState(index);
-  };
-
-  const execEditorCommand = (index: number, command: string, value?: string) => {
-    const editor = editorRefs.current[index];
-    if (!editor) return;
-
-    editor.focus();
-
-    const beforeHtml = editor.innerHTML;
-    const selection = window.getSelection();
-    const selectionIsInsideEditor = Boolean(
-      selection &&
-        selection.rangeCount > 0 &&
-        editor.contains(selection.anchorNode)
-    );
-
-    window.requestAnimationFrame(() => {
-      if (!selectionIsInsideEditor) {
-        const range = document.createRange();
-        const targetNode = editor.lastChild || editor;
-        range.selectNodeContents(targetNode);
-        range.collapse(false);
-
-        if (selection) {
-          selection.removeAllRanges();
-          selection.addRange(range);
-        }
-      }
-
-      try {
-        if (command === 'insertUnorderedList') {
-          document.execCommand('insertUnorderedList', false, undefined);
-        } else if (command === 'insertOrderedList') {
-          document.execCommand('insertOrderedList', false, undefined);
-        } else if (command === 'formatBlock' && value === 'p') {
-          document.execCommand('formatBlock', false, '<p>');
-        } else {
-          document.execCommand(command, false, value);
-        }
-      } catch (error) {
-        console.warn('Rich text formatting command failed:', error);
-      }
-
-      window.setTimeout(() => {
-        editor.normalize();
-        if (!editor.innerHTML.trim()) {
-          editor.innerHTML = '<p></p>';
-        }
-
-        if (editor.innerHTML === beforeHtml) {
-          if (command === 'insertUnorderedList') {
-            insertEditorHtml(index, '<ul><li><br></li></ul>');
-          } else if (command === 'insertOrderedList') {
-            insertEditorHtml(index, '<ol><li><br></li></ol>');
-          } else if (command === 'formatBlock' && value === 'p') {
-            insertEditorHtml(index, '<p><br></p>');
-          }
-          return;
-        }
-
-        syncEditorToState(index);
-      }, 0);
-    });
-  };
-
-  const handleEditorPaste = (index: number, event: React.ClipboardEvent<HTMLDivElement>) => {
-    event.preventDefault();
-    const text = event.clipboardData.getData('text/plain');
-    document.execCommand('insertText', false, text);
-    window.setTimeout(() => syncEditorToState(index), 0);
   };
 
   const handleSectionImageUpload = async (index: number, file: File) => {
@@ -505,10 +367,10 @@ export const BlogAdminManager: React.FC = () => {
 
   return (
     <div className="grid grid-cols-1 gap-8 xl:grid-cols-[320px_1fr]">
-      <div className="space-y-6 rounded-[2rem] border border-gray-200 bg-white p-6 shadow-sm">
+      <div className="space-y-6 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#1a36e8]">Blog list</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#1a36e8]">Blog list</p>
             <h2 className="text-xl font-semibold text-[#0f172a]">Existing posts</h2>
           </div>
           <button type="button" onClick={handleNewPost} className="rounded-full bg-[#1a36e8] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#1226c7]">
@@ -546,11 +408,11 @@ export const BlogAdminManager: React.FC = () => {
         )}
       </div>
 
-      <div className="rounded-[2rem] border border-gray-200 bg-white p-6 shadow-sm">
+      <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
         <div className="space-y-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-gray-500">Blog editor</p>
+              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-gray-500">Blog editor</p>
               <h2 className="text-2xl font-semibold text-[#111827]">{selectedId ? 'Edit post' : 'Create new post'}</h2>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -687,7 +549,7 @@ export const BlogAdminManager: React.FC = () => {
             <div className="rounded-3xl border border-gray-200 bg-[#f8fafc] p-6 space-y-4">
               <div>
                 <h3 className="text-base font-semibold text-gray-900">Content section editor</h3>
-                <p className="mt-1 text-sm text-gray-500">Use the toolbar to add richer formatting. Content is stored as editable HTML instead of forced bullets.</p>
+                <p className="mt-1 text-sm text-gray-500">Write or paste here. Formatting is cleaned automatically so every article matches your site’s fonts and style.</p>
               </div>
 
               {formState.contentSections.length === 0 ? (
@@ -711,58 +573,12 @@ export const BlogAdminManager: React.FC = () => {
                       </label>
 
                       <div className="block">
-                        <div className="flex flex-wrap items-center justify-between gap-3">
-                          <span className="text-sm font-medium text-gray-700">Body content</span>
-                          <div className="flex flex-wrap gap-2">
-                            {[
-                              { command: 'bold', label: 'Bold' },
-                              { command: 'italic', label: 'Italic' },
-                              { command: 'underline', label: 'Underline' },
-                              { command: 'insertUnorderedList', label: 'Bullets' },
-                              { command: 'insertOrderedList', label: 'Numbered' },
-                              { command: 'formatBlock', value: 'p', label: 'Paragraph' },
-                              { command: 'removeFormat', label: 'Clear' },
-                            ].map(({ command, label, value }) => (
-                              <button
-                                key={command}
-                                type="button"
-                                onMouseDown={(event) => event.preventDefault()}
-                                onClick={() => execEditorCommand(idx, command, value)}
-                                className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs font-semibold text-gray-700 hover:border-[#1a36e8] hover:text-[#1a36e8]"
-                              >
-                                {label}
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-
-                        <div
-                          ref={(node) => {
-                            editorRefs.current[idx] = node;
-                          }}
-                          contentEditable
-                          suppressContentEditableWarning
-                          onInput={(event) => {
-                            const html = (event.currentTarget as HTMLDivElement).innerHTML;
-                            editorHtmlCache.current[idx] = html;
-                          }}
-                          onBlur={() => syncEditorToState(idx)}
-                          onPaste={(event) => handleEditorPaste(idx, event)}
-                          className="prose prose-sm prose-slate mt-2 min-h-40 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 outline-none focus:border-[#1a36e8] prose-p:my-2 prose-ul:my-2 prose-ol:my-2 prose-li:my-1 prose-ul:list-disc prose-ol:list-decimal prose-ul:pl-6 prose-ol:pl-6 prose-li:marker:text-gray-500"
-                          role="textbox"
-                          aria-label={`Section ${idx + 1} content editor`}
-                          dangerouslySetInnerHTML={{ __html: section.contentHtml || '<p></p>' }}
+                        <span className="text-sm font-medium text-gray-700">Body content</span>
+                        <RichTextEditor
+                          label={`Section ${idx + 1} body content`}
+                          value={section.contentHtml || ''}
+                          onChange={(html) => handleSectionChange(idx, 'contentHtml', html)}
                         />
-                        <p className="mt-2 text-xs text-gray-500">
-                          Paste text here, then use the toolbar for formatting. This prevents everything turning into bullet rows.
-                        </p>
-                        <div className="mt-4 rounded-2xl border border-dashed border-gray-200 bg-white p-4">
-                          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-gray-400">Preview</p>
-                          <div
-                            className="prose prose-sm max-w-none text-gray-600 prose-headings:text-[#111827] prose-a:text-[#1a36e8] prose-p:my-2 prose-ul:my-2 prose-ol:my-2 prose-li:my-1 prose-ul:list-disc prose-ol:list-decimal prose-ul:pl-6 prose-ol:pl-6"
-                            dangerouslySetInnerHTML={{ __html: section.contentHtml || '<p></p>' }}
-                          />
-                        </div>
                       </div>
 
                       <div className="border-t border-gray-100 pt-4">

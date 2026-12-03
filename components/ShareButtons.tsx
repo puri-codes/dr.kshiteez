@@ -25,7 +25,7 @@ export const ShareButtons: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-4 border-l border-gray-100 pl-4">
-      <span className="text-xs font-bold uppercase tracking-wider text-gray-400">Share</span>
+      <span className="text-xs font-bold uppercase tracking-wider text-gray-500">Share</span>
       <a
         href={fbShareUrl}
         target="_blank"

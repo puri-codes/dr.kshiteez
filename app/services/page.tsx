@@ -4,6 +4,7 @@ import { Navbar } from '../../components/Navbar';
 import { Footer } from '../../components/Footer';
 import { Reveal } from '../../components/Reveal';
 import Link from 'next/link';
+import { Label } from '../../components/Label';
 
 export const metadata: Metadata = {
   title: 'Orthopedic Services | Dr. Kshiteez Puri Nepal',
@@ -107,14 +108,12 @@ export default function ServicesPage() {
     <div className="min-h-screen bg-white text-[#171717] font-sans selection:bg-[#1a36e8] selection:text-white">
       <Navbar />
 
-      <main className="pt-32">
+      <main id="main-content" className="pt-32">
         <section className="py-16 md:py-24 bg-white">
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="text-center max-w-4xl mx-auto mb-16">
               <Reveal>
-                <p className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-4">
-                  SERVICES — ORTHOPEDIC SURGEON NEPAL
-                </p>
+                <Label className="mb-4">SERVICES — ORTHOPEDIC SURGEON NEPAL</Label>
               </Reveal>
               <Reveal delay={100}>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-[#1a36e8] tracking-tight">
@@ -134,7 +133,7 @@ export default function ServicesPage() {
               {servicesList.map((service, index) => (
                 <Reveal key={index} delay={100 + index * 50}>
                   <Link href={`/services/${service.slug}`} className="block h-full">
-                    <div className="bg-white rounded-2xl p-6 md:p-8 border border-gray-100 shadow-sm hover:shadow-md hover:border-[#1a36e8]/20 transition-all duration-300 h-full group">
+                    <div className="bg-white rounded-md p-6 md:p-8 border border-gray-100 hover:shadow-md hover:border-[#1a36e8]/20 transition-all duration-300 h-full group">
                       <div className="flex items-start gap-4">
                         <div className="w-12 h-12 rounded-full bg-[#1a36e8]/10 flex items-center justify-center flex-shrink-0">
                           {service.icon}
@@ -161,10 +160,10 @@ export default function ServicesPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-16 md:py-24 bg-brand-light/30">
+        <section className="py-16 md:py-24 bg-brand-light">
           <div className="container mx-auto px-6 max-w-7xl text-center">
             <Reveal>
-              <h2 className="text-3xl md:text-4xl font-medium text-[#1a36e8] tracking-tight mb-4">
+              <h2 className="text-3xl md:text-4xl text-[#1a36e8] tracking-tight mb-4">
                 Not sure which service you need?
               </h2>
               <p className="text-gray-600 max-w-2xl mx-auto mb-8">

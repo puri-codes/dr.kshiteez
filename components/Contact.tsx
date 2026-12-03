@@ -2,32 +2,45 @@
 
 import React from 'react';
 import { Reveal } from './Reveal';
+import { Label } from './Label';
 import { useAmbientBackground } from '../hooks/useAmbientBackground';
 
 export const Contact: React.FC = () => {
   const { sectionRef, canvasRef } = useAmbientBackground();
 
+  // No backend is configured, so send through the visitor's mail app,
+  // addressed to the clinic email already published on the site.
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const name = `${data.get('firstName') ?? ''} ${data.get('lastName') ?? ''}`.trim();
+    const body = `${data.get('message') ?? ''}
+
+${name}
+${data.get('email') ?? ''}`;
+    const subject = `Consultation enquiry from ${name}`;
+    window.location.href = `mailto:kshiteez_puri@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
   return (
     <section
       id="contact"
       ref={sectionRef}
-      className="relative isolate min-h-[100svh] py-32 md:py-48 overflow-hidden bg-[#F5F7FA]"
+      className="relative isolate py-24 md:py-36 overflow-hidden bg-[#F5F7FA]"
     >
       <canvas ref={canvasRef} className="absolute inset-0 z-0 h-full w-full pointer-events-none" aria-hidden="true" />
       <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-b from-white/20 via-white/0 to-white/75" />
 
-      <div className="container mx-auto px-6 relative z-10 max-w-4xl flex flex-col items-center text-center">
+      <div className="container mx-auto px-6 relative z-10 max-w-3xl flex flex-col items-center text-center">
         
         <Reveal>
-          <h2 className="text-sm font-medium text-gray-600 uppercase tracking-widest mb-6 bg-white/50 px-4 py-1 rounded-full inline-block backdrop-blur-sm">
-            BOOK AN ORTHOPEDIC CONSULTATION
-          </h2>
+          <Label className="mb-6 justify-center">BOOK AN ORTHOPEDIC CONSULTATION</Label>
         </Reveal>
         
         <Reveal delay={100}>
-          <h3 className="text-4xl md:text-5xl lg:text-6xl font-medium text-[#1a36e8] tracking-tight mb-6 max-w-3xl leading-tight">
+          <h2 className="text-4xl md:text-5xl lg:text-7xl text-[#1a36e8] tracking-tight mb-12 md:mb-16 max-w-3xl leading-[1.05]">
             Reach Me Out
-          </h3>
+          </h2>
         </Reveal>
 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
@@ -41,52 +54,59 @@ export const Contact: React.FC = () => {
         }) }} />
 
         <Reveal delay={200} className="w-full">
-          <form className="w-full flex flex-col gap-6" onSubmit={(e) => e.preventDefault()}>
+          <form className="w-full flex flex-col gap-8" onSubmit={handleSubmit}>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="flex flex-col text-left">
-                <label htmlFor="firstName" className="text-sm font-medium text-gray-700 mb-2 ml-4">First name *</label>
+                <label htmlFor="firstName" className="text-[0.95rem] font-medium text-gray-800 mb-1">First name *</label>
                 <input 
                   type="text" 
                   id="firstName" 
+                  name="firstName"
+                  autoComplete="given-name"
                   required
-                  className="w-full bg-white/60 backdrop-blur-md border border-white/80 rounded-2xl px-6 py-4 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#1a36e8]/50 transition-all"
+                  className="field"
                 />
               </div>
               <div className="flex flex-col text-left">
-                <label htmlFor="lastName" className="text-sm font-medium text-gray-700 mb-2 ml-4">Last name *</label>
+                <label htmlFor="lastName" className="text-[0.95rem] font-medium text-gray-800 mb-1">Last name *</label>
                 <input 
                   type="text" 
                   id="lastName" 
+                  name="lastName"
+                  autoComplete="family-name"
                   required
-                  className="w-full bg-white/60 backdrop-blur-md border border-white/80 rounded-2xl px-6 py-4 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#1a36e8]/50 transition-all"
+                  className="field"
                 />
               </div>
             </div>
 
             <div className="flex flex-col text-left">
-              <label htmlFor="email" className="text-sm font-medium text-gray-700 mb-2 ml-4">Email *</label>
+              <label htmlFor="email" className="text-[0.95rem] font-medium text-gray-800 mb-1">Email *</label>
               <input 
                 type="email" 
                 id="email" 
+                name="email"
+                autoComplete="email"
                 required
-                className="w-full bg-white/60 backdrop-blur-md border border-white/80 rounded-2xl px-6 py-4 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#1a36e8]/50 transition-all"
+                className="field"
               />
             </div>
 
             <div className="flex flex-col text-left">
-              <label htmlFor="message" className="text-sm font-medium text-gray-700 mb-2 ml-4">Message</label>
+              <label htmlFor="message" className="text-[0.95rem] font-medium text-gray-800 mb-1">Message</label>
               <textarea 
                 id="message" 
+                name="message"
                 rows={4}
-                className="w-full bg-white/60 backdrop-blur-md border border-white/80 rounded-2xl px-6 py-4 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#1a36e8]/50 transition-all resize-none"
+                className="field resize-none"
               ></textarea>
             </div>
 
             <div className="mt-4">
               <button 
                 type="submit" 
-                className="w-full bg-black text-white font-medium rounded-full py-4 hover:bg-neutral-800 transition-colors duration-300 shadow-lg shadow-black/20"
+                className="w-full min-h-14 rounded-full bg-black text-base font-medium text-white transition-colors duration-300 hover:bg-[#1a36e8]"
               >
                 Send
               </button>

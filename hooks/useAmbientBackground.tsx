@@ -74,6 +74,8 @@ export function useAmbientBackground() {
     let height = 0;
     let rafId = 0;
     let disposed = false;
+    let inView = true;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const state = {
       grainOpacity: 0.04,
@@ -85,7 +87,8 @@ export function useAmbientBackground() {
 
     const resize = () => {
       const rect = section.getBoundingClientRect();
-      const pixelRatio = window.devicePixelRatio || 1;
+      // The background is soft gradients and grain: no need for retina resolution
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
 
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
@@ -348,8 +351,16 @@ export function useAmbientBackground() {
         }
       }
 
-      rafId = window.requestAnimationFrame(animate);
+      rafId = !reduceMotion && inView ? window.requestAnimationFrame(animate) : 0;
     };
+
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView && !rafId && !disposed && !reduceMotion) {
+        rafId = window.requestAnimationFrame(animate);
+      }
+    });
+    visibilityObserver.observe(section);
 
     window.addEventListener('resize', resize);
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -361,6 +372,7 @@ export function useAmbientBackground() {
     return () => {
       disposed = true;
       window.cancelAnimationFrame(rafId);
+      visibilityObserver.disconnect();
       resizeObserver?.disconnect();
       window.removeEventListener('load', handleWindowLoad);
       window.removeEventListener('resize', resize);

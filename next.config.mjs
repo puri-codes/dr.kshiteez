@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  compress: true,
+  poweredByHeader: false,
   images: {
     unoptimized: true,
   },
@@ -32,9 +34,10 @@ const nextConfig = {
         ],
       },
       {
+        // Filenames are not content-hashed, so use a long-but-revalidated cache
         source: '/images/(.*)',
         headers: [
-          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+          { key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' },
         ],
       },
       {

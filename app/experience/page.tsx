@@ -3,6 +3,7 @@ import React from 'react';
 import { Navbar } from '../../components/Navbar';
 import { Footer } from '../../components/Footer';
 import { Reveal } from '../../components/Reveal';
+import { Label } from '../../components/Label';
 
 export const metadata: Metadata = {
   title: 'Experience | Dr. Kshiteez Puri — Orthopedic Surgeon Nepal',
@@ -60,14 +61,12 @@ export default function ExperiencePage() {
     <div className="min-h-screen bg-white text-[#171717] font-sans selection:bg-[#1a36e8] selection:text-white">
       <Navbar />
 
-      <main className="pt-32">
+      <main id="main-content" className="pt-32">
         <section className="py-16 md:py-24 bg-white">
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="text-center mb-16">
               <Reveal>
-                <p className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-4">
-                  EXPERIENCE — ORTHOPEDIC CARE NEPAL
-                </p>
+                <Label className="mb-4">EXPERIENCE — ORTHOPEDIC CARE NEPAL</Label>
               </Reveal>
               <Reveal delay={100}>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-[#1a36e8] tracking-tight">
@@ -85,7 +84,7 @@ export default function ExperiencePage() {
             <div className="max-w-4xl mx-auto flex flex-col gap-8">
               {experiences.map((exp, index) => (
                 <Reveal key={index} delay={200 + index * 100}>
-                  <div className="bg-white/60 backdrop-blur-sm border border-gray-100 rounded-2xl p-8 md:p-10 hover:bg-white hover:shadow-md transition-all duration-300">
+                  <div className="bg-white/60 backdrop-blur-sm border border-gray-100 rounded-md p-8 md:p-10 hover:bg-white hover:shadow-md transition-all duration-300">
                     <div className="flex items-start gap-2 mb-4">
                       <span className="w-2.5 h-2.5 rounded-full bg-[#1a36e8] flex-shrink-0 mt-2"></span>
                       <div>
@@ -94,7 +93,7 @@ export default function ExperiencePage() {
                           {exp.role}
                         </p>
                         {exp.location && (
-                          <p className="text-xs text-gray-400 uppercase tracking-wider mt-1">
+                          <p className="text-xs text-gray-500 uppercase tracking-wider mt-1">
                             {exp.location}
                           </p>
                         )}

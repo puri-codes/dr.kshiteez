@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { Reveal } from './Reveal';
+import { Label } from './Label';
 
 export type FaqItem = {
   question: string;
@@ -52,13 +53,14 @@ export function SeoResourcePage({
   return (
     <div className="min-h-screen bg-white text-[#171717] font-sans selection:bg-[#1a36e8] selection:text-white">
       <Navbar />
-      <main className="pt-32">
+      <main id="main-content" className="pt-32">
         <section className="py-16 md:py-24 bg-white">
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
               <div className="lg:col-span-8">
                 <Reveal>
-                  <p className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-5">
+                  <p className="mb-6 flex items-center gap-3 text-[0.95rem] font-medium text-gray-700">
+                    <span aria-hidden="true" className="h-px w-8 bg-[#1a36e8]" />
                     {eyebrow}
                   </p>
                 </Reveal>
@@ -80,8 +82,8 @@ export function SeoResourcePage({
               </div>
               <div className="lg:col-span-4">
                 <Reveal delay={140}>
-                  <div className="rounded-[2rem] border border-gray-100 bg-brand-light/30 p-6 shadow-sm">
-                    <div className="rounded-[1.5rem] overflow-hidden">
+                  <div className="rounded-md border border-gray-100 bg-brand-light p-6">
+                    <div className="rounded-md overflow-hidden">
                       <img
                         src="/images/dr-kshiteez-puri.jpeg"
                         alt={imageAlt}
@@ -123,24 +125,22 @@ export function SeoResourcePage({
           </div>
         </section>
 
-        <section className="py-16 md:py-24 bg-brand-light/30">
+        <section className="py-16 md:py-24 bg-brand-light">
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
               <div className="md:col-span-4">
                 <Reveal>
-                  <p className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-4">
-                    ANSWER-FIRST OVERVIEW
-                  </p>
+                  <Label className="mb-4">ANSWER-FIRST OVERVIEW</Label>
                 </Reveal>
                 <Reveal delay={80}>
-                  <h2 className="text-3xl md:text-4xl font-medium text-[#1a36e8] tracking-tight">
+                  <h2 className="text-3xl md:text-4xl text-[#1a36e8] tracking-tight">
                     Direct, useful guidance
                   </h2>
                 </Reveal>
               </div>
               <div className="md:col-span-8">
                 <Reveal delay={120}>
-                  <div className="rounded-[2rem] bg-white border border-gray-100 p-6 md:p-8 shadow-sm">
+                  <div className="rounded-md bg-white border border-gray-100 p-6 md:p-8">
                     <p className="text-gray-700 leading-relaxed">
                       {summary}
                     </p>
@@ -152,17 +152,12 @@ export function SeoResourcePage({
         </section>
 
         {sections.map((section, index) => (
-          <section key={section.title} className={`py-16 md:py-24 ${index % 2 === 0 ? 'bg-white' : 'bg-brand-light/30'}`}>
+          <section key={section.title} className={`py-16 md:py-24 ${index % 2 === 0 ? 'bg-white' : 'bg-brand-light'}`}>
             <div className="container mx-auto px-6 max-w-7xl">
               <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
                 <div className="md:col-span-4">
-                  <Reveal>
-                    <p className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-4">
-                      {String(index + 1).padStart(2, '0')}
-                    </p>
-                  </Reveal>
-                  <Reveal delay={80}>
-                    <h2 className="text-3xl md:text-4xl font-medium text-[#1a36e8] tracking-tight">
+                                    <Reveal delay={80}>
+                    <h2 className="text-3xl md:text-4xl text-[#1a36e8] tracking-tight">
                       {section.title}
                     </h2>
                   </Reveal>
@@ -184,14 +179,14 @@ export function SeoResourcePage({
             <div className="container mx-auto px-6 max-w-7xl">
               <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
                 <div className="md:col-span-4">
-                  <p className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-4">FAQ</p>
-                  <h2 className="text-3xl md:text-4xl font-medium text-[#1a36e8] tracking-tight">
+                  <Label className="mb-4">FAQ</Label>
+                  <h2 className="text-3xl md:text-4xl text-[#1a36e8] tracking-tight">
                     Common questions
                   </h2>
                 </div>
                 <div className="md:col-span-8 space-y-4">
                   {faqs.map((faq) => (
-                    <div key={faq.question} className="rounded-2xl border border-gray-100 bg-brand-light/30 p-6 shadow-sm">
+                    <div key={faq.question} className="rounded-md border border-gray-100 bg-brand-light p-6">
                       <h3 className="text-lg font-medium text-gray-900">{faq.question}</h3>
                       <p className="mt-3 text-gray-600 leading-relaxed">{faq.answer}</p>
                     </div>
@@ -202,13 +197,13 @@ export function SeoResourcePage({
           </section>
         ) : null}
 
-        <section className="py-16 md:py-24 bg-brand-light/30">
+        <section className="py-16 md:py-24 bg-brand-light">
           <div className="container mx-auto px-6 max-w-7xl">
-            <div className="rounded-[2rem] bg-white border border-gray-100 p-8 md:p-10 shadow-sm">
+            <div className="rounded-md bg-white border border-gray-100 p-8 md:p-10">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-8">
-                  <p className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-3">RELATED</p>
-                  <h2 className="text-3xl md:text-4xl font-medium text-[#1a36e8] tracking-tight">
+                  <Label className="mb-3">RELATED</Label>
+                  <h2 className="text-3xl md:text-4xl text-[#1a36e8] tracking-tight">
                     Helpful next steps
                   </h2>
                 </div>
@@ -230,10 +225,8 @@ export function SeoResourcePage({
 
         <section className="py-16 md:py-24 bg-white">
           <div className="container mx-auto px-6 max-w-7xl text-center">
-            <p className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-4">
-              APPOINTMENT
-            </p>
-            <h2 className="text-3xl md:text-4xl font-medium text-[#1a36e8] tracking-tight">
+            <Label className="mb-4">APPOINTMENT</Label>
+            <h2 className="text-3xl md:text-4xl text-[#1a36e8] tracking-tight">
               Discuss your orthopedic concern
             </h2>
             <p className="mt-4 text-gray-600 max-w-2xl mx-auto leading-relaxed">

@@ -1,3 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: 'ss01', 'kern';
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), Georgia, serif;
+    font-variation-settings: 'SOFT' 60;
+    font-weight: 450;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+:root {
+  --brand-blue: #1a36e8;
+  --brand-ink: #171717;
+  --brand-mist: #f5f7fa;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 html,
 body {
   margin: 0;
@@ -8,6 +40,10 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-padding-top: 6rem;
 }
 
 * {
@@ -34,4 +70,386 @@ body::-webkit-scrollbar-thumb:hover {
 .text-outline {
   -webkit-text-stroke: 1px #1a36e8;
   color: transparent;
+}
+
+/* Visible keyboard focus everywhere, without showing it on mouse clicks */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 10000;
+  padding: 0.6rem 1rem;
+  border-radius: 9999px;
+  background: #000;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transform: translateY(-200%);
+  transition: transform 0.2s var(--ease-out-expo);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Scroll reveal: content stays visible without JS and under reduced motion */
+.reveal {
+  opacity: 0;
+  transform: translate3d(var(--reveal-x, 0), var(--reveal-y, 10px), 0);
+  transition:
+    opacity 0.7s var(--ease-out-expo),
+    transform 0.7s var(--ease-out-expo);
+}
+
+.reveal[data-visible='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* One orchestrated moment: hero name rises line by line */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  opacity: 0;
+  animation: rise 0.9s var(--ease-out-expo) forwards;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* Paper-style form field */
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid rgba(23, 23, 23, 0.35);
+  padding: 0.75rem 0;
+  font-size: 1.125rem;
+  color: #171717;
+  border-radius: 0;
+  transition: border-color 0.2s;
+}
+
+.field:hover {
+  border-bottom-color: rgba(23, 23, 23, 0.7);
+}
+
+.field:focus {
+  outline: none;
+  border-bottom-color: #1a36e8;
+  box-shadow: 0 1.5px 0 0 #1a36e8;
+}
+
+/* Small uppercase tags authored as headings stay in the sans face */
+:is(h1, h2, h3, h4).uppercase:not([class*='text-4xl']):not([class*='text-5xl']):not([class*='text-6xl']) {
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+/* ------------------------------------------------------------------
+   Article body typography. Used by the admin editor AND the public
+   blog page, so what you write is exactly what visitors read.
+   ------------------------------------------------------------------ */
+.rich-content {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: #374151;
+  overflow-wrap: anywhere;
+}
+
+.rich-content > * + * {
+  margin-top: 1.1em;
+}
+
+.rich-content p {
+  margin: 0;
+}
+
+.rich-content p + p {
+  margin-top: 1.1em;
+}
+
+.rich-content h2,
+.rich-content h3,
+.rich-content h4 {
+  font-family: var(--font-display), Georgia, serif;
+  color: #171717;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-variation-settings: 'SOFT' 60;
+  text-wrap: balance;
+}
+
+.rich-content h2 {
+  font-size: 1.85rem;
+  font-weight: 450;
+  margin-top: 2em;
+}
+
+.rich-content h3 {
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin-top: 1.7em;
+}
+
+.rich-content h4 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 1.5em;
+}
+
+.rich-content > :first-child {
+  margin-top: 0;
+}
+
+.rich-content strong {
+  font-weight: 650;
+  color: #171717;
+}
+
+.rich-content em {
+  font-style: italic;
+}
+
+.rich-content a {
+  color: #1a36e8;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.rich-content a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.rich-content ul,
+.rich-content ol {
+  padding-left: 1.5rem;
+}
+
+.rich-content ul {
+  list-style: disc;
+}
+
+.rich-content ol {
+  list-style: decimal;
+}
+
+.rich-content li {
+  padding-left: 0.25rem;
+}
+
+.rich-content li + li {
+  margin-top: 0.45em;
+}
+
+.rich-content li::marker {
+  color: #1a36e8;
+}
+
+.rich-content li > ul,
+.rich-content li > ol {
+  margin-top: 0.45em;
+}
+
+.rich-content blockquote {
+  border-left: 3px solid #1a36e8;
+  padding: 0.1rem 0 0.1rem 1.25rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #171717;
+}
+
+/* Editor-only affordances */
+.rich-content-editor {
+  background: #fff;
+  caret-color: #1a36e8;
+}
+
+.rich-content-editor[data-empty='true'] > p:first-child::before {
+  content: attr(data-placeholder);
+  color: #9ca3af;
+  pointer-events: none;
+  float: left;
+  height: 0;
+}
+
+.rich-content-editor ::selection {
+  background: rgba(26, 54, 232, 0.2);
+}
+
+/* ------------------------------------------------------------------
+   Route loader
+   ------------------------------------------------------------------ */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 90% at 70% 10%, #e6edff 0%, #f5f7fa 55%, #ffffff 100%);
+  opacity: 0;
+  animation: loader-in 0.35s ease-out 0.15s forwards;
+}
+
+.loader-bar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  overflow: hidden;
+  background: rgba(26, 54, 232, 0.12);
+}
+
+.loader-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: #1a36e8;
+  border-radius: 999px;
+  animation: loader-bar 1.3s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.loader-stage {
+  text-align: center;
+}
+
+.loader-name {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: #1a36e8;
+  animation: loader-breathe 2.4s ease-in-out infinite;
+}
+
+.loader-name em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.loader-line {
+  display: block;
+  width: clamp(9rem, 28vw, 14rem);
+  height: 14px;
+  margin: 0.9rem auto 0;
+  overflow: visible;
+}
+
+.loader-line path {
+  fill: none;
+  stroke: #1a36e8;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: loader-draw 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes loader-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes loader-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@keyframes loader-draw {
+  0% {
+    stroke-dashoffset: 260;
+    opacity: 1;
+  }
+  60% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  85% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 260;
+    opacity: 0;
+  }
+}
+
+@keyframes loader-breathe {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    animation-duration: 0.01ms;
+    animation-delay: 0.3s;
+  }
+
+  .loader-bar::after {
+    width: 100%;
+    animation: none;
+    opacity: 0.5;
+  }
+
+  .loader-name,
+  .loader-line path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 }

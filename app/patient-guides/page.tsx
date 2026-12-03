@@ -4,6 +4,7 @@ import { Navbar } from '../../components/Navbar';
 import { Footer } from '../../components/Footer';
 import { Reveal } from '../../components/Reveal';
 import Link from 'next/link';
+import { Label } from '../../components/Label';
 
 export const metadata: Metadata = {
   title: 'Patient Education Guides | Dr. Kshiteez Puri Nepal',
@@ -32,12 +33,12 @@ export default function PatientGuidesPage() {
   return (
     <div className="min-h-screen bg-white text-[#171717] font-sans selection:bg-[#1a36e8] selection:text-white">
       <Navbar />
-      <main className="pt-32">
+      <main id="main-content" className="pt-32">
         <section className="py-16 md:py-24 bg-white">
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="text-center max-w-4xl mx-auto mb-16">
               <Reveal>
-                <p className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-4">PATIENT EDUCATION</p>
+                <Label className="mb-4">PATIENT EDUCATION</Label>
               </Reveal>
               <Reveal delay={100}>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-[#1a36e8] tracking-tight">Patient Education Guides</h1>
@@ -51,7 +52,7 @@ export default function PatientGuidesPage() {
               {guides.map((guide, i) => (
                 <Reveal key={i} delay={100 + i * 50}>
                   <Link href={guide.link} className="block h-full">
-                    <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md hover:border-[#1a36e8]/20 transition-all h-full">
+                    <div className="bg-white rounded-md p-6 border border-gray-100 hover:shadow-md hover:border-[#1a36e8]/20 transition-all h-full">
                       <h2 className="text-lg font-medium text-gray-900 mb-3">{guide.title}</h2>
                       <p className="text-sm text-gray-500 leading-relaxed">{guide.summary}</p>
                       <span className="inline-flex items-center gap-1 mt-3 text-sm font-semibold text-[#1a36e8] hover:gap-2 transition-all">Read guide &rarr;</span>
@@ -63,10 +64,10 @@ export default function PatientGuidesPage() {
           </div>
         </section>
 
-        <section className="py-16 md:py-24 bg-brand-light/30">
+        <section className="py-16 md:py-24 bg-brand-light">
           <div className="container mx-auto px-6 max-w-7xl text-center">
             <Reveal>
-              <h2 className="text-3xl md:text-4xl font-medium text-[#1a36e8] tracking-tight mb-4">Need Personalized Advice?</h2>
+              <h2 className="text-3xl md:text-4xl text-[#1a36e8] tracking-tight mb-4">Need Personalized Advice?</h2>
               <p className="text-gray-600 max-w-2xl mx-auto mb-8">While these guides provide general information, your specific situation may require individual medical advice.</p>
               <Link href="/contact" className="group inline-flex items-center justify-center gap-3 rounded-full bg-black px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-neutral-800 hover:scale-105">
                 Book a Consultation

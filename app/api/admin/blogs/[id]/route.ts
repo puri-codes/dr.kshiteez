@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { requireAdminAuth } from '../../../../../lib/admin';
 import { deleteBlogPost, getBlogPostById, updateBlogPost } from '../../../../../lib/blog';
+import { revalidatePath } from 'next/cache';
 
 interface BlogRouteContext {
   params: Promise<{
@@ -41,6 +42,9 @@ export async function PUT(request: Request, context: BlogRouteContext) {
       return NextResponse.json({ error: 'Unable to update post' }, { status: 404 });
     }
 
+    revalidatePath('/');
+    revalidatePath('/blogs');
+    revalidatePath('/blogs/[slug]', 'page');
     return NextResponse.json({ post: updated });
   } catch (error) {
     console.error('Failed to update blog post:', error);
@@ -62,6 +66,9 @@ export async function DELETE(request: Request, context: BlogRouteContext) {
       return NextResponse.json({ error: 'Unable to delete post' }, { status: 404 });
     }
 
+    revalidatePath('/');
+    revalidatePath('/blogs');
+    revalidatePath('/blogs/[slug]', 'page');
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Failed to delete blog post:', error);

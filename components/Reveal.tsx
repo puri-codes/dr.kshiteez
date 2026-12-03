@@ -10,35 +10,36 @@ interface RevealProps {
   direction?: 'up' | 'down' | 'left' | 'right' | 'none';
 }
 
-export const Reveal: React.FC<RevealProps> = ({ 
-  children, 
-  className = '', 
+const OFFSETS: Record<NonNullable<RevealProps['direction']>, { x: string; y: string }> = {
+  up: { x: '0px', y: '16px' },
+  down: { x: '0px', y: '-16px' },
+  left: { x: '16px', y: '0px' },
+  right: { x: '-16px', y: '0px' },
+  none: { x: '0px', y: '0px' },
+};
+
+export const Reveal: React.FC<RevealProps> = ({
+  children,
+  className = '',
   delay = 0,
-  direction = 'up' 
+  direction = 'up',
 }) => {
   const { ref, isVisible } = useScrollReveal();
+  const offset = OFFSETS[direction] ?? OFFSETS.up;
 
-  const getTransform = () => {
-    switch (direction) {
-      case 'up': return 'translateY(40px)';
-      case 'down': return 'translateY(-40px)';
-      case 'left': return 'translateX(40px)';
-      case 'right': return 'translateX(-40px)';
-      case 'none': return 'translate(0)';
-      default: return 'translateY(40px)';
-    }
-  };
-
-  const style: React.CSSProperties = {
-    opacity: isVisible ? 1 : 0,
-    transform: isVisible ? 'translate(0)' : getTransform(),
-    transition: `opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)`,
-    transitionDelay: `${delay}ms`,
-    willChange: 'opacity, transform',
-  };
+  const style = {
+    '--reveal-x': offset.x,
+    '--reveal-y': offset.y,
+    transitionDelay: `${Math.min(delay, 400)}ms`,
+  } as React.CSSProperties;
 
   return (
-    <div ref={ref} style={style} className={className}>
+    <div
+      ref={ref}
+      style={style}
+      data-visible={isVisible}
+      className={`reveal ${className}`}
+    >
       {children}
     </div>
   );

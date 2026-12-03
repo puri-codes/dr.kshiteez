@@ -8,7 +8,8 @@ import { Footer } from '../../components/Footer';
 import { getFeaturedBlogPosts, getPublishedBlogPosts } from '../../lib/blog';
 import Link from 'next/link';
 
-export const dynamic = 'force-dynamic';
+// Cached and refreshed at most once a minute; admin saves refresh it immediately.
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Blogs | Dr. Kshiteez Puri',
@@ -28,7 +29,7 @@ export default async function BlogsPage() {
     <div className="min-h-screen bg-white text-[#171717] font-sans selection:bg-[#1a36e8] selection:text-white">
       <Navbar />
 
-      <main>
+      <main id="main-content">
         <BlogHero />
 
         {/* Featured Blogs Section */}
@@ -37,7 +38,7 @@ export default async function BlogsPage() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-20">
               <div className="md:col-span-3">
                 <Reveal>
-                  <h2 className="text-sm font-medium text-gray-500 uppercase tracking-widest">
+                  <h2 className="text-xs md:text-sm font-semibold text-gray-600 uppercase tracking-[0.14em]">
                     FEATURED BLOGS
                   </h2>
                 </Reveal>
@@ -58,7 +59,7 @@ export default async function BlogsPage() {
 
             <div className="flex flex-col gap-24 md:gap-28">
               {featuredPosts.length === 0 ? (
-                <div className="rounded-[2rem] border border-gray-100 bg-white p-10 text-center text-gray-500 shadow-sm">
+                <div className="rounded-md border border-gray-100 bg-white p-10 text-center text-gray-500">
                   No featured blog posts are published yet.
                 </div>
               ) : (
@@ -81,7 +82,7 @@ export default async function BlogsPage() {
                           </p>
                         </Reveal>
                         <Reveal delay={260}>
-                          <p className="text-sm uppercase tracking-[0.24em] text-gray-400 mb-4 font-semibold">
+                          <p className="text-sm uppercase tracking-[0.14em] text-gray-500 mb-4 font-semibold">
                             {post.category} · {post.readTime}
                           </p>
                         </Reveal>
@@ -102,7 +103,7 @@ export default async function BlogsPage() {
                         <Reveal delay={300} direction="left">
                           <Link
                             href={`/blogs/${post.slug}`}
-                            className="block rounded-[2rem] overflow-hidden hover:scale-[1.01] transition-transform duration-300 shadow-sm"
+                            className="block rounded-md overflow-hidden hover:scale-[1.01] transition-transform duration-300"
                           >
                             <ParallaxImage
                               src={post.imageUrl || '/images/blog.jpg'}
@@ -121,19 +122,19 @@ export default async function BlogsPage() {
         </section>
 
         {/*
-        <section id="blog-detail" className="py-24 md:py-32 bg-brand-light/30">
+        <section id="blog-detail" className="py-24 md:py-32 bg-brand-light">
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 mb-20">
               <div className="lg:col-span-3">
                 <Reveal>
-                  <h2 className="text-sm font-medium text-gray-500 uppercase tracking-widest">
+                  <h2 className="text-xs md:text-sm font-semibold text-gray-600 uppercase tracking-[0.14em]">
                     DETAILED BLOGS
                   </h2>
                 </Reveal>
               </div>
               <div className="lg:col-span-7">
                 <Reveal delay={100}>
-                  <h3 className="text-4xl md:text-5xl font-medium text-[#1a36e8] tracking-tight mb-6">
+                  <h3 className="text-4xl md:text-5xl text-[#1a36e8] tracking-tight mb-6">
                     Deeper reads with practical takeaways
                   </h3>
                 </Reveal>
@@ -148,7 +149,7 @@ export default async function BlogsPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
               <div className="lg:col-span-7 flex flex-col gap-16">
                 {detailedArticles.length === 0 ? (
-                  <div className="rounded-[2rem] border border-gray-100 bg-white p-10 text-gray-500 shadow-sm text-center">
+                  <div className="rounded-md border border-gray-100 bg-white p-10 text-gray-500 text-center">
                     No additional published blog posts are available yet.
                   </div>
                 ) : (
@@ -156,7 +157,7 @@ export default async function BlogsPage() {
                     const reversed = index % 2 === 1;
 
                     return (
-                      <div key={article.id} className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center bg-white rounded-[2rem] p-6 md:p-8 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                      <div key={article.id} className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center bg-white rounded-md p-6 md:p-8 border border-gray-100 hover:shadow-md transition-shadow">
                         <div className={`md:col-span-6 flex flex-col justify-center order-2 md:order-1 ${reversed ? 'md:order-2' : ''}`}>
                           <Reveal delay={100}>
                             <Link href={`/blogs/${article.slug}`} className="hover:text-[#1a36e8] transition-colors">
@@ -171,7 +172,7 @@ export default async function BlogsPage() {
                             </p>
                           </Reveal>
                           <Reveal delay={260}>
-                            <p className="text-xs uppercase tracking-[0.24em] text-gray-400 mb-3 font-semibold">
+                            <p className="text-xs uppercase tracking-[0.14em] text-gray-500 mb-3 font-semibold">
                               {article.category} · {article.readTime}
                             </p>
                           </Reveal>
@@ -192,7 +193,7 @@ export default async function BlogsPage() {
                           <Reveal delay={300} direction="left">
                             <Link
                               href={`/blogs/${article.slug}`}
-                              className="block rounded-2xl overflow-hidden hover:scale-[1.01] transition-transform duration-300 shadow-sm"
+                              className="block rounded-md overflow-hidden hover:scale-[1.01] transition-transform duration-300"
                             >
                               <img
                                 src={article.imageUrl || '/images/blog.jpg'}
@@ -211,7 +212,7 @@ export default async function BlogsPage() {
 
               <div className="lg:col-span-5">
                 <Reveal delay={120}>
-                  <div className="lg:sticky lg:top-28 rounded-[2rem] border border-gray-100 bg-[#1a36e8] p-6 md:p-8 text-white shadow-sm">
+                  <div className="lg:sticky lg:top-28 rounded-md border border-gray-100 bg-[#1a36e8] p-6 md:p-8 text-white">
                     <p className="text-sm font-medium uppercase tracking-widest text-white/70 mb-4">
                       Need direct advice?
                     </p>
@@ -251,13 +252,13 @@ export default async function BlogsPage() {
 
           <div className="container mx-auto px-6 max-w-7xl relative z-10">
             <Reveal>
-              <div className="rounded-[2rem] border border-gray-100 bg-brand-light/40 p-8 md:p-12 shadow-sm">
+              <div className="rounded-md border border-gray-100 bg-brand-light/40 p-8 md:p-12">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                   <div className="lg:col-span-8">
                     <p className="text-sm font-medium uppercase tracking-widest text-gray-500 mb-4">
                       Consultation
                     </p>
-                    <h3 className="text-3xl md:text-4xl lg:text-5xl font-medium text-[#1a36e8] tracking-tight mb-5">
+                    <h3 className="text-3xl md:text-4xl lg:text-5xl text-[#1a36e8] tracking-tight mb-5">
                       Need help deciding what the next step should be?
                     </h3>
                     <p className="max-w-2xl text-gray-600 leading-relaxed">

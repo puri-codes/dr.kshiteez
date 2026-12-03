@@ -4,8 +4,10 @@ import { Navbar } from '../../../components/Navbar';
 import { Footer } from '../../../components/Footer';
 import { ShareButtons } from '../../../components/ShareButtons';
 import Link from 'next/link';
+import { sanitizeRichHtml } from '../../../lib/sanitize';
 
-export const dynamic = 'force-dynamic';
+// Cached and refreshed at most once a minute; admin saves refresh it immediately.
+export const revalidate = 60;
 
 interface BlogPageProps {
   params: Promise<{
@@ -74,11 +76,11 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
     <div className="min-h-screen bg-white text-[#171717] font-sans selection:bg-[#1a36e8] selection:text-white overflow-x-hidden">
       <Navbar />
 
-      <main className="py-20 md:py-28 bg-white">
+      <main id="main-content" className="py-20 md:py-28 bg-white">
         <div className="container mx-auto px-6 max-w-7xl">
           {/* Breadcrumb navigation */}
           <div className="flex justify-center mb-6">
-            <nav className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-gray-400">
+            <nav className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-gray-500">
               <Link href="/blogs" className="hover:text-[#1a36e8] transition-colors">
                 Blogs
               </Link>
@@ -91,7 +93,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
 
           {/* Hero Section Format */}
           <div className="text-center max-w-4xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-[0.24em] text-gray-500 block mb-4">
+            <span className="text-xs font-bold uppercase tracking-[0.14em] text-gray-500 block mb-4">
               {formattedDate}
             </span>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-[#171717] leading-[1.1] mb-6">
@@ -103,7 +105,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
           </div>
 
           {/* Full-width Centered Banner Image */}
-          <div className="w-full max-w-5xl mx-auto mb-16 md:mb-24 overflow-hidden rounded-[2rem] border border-gray-100 shadow-sm bg-gray-50 aspect-[16/9]">
+          <div className="w-full max-w-5xl mx-auto mb-16 md:mb-24 overflow-hidden rounded-md border border-gray-100 bg-gray-50 aspect-[16/9]">
             <img
               src={post.bannerImageUrl || post.imageUrl || '/images/blog.jpg'}
               alt={post.title}
@@ -134,8 +136,8 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
                     </h2>
                     {section.contentHtml ? (
                       <div
-                        className="prose prose-lg max-w-none text-gray-600 prose-headings:text-[#171717] prose-a:text-[#1a36e8] prose-ul:list-disc prose-ol:list-decimal prose-ul:pl-6 prose-ol:pl-6 prose-li:my-1 prose-p:my-3"
-                        dangerouslySetInnerHTML={{ __html: section.contentHtml }}
+                        className="rich-content"
+                        dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(section.contentHtml) }}
                       />
                     ) : section.items && section.items.length > 0 ? (
                       <div className="space-y-4 text-gray-600 text-base leading-relaxed">
@@ -145,7 +147,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
                       </div>
                     ) : null}
                     {section.imageUrl && (
-                      <div className="my-8 overflow-hidden rounded-2xl border border-gray-100 bg-gray-50 shadow-sm">
+                      <div className="my-8 overflow-hidden rounded-md border border-gray-100 bg-gray-50">
                         <img
                           src={section.imageUrl}
                           alt={section.heading}
@@ -161,20 +163,20 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
             {/* Right Column: Details & Author Sidebar */}
             <div className="lg:col-span-3 space-y-8 lg:sticky lg:top-28 h-fit">
               {/* Details box */}
-              <div className="rounded-3xl border border-gray-100 bg-brand-light/30 p-6 space-y-4 shadow-sm">
-                <span className="text-xs font-bold uppercase tracking-wider text-gray-400 block border-b border-gray-100 pb-2">
+              <div className="rounded-md border border-gray-100 bg-brand-light p-6 space-y-4">
+                <span className="text-xs font-bold uppercase tracking-wider text-gray-500 block border-b border-gray-100 pb-2">
                   Details
                 </span>
                 <div className="space-y-3">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 block">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 block">
                       Date
                     </span>
                       <span className="text-sm font-semibold text-gray-700">{formattedDate}</span>
                   </div>
                   {post.category && (
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 block">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 block">
                         Category
                       </span>
                       <span className="text-sm font-semibold text-gray-700">
@@ -184,7 +186,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
                   )}
                   {post.readTime && (
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 block">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 block">
                         Read Time
                       </span>
                       <span className="text-sm font-semibold text-gray-700">
@@ -196,8 +198,8 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
               </div>
 
               {/* Author box */}
-              <div className="rounded-3xl border border-gray-100 bg-brand-light/30 p-6 space-y-4 shadow-sm">
-                <span className="text-xs font-bold uppercase tracking-wider text-gray-400 block border-b border-gray-100 pb-2">
+              <div className="rounded-md border border-gray-100 bg-brand-light p-6 space-y-4">
+                <span className="text-xs font-bold uppercase tracking-wider text-gray-500 block border-b border-gray-100 pb-2">
                   Author
                 </span>
                 <div className="flex items-center gap-3">

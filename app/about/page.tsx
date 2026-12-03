@@ -4,6 +4,7 @@ import { Navbar } from '../../components/Navbar';
 import { Footer } from '../../components/Footer';
 import { Reveal } from '../../components/Reveal';
 import Link from 'next/link';
+import { Label } from '../../components/Label';
 
 export const metadata: Metadata = {
   title: 'About Dr. Kshiteez Puri | Orthopedic Surgeon Nepal',
@@ -24,16 +25,14 @@ export default function AboutPage() {
     <div className="min-h-screen bg-white text-[#171717] font-sans selection:bg-[#1a36e8] selection:text-white">
       <Navbar />
 
-      <main className="pt-32">
+      <main id="main-content" className="pt-32">
         {/* Hero Section */}
         <section className="py-16 md:py-24 bg-white">
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-20">
               <div className="flex-1">
                 <Reveal>
-                  <p className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-6">
-                    ABOUT — ORTHOPEDIC SURGEON NEPAL
-                  </p>
+                  <Label className="mb-6">ABOUT — ORTHOPEDIC SURGEON NEPAL</Label>
                 </Reveal>
                 <Reveal delay={100}>
                   <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium text-[#1a36e8] leading-tight tracking-tight">
@@ -51,7 +50,7 @@ export default function AboutPage() {
               </div>
               <div className="flex-1 flex justify-center lg:justify-end">
                 <Reveal delay={300}>
-                  <div className="relative w-full max-w-[340px] aspect-[3/4] rounded-2xl overflow-hidden shadow-lg">
+                  <div className="relative w-full max-w-[340px] aspect-[3/4] rounded-md overflow-hidden shadow-lg">
                     <img
                       src="/images/dr-kshiteez-puri.jpeg"
                       alt="Dr. Kshiteez Puri — Orthopedic Surgeon Nepal — Bone & Joint Specialist"
@@ -66,24 +65,24 @@ export default function AboutPage() {
         </section>
 
         {/* Qualifications Section */}
-        <section className="py-16 md:py-24 bg-brand-light/30">
+        <section className="py-16 md:py-24 bg-brand-light">
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
               <div className="md:col-span-4">
                 <Reveal>
-                  <h2 className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-4">
+                  <h2 className="text-xs md:text-sm font-semibold text-gray-600 uppercase tracking-[0.14em] mb-4">
                     QUALIFICATIONS
                   </h2>
                 </Reveal>
                 <Reveal delay={100}>
-                  <h3 className="text-4xl md:text-5xl font-medium text-[#1a36e8] tracking-tight">
+                  <h3 className="text-4xl md:text-5xl text-[#1a36e8] tracking-tight">
                     Medical Training & Credentials
                   </h3>
                 </Reveal>
               </div>
               <div className="md:col-span-8 flex flex-col gap-6">
                 <Reveal delay={200}>
-                  <div className="bg-white/60 backdrop-blur-sm border border-white rounded-2xl p-8 md:p-10 hover:bg-white transition-colors duration-300">
+                  <div className="bg-white/60 backdrop-blur-sm border border-white rounded-md p-8 md:p-10 hover:bg-white transition-colors duration-300">
                     <div className="flex flex-col md:flex-row gap-6 items-start">
                       <div className="flex-shrink-0">
                         <span className="w-2.5 h-2.5 rounded-full bg-[#1a36e8] flex-shrink-0 block mt-2"></span>
@@ -105,7 +104,7 @@ export default function AboutPage() {
                 </Reveal>
 
                 <Reveal delay={300}>
-                  <div className="bg-white/60 backdrop-blur-sm border border-white rounded-2xl p-8 md:p-10 hover:bg-white transition-colors duration-300">
+                  <div className="bg-white/60 backdrop-blur-sm border border-white rounded-md p-8 md:p-10 hover:bg-white transition-colors duration-300">
                     <div className="flex flex-col md:flex-row gap-6 items-start">
                       <div className="flex-shrink-0">
                         <span className="w-2.5 h-2.5 rounded-full bg-[#1a36e8] flex-shrink-0 block mt-2"></span>
@@ -126,7 +125,7 @@ export default function AboutPage() {
                 </Reveal>
 
                 <Reveal delay={400}>
-                  <div className="bg-white/60 backdrop-blur-sm border border-white rounded-2xl p-8 md:p-10 hover:bg-white transition-colors duration-300">
+                  <div className="bg-white/60 backdrop-blur-sm border border-white rounded-md p-8 md:p-10 hover:bg-white transition-colors duration-300">
                     <div className="flex flex-col md:flex-row gap-6 items-start">
                       <div className="flex-shrink-0">
                         <span className="w-2.5 h-2.5 rounded-full bg-[#1a36e8] flex-shrink-0 block mt-2"></span>
@@ -155,12 +154,12 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
               <div className="md:col-span-4">
                 <Reveal>
-                  <h2 className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-4">
+                  <h2 className="text-xs md:text-sm font-semibold text-gray-600 uppercase tracking-[0.14em] mb-4">
                     PHILOSOPHY
                   </h2>
                 </Reveal>
                 <Reveal delay={100}>
-                  <h3 className="text-4xl md:text-5xl font-medium text-[#1a36e8] tracking-tight">
+                  <h3 className="text-4xl md:text-5xl text-[#1a36e8] tracking-tight">
                     Approach to Patient Care
                   </h3>
                 </Reveal>
@@ -198,17 +197,17 @@ export default function AboutPage() {
         </section>
 
         {/* Skills & Expertise Overview */}
-        <section className="py-16 md:py-24 bg-brand-light/30">
+        <section className="py-16 md:py-24 bg-brand-light">
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
               <div className="md:col-span-4">
                 <Reveal>
-                  <h2 className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-4">
+                  <h2 className="text-xs md:text-sm font-semibold text-gray-600 uppercase tracking-[0.14em] mb-4">
                     CLINICAL SKILLS
                   </h2>
                 </Reveal>
                 <Reveal delay={100}>
-                  <h3 className="text-4xl md:text-5xl font-medium text-[#1a36e8] tracking-tight">
+                  <h3 className="text-4xl md:text-5xl text-[#1a36e8] tracking-tight">
                     Areas of Expertise
                   </h3>
                 </Reveal>
@@ -226,7 +225,7 @@ export default function AboutPage() {
                       { title: 'Arthritis Management', desc: 'Comprehensive care for osteoarthritis, rheumatoid arthritis, and inflammatory joint conditions.' },
                       { title: 'Orthopedic Clinical Examination', desc: 'Systematic musculoskeletal examination and formulation of differential diagnoses.' },
                     ].map((skill, i) => (
-                      <div key={i} className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                      <div key={i} className="bg-white rounded-md p-6 border border-gray-100 hover:shadow-md transition-shadow">
                         <h4 className="text-base font-medium text-gray-900 mb-2">{skill.title}</h4>
                         <p className="text-sm text-gray-500 leading-relaxed">{skill.desc}</p>
                       </div>
@@ -242,11 +241,11 @@ export default function AboutPage() {
         <section className="py-16 md:py-24 bg-white">
           <div className="container mx-auto px-6 max-w-7xl">
             <Reveal>
-              <div className="rounded-[2rem] bg-brand-light/40 border border-gray-100 p-8 md:p-12 shadow-sm text-center">
+              <div className="rounded-md bg-brand-light/40 border border-gray-100 p-8 md:p-12 text-center">
                 <p className="text-sm font-medium uppercase tracking-widest text-gray-500 mb-4">
                   CONSULTATION
                 </p>
-                <h3 className="text-3xl md:text-4xl lg:text-5xl font-medium text-[#1a36e8] tracking-tight mb-5">
+                <h3 className="text-3xl md:text-4xl lg:text-5xl text-[#1a36e8] tracking-tight mb-5">
                   Ready to discuss your orthopedic concern?
                 </h3>
                 <p className="max-w-2xl mx-auto text-gray-600 leading-relaxed mb-8">

@@ -36,7 +36,7 @@ export const ErrorPage: React.FC<ErrorPageProps> = ({ code, title, message, desc
           {message}
         </p>
         {description && (
-          <p className="text-sm text-gray-400 max-w-xl mx-auto mb-10">
+          <p className="text-sm text-gray-500 max-w-xl mx-auto mb-10">
             {description}
           </p>
         )}
@@ -57,7 +57,7 @@ export const ErrorPage: React.FC<ErrorPageProps> = ({ code, title, message, desc
         </div>
 
         <div className="border-t border-gray-100 pt-12">
-          <p className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-6">
+          <p className="text-xs md:text-sm font-semibold text-gray-600 uppercase tracking-[0.14em] mb-6">
             Explore Orthopedic Resources
           </p>
           <nav className="flex flex-wrap justify-center gap-3" aria-label="Error page quick links">

@@ -4,6 +4,7 @@ import { Navbar } from '../../components/Navbar';
 import { Footer } from '../../components/Footer';
 import { Reveal } from '../../components/Reveal';
 import Link from 'next/link';
+import { Label } from '../../components/Label';
 
 export const metadata: Metadata = {
   title: 'Expertise | Dr. Kshiteez Puri — Orthopedic Surgeon Nepal',
@@ -68,15 +69,13 @@ export default function ExpertisePage() {
     <div className="min-h-screen bg-white text-[#171717] font-sans selection:bg-[#1a36e8] selection:text-white">
       <Navbar />
 
-      <main className="pt-32">
+      <main id="main-content" className="pt-32">
         {/* Hero */}
         <section className="py-16 md:py-24 bg-white">
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="text-center max-w-4xl mx-auto">
               <Reveal>
-                <p className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-4">
-                  EXPERTISE — ORTHOPEDIC SURGEON NEPAL
-                </p>
+                <Label className="mb-4">EXPERTISE — ORTHOPEDIC SURGEON NEPAL</Label>
               </Reveal>
               <Reveal delay={100}>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-[#1a36e8] tracking-tight">
@@ -95,17 +94,17 @@ export default function ExpertisePage() {
         </section>
 
         {/* Core Competencies Grid */}
-        <section className="py-16 md:py-24 bg-brand-light/30">
+        <section className="py-16 md:py-24 bg-brand-light">
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="text-center mb-12">
               <Reveal>
-                <h2 className="text-3xl md:text-4xl font-medium text-[#1a36e8] tracking-tight">Core Competencies</h2>
+                <h2 className="text-3xl md:text-4xl text-[#1a36e8] tracking-tight">Core Competencies</h2>
               </Reveal>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {coreCompetencies.map((item, index) => (
                 <Reveal key={index} delay={200 + index * 100} className="flex flex-col h-full">
-                  <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-300 flex-grow flex flex-col">
+                  <div className="bg-white rounded-md p-4 border border-gray-100 hover:shadow-md transition-shadow duration-300 flex-grow flex flex-col">
                     <div className="w-full aspect-square rounded-xl overflow-hidden mb-6 bg-gray-50">
                       <img
                         src={item.image}
@@ -141,7 +140,7 @@ export default function ExpertisePage() {
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="text-center mb-12">
               <Reveal>
-                <h2 className="text-3xl md:text-4xl font-medium text-[#1a36e8] tracking-tight">Specialty Areas</h2>
+                <h2 className="text-3xl md:text-4xl text-[#1a36e8] tracking-tight">Specialty Areas</h2>
               </Reveal>
               <Reveal delay={100}>
                 <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
@@ -152,7 +151,7 @@ export default function ExpertisePage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {specialtyAreas.map((area, index) => (
                 <Reveal key={index} delay={200 + index * 100}>
-                  <div className="bg-brand-light/30 rounded-2xl p-8 border border-gray-100 shadow-sm hover:shadow-md transition-shadow h-full">
+                  <div className="bg-brand-light rounded-md p-8 border border-gray-100 hover:shadow-md transition-shadow h-full">
                     <h3 className="text-xl font-medium text-[#1a36e8] mb-4">{area.title}</h3>
                     <ul className="space-y-3">
                       {area.items.map((item, i) => (
@@ -178,10 +177,10 @@ export default function ExpertisePage() {
         </section>
 
         {/* CTA */}
-        <section className="py-16 md:py-24 bg-brand-light/30">
+        <section className="py-16 md:py-24 bg-brand-light">
           <div className="container mx-auto px-6 max-w-7xl text-center">
             <Reveal>
-              <h2 className="text-3xl md:text-4xl font-medium text-[#1a36e8] tracking-tight mb-4">
+              <h2 className="text-3xl md:text-4xl text-[#1a36e8] tracking-tight mb-4">
                 Need specialized orthopedic care?
               </h2>
               <p className="text-gray-600 max-w-2xl mx-auto mb-8">

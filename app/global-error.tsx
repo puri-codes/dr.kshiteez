@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Script from 'next/script';
+import './globals.css';
 
 export default function GlobalError({
   error,
@@ -22,34 +22,8 @@ export default function GlobalError({
         <meta name="robots" content="noindex, nofollow" />
         <title>Error — Dr. Kshiteez Puri</title>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
       </head>
       <body className="min-h-screen bg-white text-[#171717] font-sans selection:bg-[#1a36e8] selection:text-white overflow-x-hidden">
-        <Script
-          id="tailwind-config"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              tailwind.config = {
-                theme: {
-                  extend: {
-                    colors: {
-                      brand: { blue: '#1a36e8', dark: '#171717', muted: '#666666', light: '#f4f5f7' }
-                    },
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    letterSpacing: { tighter: '-0.04em', tight: '-0.02em' }
-                  }
-                }
-              }
-            `,
-          }}
-        />
-        <Script src="https://cdn.tailwindcss.com" strategy="beforeInteractive" />
         <section className="py-24 md:py-32 bg-white min-h-screen flex items-center">
           <div className="container mx-auto px-6 max-w-4xl text-center">
             <span

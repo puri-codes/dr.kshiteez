@@ -34,7 +34,7 @@ export default function AdminLoginPage() {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] flex items-center justify-center px-6 py-12">
-      <div className="w-full max-w-2xl rounded-[2rem] border border-gray-200 bg-white p-10 shadow-xl">
+      <div className="w-full max-w-2xl rounded-3xl border border-gray-200 bg-white p-10 shadow-xl">
         <div className="mb-8">
           <p className="text-sm font-semibold uppercase tracking-[0.32em] text-[#1a36e8]">Admin login</p>
           <h1 className="mt-4 text-4xl font-semibold text-[#111827]">Access blog management</h1>

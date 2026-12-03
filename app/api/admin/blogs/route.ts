@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAdminAuth } from '../../../../lib/admin';
 import { createBlogPost, getAllBlogPosts } from '../../../../lib/blog';
+import { revalidatePath } from 'next/cache';
 
 export async function GET(request: NextRequest) {
   const authError = requireAdminAuth(request);
@@ -25,6 +26,9 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const created = await createBlogPost(body);
+    revalidatePath('/');
+    revalidatePath('/blogs');
+    revalidatePath('/blogs/[slug]', 'page');
     return NextResponse.json({ post: created }, { status: 201 });
   } catch (error) {
     console.error('Failed to create blog post:', error);

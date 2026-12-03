@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     description:
       'Selected design and development projects by Dr. Kshiteez Puri.',
   },
-  robots: 'index, follow',
+  robots: 'noindex, nofollow',
   alternates: {
     canonical: 'https://kshiteezpuri.com.np/work',
   },
@@ -25,13 +25,13 @@ export default function WorkPage() {
     <div className="min-h-screen bg-white text-[#171717] font-sans selection:bg-[#1a36e8] selection:text-white">
       <Navbar />
 
-      <main className="pt-32">
+      <main id="main-content" className="pt-32">
         <Work />
 
         {/* CTA Section */}
-        <section className="py-16 md:py-24 bg-brand-light/30">
+        <section className="py-16 md:py-24 bg-brand-light">
           <div className="container mx-auto px-6 max-w-7xl text-center">
-            <h2 className="text-3xl md:text-4xl font-medium text-[#1a36e8] tracking-tight mb-4">
+            <h2 className="text-3xl md:text-4xl text-[#1a36e8] tracking-tight mb-4">
               Have a project in mind?
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto mb-8">

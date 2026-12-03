@@ -1,5 +1,6 @@
 import React from 'react';
 import { Reveal } from './Reveal';
+import { Label } from './Label';
 
 const experiences = [
   {
@@ -21,22 +22,20 @@ const experiences = [
 
 export const Experience: React.FC = () => {
   return (
-    <section id="experience" className="py-24 md:py-32 bg-brand-light/30">
+    <section id="experience" className="py-28 md:py-40 bg-white">
       <div className="container mx-auto px-6 max-w-7xl">
         
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
           
           {/* Header */}
-          <div className="md:col-span-4">
+          <div className="md:col-span-4 md:sticky md:top-28 md:self-start">
             <Reveal>
-              <h2 className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-4">
-                EXPERIENCE — ORTHOPEDIC CARE NEPAL
-              </h2>
+              <Label className="mb-6">EXPERIENCE — ORTHOPEDIC CARE NEPAL</Label>
             </Reveal>
             <Reveal delay={100}>
-              <h3 className="text-4xl md:text-5xl font-medium text-[#1a36e8] tracking-tight">
+              <h2 className="text-4xl md:text-6xl text-[#1a36e8] tracking-tight">
                 Professional Journey
-              </h3>
+              </h2>
             </Reveal>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
               '@context': 'https://schema.org',
@@ -49,33 +48,18 @@ export const Experience: React.FC = () => {
           </div>
 
           {/* Timeline */}
-          <div className="md:col-span-8 flex flex-col gap-6">
+          <ol className="md:col-span-8 relative border-l border-gray-900/20 ml-2 md:ml-0">
             {experiences.map((exp, index) => (
-              <Reveal key={index} delay={200 + (index * 100)}>
-                <div className="bg-white/60 backdrop-blur-sm border border-white rounded-2xl p-8 md:p-10 grid grid-cols-1 md:grid-cols-2 gap-6 items-start hover:bg-white transition-colors duration-300">
-                  
-                  <div>
-                    <h4 className="text-2xl font-medium text-[#1a36e8] mb-2">
-                      {exp.company}
-                    </h4>
-                  </div>
-
-                  <div className="flex flex-col gap-4">
-                    <div className="flex items-center gap-3">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#1a36e8] flex-shrink-0"></span>
-                      <span className="text-sm font-medium text-gray-500 uppercase tracking-wider">
-                        {exp.role}
-                      </span>
-                    </div>
-                    <p className="text-gray-600 leading-relaxed pl-5 border-l border-transparent">
-                      {exp.description}
-                    </p>
-                  </div>
-
-                </div>
-              </Reveal>
+              <li key={index} className="relative pl-8 md:pl-12 pb-14 last:pb-0">
+                <span aria-hidden="true" className="absolute -left-[7px] top-2 h-3.5 w-3.5 rounded-full border-2 border-[#1a36e8] bg-white" />
+                <Reveal delay={150 + index * 80}>
+                  <h3 className="text-2xl md:text-3xl text-gray-900 leading-snug">{exp.company}</h3>
+                  <p className="mt-2 text-[0.95rem] font-medium text-[#1a36e8]">{exp.role}</p>
+                  <p className="mt-4 max-w-xl text-base leading-relaxed text-gray-700">{exp.description}</p>
+                </Reveal>
+              </li>
             ))}
-          </div>
+          </ol>
 
         </div>
 

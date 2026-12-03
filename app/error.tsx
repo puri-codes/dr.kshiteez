@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { Label } from '../components/Label';
 
 interface ErrorProps {
   error: Error & { digest?: string };
@@ -39,7 +40,7 @@ export default function Error({ error, reset }: ErrorProps) {
         <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed mb-3">
           An unexpected error occurred. Our team has been notified.
         </p>
-        <p className="text-sm text-gray-400 max-w-xl mx-auto mb-10">
+        <p className="text-sm text-gray-500 max-w-xl mx-auto mb-10">
           Please try again in a moment. If the issue persists, contact us directly.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
@@ -64,9 +65,7 @@ export default function Error({ error, reset }: ErrorProps) {
           </Link>
         </div>
         <div className="border-t border-gray-100 pt-12">
-          <p className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-6">
-            Explore Orthopedic Resources
-          </p>
+          <Label className="mb-6">Explore Orthopedic Resources</Label>
           <nav className="flex flex-wrap justify-center gap-3" aria-label="Error page quick links">
             {quickLinks.map((link) => (
               <Link

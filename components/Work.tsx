@@ -31,7 +31,7 @@ export const Work: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-20">
           <div className="md:col-span-3">
             <Reveal>
-              <h2 className="text-sm font-medium text-gray-500 uppercase tracking-widest">
+              <h2 className="text-xs md:text-sm font-semibold text-gray-600 uppercase tracking-[0.14em]">
                 02. WORK
               </h2>
             </Reveal>

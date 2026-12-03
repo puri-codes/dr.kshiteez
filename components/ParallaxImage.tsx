@@ -18,6 +18,10 @@ export const ParallaxImage: React.FC<Props> = ({ src, alt = '', speed = 0.16 }) 
         src={src}
         alt={alt}
         className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-out"
+        width={1200}
+        height={800}
+        loading="lazy"
+        decoding="async"
       />
     </div>
   );

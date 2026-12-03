@@ -1,60 +1,17 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { LoadingScreen } from './LoadingScreen';
+import React from 'react';
 
 type AppShellGateProps = {
   children: React.ReactNode;
 };
 
+/**
+ * Previously this hid the whole page behind a full-screen loader until
+ * window `load`, which delayed first paint and content for crawlers.
+ * Fonts use `display=swap` and the page is server-rendered, so content
+ * now renders immediately.
+ */
 export function AppShellGate({ children }: AppShellGateProps) {
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    const waitForAssets = async () => {
-      try {
-        if (document.fonts?.ready) {
-          await document.fonts.ready;
-        }
-      } catch {
-        // Fonts are a nice-to-have; continue even if the API fails.
-      }
-
-      const markReady = () => {
-        if (!cancelled) setReady(true);
-      };
-
-      if (document.readyState === 'complete') {
-        markReady();
-        return;
-      }
-
-      window.addEventListener('load', markReady, { once: true });
-    };
-
-    waitForAssets();
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  return (
-    <>
-      {!ready ? <LoadingScreen /> : null}
-      <div
-        aria-hidden={!ready}
-        style={{
-          visibility: ready ? 'visible' : 'hidden',
-          pointerEvents: ready ? 'auto' : 'none',
-          height: ready ? 'auto' : 0,
-          overflow: ready ? 'visible' : 'hidden',
-        }}
-      >
-        {children}
-      </div>
-    </>
-  );
+  return <>{children}</>;
 }

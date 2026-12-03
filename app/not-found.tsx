@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { Label } from '../components/Label';
 
 export default function NotFound() {
   const quickLinks = [
@@ -28,7 +29,7 @@ export default function NotFound() {
         <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed mb-3">
           The page you are looking for does not exist or has been moved.
         </p>
-        <p className="text-sm text-gray-400 max-w-xl mx-auto mb-10">
+        <p className="text-sm text-gray-500 max-w-xl mx-auto mb-10">
           If you followed a bookmark or link, the page may have been restructured. Use the links below or return home to find what you need.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
@@ -47,9 +48,7 @@ export default function NotFound() {
           </Link>
         </div>
         <div className="border-t border-gray-100 pt-12">
-          <p className="text-sm font-medium text-gray-500 uppercase tracking-widest mb-6">
-            Explore Orthopedic Resources
-          </p>
+          <Label className="mb-6">Explore Orthopedic Resources</Label>
           <nav className="flex flex-wrap justify-center gap-3" aria-label="404 quick links">
             {quickLinks.map((link) => (
               <Link

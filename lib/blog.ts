@@ -1,4 +1,5 @@
 import { query } from './db';
+import { sanitizeRichHtml } from './sanitize';
 
 export interface ContentSection {
   heading: string;
@@ -86,6 +87,10 @@ function getReadableDatabaseError(operation: string) {
   return `Unable to ${operation}. Please check the Neon connection string and ensure the database is reachable.`;
 }
 
+const LIST_COLUMNS = `id, title, slug, category, tags, summary, intro, image_url, banner_image_url, read_time,
+  featured, is_published, published_at, seo_title, seo_description, seo_keywords, canonical_url, meta_robots,
+  created_at, updated_at`;
+
 export async function getAllBlogPosts(): Promise<BlogPost[]> {
   try {
     const { rows } = await query(
@@ -101,7 +106,7 @@ export async function getAllBlogPosts(): Promise<BlogPost[]> {
 export async function getPublishedBlogPosts(): Promise<BlogPost[]> {
   try {
     const { rows } = await query(
-      `SELECT * FROM blog_posts WHERE is_published = true ORDER BY published_at DESC NULLS LAST, created_at DESC`
+      `SELECT ${LIST_COLUMNS} FROM blog_posts WHERE is_published = true ORDER BY published_at DESC NULLS LAST, created_at DESC`
     );
     return rows.map(mapBlogRow);
   } catch (error) {
@@ -113,7 +118,7 @@ export async function getPublishedBlogPosts(): Promise<BlogPost[]> {
 export async function getFeaturedBlogPosts(limit = 3): Promise<BlogPost[]> {
   try {
     const { rows } = await query(
-      `SELECT * FROM blog_posts WHERE featured = true AND is_published = true ORDER BY published_at DESC NULLS LAST, created_at DESC LIMIT $1`,
+      `SELECT ${LIST_COLUMNS} FROM blog_posts WHERE featured = true AND is_published = true ORDER BY published_at DESC NULLS LAST, created_at DESC LIMIT $1`,
       [limit]
     );
     return rows.map(mapBlogRow);
@@ -149,6 +154,13 @@ export async function getBlogPostById(id: string): Promise<BlogPost | null> {
   }
 }
 
+function cleanSections(sections: ContentSection[] | undefined): ContentSection[] {
+  return (sections || []).map((section) => ({
+    ...section,
+    contentHtml: section.contentHtml !== undefined ? sanitizeRichHtml(section.contentHtml) : section.contentHtml,
+  }));
+}
+
 export async function createBlogPost(input: BlogPostInput): Promise<BlogPost> {
   try {
     const { rows } = await query(
@@ -180,7 +192,7 @@ export async function createBlogPost(input: BlogPostInput): Promise<BlogPost> {
       input.tags || [],
       input.summary || '',
       input.intro || '',
-      JSON.stringify(input.contentSections || []),
+      JSON.stringify(cleanSections(input.contentSections)),
       input.imageUrl || '',
       input.bannerImageUrl || '',
       input.readTime || '',
@@ -232,7 +244,7 @@ export async function updateBlogPost(id: string, input: Partial<BlogPostInput>):
   }
   if (input.contentSections !== undefined) {
     setClauses.push(`content_sections = $${index++}`);
-    values.push(JSON.stringify(input.contentSections));
+    values.push(JSON.stringify(cleanSections(input.contentSections)));
   }
   if (input.imageUrl !== undefined) {
     setClauses.push(`image_url = $${index++}`);
