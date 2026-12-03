@@ -19,7 +19,7 @@ export const symptoms: Record<string, SymptomPage> = {
   'knee-pain': {
     slug: 'knee-pain',
     title: 'Knee Pain',
-    metaTitle: 'Knee Pain Treatment',
+    metaTitle: 'Knee Pain Treatment in Chitwan, Nepal',
     metaDescription: 'Knee pain treatment by Dr. Kshiteez Puri. Causes, diagnosis, and treatment options for knee pain including arthritis, ligament injuries, and meniscus tears.',
     h1: 'Knee Pain — Causes, Diagnosis & Treatment',
     summary: 'Knee pain is one of the most common musculoskeletal complaints, affecting people of all ages. It can result from acute injury, chronic conditions, or overuse.',
@@ -55,7 +55,7 @@ export const symptoms: Record<string, SymptomPage> = {
   'hip-pain': {
     slug: 'hip-pain',
     title: 'Hip Pain',
-    metaTitle: 'Hip Pain Treatment',
+    metaTitle: 'Hip Pain Treatment in Chitwan, Nepal',
     metaDescription: 'Hip pain treatment by Dr. Kshiteez Puri. Causes, diagnosis, and treatment for hip arthritis, bursitis, and tendonitis in Chitwan and Kathmandu.',
     h1: 'Hip Pain — Causes, Diagnosis & Treatment',
     summary: 'Hip pain is a common complaint that can significantly affect mobility and quality of life. It may originate from the hip joint itself or from surrounding structures.',
@@ -88,7 +88,7 @@ export const symptoms: Record<string, SymptomPage> = {
   'shoulder-pain': {
     slug: 'shoulder-pain',
     title: 'Shoulder Pain',
-    metaTitle: 'Shoulder Pain Treatment',
+    metaTitle: 'Shoulder Pain Treatment in Chitwan and Kathmandu',
     metaDescription: 'Shoulder pain treatment by Dr. Kshiteez Puri. Rotator cuff injuries, frozen shoulder, impingement, and shoulder arthritis diagnosis and treatment.',
     h1: 'Shoulder Pain — Causes, Diagnosis & Treatment',
     summary: 'Shoulder pain can arise from various structures including the rotator cuff, labrum, bursa, or the joint itself. Proper diagnosis is key to effective treatment.',
@@ -155,7 +155,7 @@ export const symptoms: Record<string, SymptomPage> = {
   'back-pain': {
     slug: 'back-pain',
     title: 'Back Pain',
-    metaTitle: 'Back Pain Treatment',
+    metaTitle: 'Back Pain Treatment in Chitwan and Kathmandu',
     metaDescription: 'Back pain treatment by Dr. Kshiteez Puri. Causes, diagnosis, and treatment for lower back pain, sciatica, and spine conditions in Chitwan and Kathmandu.',
     h1: 'Back Pain — Causes, Diagnosis & Treatment',
     summary: 'Back pain is one of the most common reasons for medical visits. It can range from a dull ache to sharp, debilitating pain and may be acute or chronic.',

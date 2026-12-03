@@ -29,11 +29,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://kshiteezpuri.com.np'),
   title: {
-    default: 'Dr. Kshiteez Puri | Orthopedic Surgeon in Chitwan, Nepal',
+    default: 'Orthopedic Doctor in Bharatpur, Chitwan | Dr. Kshiteez Puri',
     template: '%s | Dr. Kshiteez Puri',
   },
   description:
-    'Dr. Kshiteez Puri is an orthopedic surgeon in Bharatpur, Chitwan. He treats knee and hip problems, sports injuries, fractures, arthritis and back pain, and sees patients in Chitwan, Kathmandu and online.',
+    'Dr. Kshiteez Puri is an orthopedic doctor and surgeon in Bharatpur, Chitwan. Treatment for knee, hip, shoulder and back pain, spine problems, sports injuries, fractures and arthritis. Patients also visit from Kathmandu, Pokhara and across Nepal.',
   applicationName: 'Dr. Kshiteez Puri',
   authors: [{ name: 'Dr. Kshiteez Puri', url: 'https://kshiteezpuri.com.np/about' }],
   creator: 'Dr. Kshiteez Puri',
@@ -56,16 +56,16 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     siteName: 'Dr. Kshiteez Puri',
-    title: 'Dr. Kshiteez Puri | Orthopedic Surgeon in Chitwan, Nepal',
+    title: 'Orthopedic Doctor in Bharatpur, Chitwan | Dr. Kshiteez Puri',
     description:
-      'Orthopedic surgeon in Chitwan, Nepal. Knee and hip care, sports injuries, fractures, arthritis and back pain.',
+      'Orthopedic doctor and surgeon in Bharatpur, Chitwan. Knee, hip, shoulder and spine care, sports injuries, fractures and arthritis.',
     url: 'https://kshiteezpuri.com.np',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dr. Kshiteez Puri | Orthopedic Surgeon in Chitwan, Nepal',
+    title: 'Orthopedic Doctor in Bharatpur, Chitwan | Dr. Kshiteez Puri',
     description:
-      'Orthopedic surgeon in Chitwan, Nepal. Knee and hip care, sports injuries, fractures, arthritis and back pain.',
+      'Orthopedic doctor and surgeon in Bharatpur, Chitwan. Knee, hip, shoulder and spine care, sports injuries, fractures and arthritis.',
     creator: '@kshiteez7',
   },
   other: {
@@ -108,7 +108,7 @@ export default function RootLayout({
               '@type': ['Physician', 'MedicalBusiness'],
               '@id': ORG_ID,
               name: 'Dr. Kshiteez Puri',
-              alternateName: 'Dr. Kshiteez Puri, Orthopedic Surgeon',
+              alternateName: ['Dr. Kshiteez Puri, Orthopedic Surgeon', 'Orthopedic Doctor in Bharatpur, Chitwan'],
               url: SITE_URL,
               logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png`, width: 512, height: 512 },
               image: `${SITE_URL}/images/dr-kshiteez-puri.jpeg`,
@@ -137,6 +137,7 @@ export default function RootLayout({
               knowsAbout: [
                 'Knee replacement',
                 'Hip replacement',
+                'Shoulder pain and frozen shoulder',
                 'Sports injuries',
                 'Fracture management',
                 'Arthritis',

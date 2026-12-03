@@ -26,7 +26,7 @@ export const services: Record<string, ContentPage> = {
   'knee-replacement': {
     slug: 'knee-replacement',
     title: 'Knee Replacement Surgery',
-    metaTitle: 'Knee Replacement Surgery',
+    metaTitle: 'Knee Replacement Surgery in Chitwan, Nepal',
     metaDescription: 'Total and partial knee replacement surgery by Dr. Kshiteez Puri. Advanced knee replacement for arthritis, deformity, and chronic knee pain. Consultation in Chitwan and Kathmandu.',
     h1: 'Knee Replacement Surgery',
     summary: 'Knee replacement surgery is a highly effective procedure for patients with advanced knee arthritis, deformity, or chronic knee pain that has not responded to conservative treatments. Dr. Kshiteez Puri provides comprehensive knee replacement services including total knee replacement (TKR) and partial knee replacement.',
@@ -89,7 +89,7 @@ export const services: Record<string, ContentPage> = {
   'hip-replacement': {
     slug: 'hip-replacement',
     title: 'Hip Replacement Surgery',
-    metaTitle: 'Hip Replacement Surgery',
+    metaTitle: 'Hip Replacement Surgery in Chitwan, Nepal',
     metaDescription: 'Total hip replacement surgery by Dr. Kshiteez Puri. Advanced hip replacement for arthritis, avascular necrosis, and hip fractures. Consult in Chitwan and Kathmandu.',
     h1: 'Hip Replacement Surgery',
     summary: 'Hip replacement surgery is a highly successful procedure for relieving hip pain and restoring function in patients with advanced hip arthritis, avascular necrosis, or certain hip fractures.',
@@ -135,7 +135,7 @@ export const services: Record<string, ContentPage> = {
   'sports-injury-treatment': {
     slug: 'sports-injury-treatment',
     title: 'Sports Injury Treatment',
-    metaTitle: 'Sports Injury Treatment',
+    metaTitle: 'Sports Injury Treatment in Chitwan, Nepal',
     metaDescription: 'Sports injury treatment by Dr. Kshiteez Puri. ACL reconstruction, meniscus repair, shoulder stabilization, and sports rehabilitation in Chitwan and Kathmandu.',
     h1: 'Sports Injury Treatment',
     summary: 'Sports injuries require specialized care to ensure optimal healing and safe return to activity. Dr. Kshiteez Puri provides comprehensive management of sports-related injuries from initial evaluation through rehabilitation.',
@@ -219,7 +219,7 @@ export const services: Record<string, ContentPage> = {
   'arthritis-treatment': {
     slug: 'arthritis-treatment',
     title: 'Arthritis Treatment',
-    metaTitle: 'Arthritis Treatment',
+    metaTitle: 'Arthritis Treatment in Nepal',
     metaDescription: 'Arthritis treatment by Dr. Kshiteez Puri. Management of osteoarthritis, rheumatoid arthritis, and inflammatory joint conditions. Non-surgical and surgical options.',
     h1: 'Arthritis Treatment',
     summary: 'Arthritis is a common condition causing joint pain, stiffness, and reduced function. Dr. Kshiteez Puri provides comprehensive arthritis management from conservative care to surgical intervention.',
@@ -264,7 +264,7 @@ export const services: Record<string, ContentPage> = {
   'back-pain-treatment': {
     slug: 'back-pain-treatment',
     title: 'Back Pain Treatment',
-    metaTitle: 'Back Pain Treatment',
+    metaTitle: 'Back Pain and Spine Treatment in Chitwan, Nepal',
     metaDescription: 'Back pain treatment by Dr. Kshiteez Puri. Evaluation and management of back pain, neck pain, sciatica, and spine conditions in Chitwan and Kathmandu.',
     h1: 'Back Pain Treatment',
     summary: 'Back pain is one of the most common reasons people seek medical care. Dr. Kshiteez Puri provides comprehensive evaluation and treatment for back pain, neck pain, and related spine conditions.',
@@ -303,7 +303,7 @@ export const services: Record<string, ContentPage> = {
   'arthroscopy': {
     slug: 'arthroscopy',
     title: 'Arthroscopic Surgery',
-    metaTitle: 'Arthroscopic Surgery',
+    metaTitle: 'Arthroscopic Surgery in Chitwan, Nepal',
     metaDescription: 'Minimally invasive arthroscopic surgery by Dr. Kshiteez Puri. Knee and shoulder arthroscopy for meniscal tears, ACL reconstruction, and joint conditions.',
     h1: 'Arthroscopic Surgery',
     summary: 'Arthroscopy is a minimally invasive surgical procedure that allows visualization and treatment of joint pathology through small incisions, resulting in faster recovery and less post-operative pain.',

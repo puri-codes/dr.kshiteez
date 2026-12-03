@@ -44,7 +44,7 @@ export default function AboutPage() {
                 </Reveal>
                 <Reveal delay={200}>
                   <p className="text-xl text-gray-600 mt-6 leading-relaxed max-w-2xl">
-                    Orthopedic surgeon based in Chitwan. I specialize in bone and joint care, knee and hip
+                    I am an orthopedic doctor in Bharatpur, Chitwan. I specialize in bone and joint care, knee and hip
                     replacements, sports injuries, fractures and spine care, and I see patients from across Nepal.
                   </p>
                 </Reveal>
