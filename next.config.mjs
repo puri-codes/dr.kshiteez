@@ -15,6 +15,19 @@ const nextConfig = {
       permanent: true,
     });
 
+    // Retired pages: send visitors (and search engines) somewhere useful
+    const retired = [
+      { source: '/orthopedic', destination: '/services' },
+      { source: '/patient-guides', destination: '/recovery' },
+      { source: '/patient-guides/:path*', destination: '/recovery' },
+      { source: '/ortho-doctor-near-me', destination: '/contact' },
+      { source: '/ortho-and-nerve-doctor-near-me', destination: '/contact' },
+      { source: '/best-ortho-doctor-in-chitwan', destination: '/about' },
+      { source: '/best-ortho-doctor-in-nepal', destination: '/about' },
+      { source: '/best-orthopedic-doctor-in-bharatpur-chitwan', destination: '/about' },
+    ];
+    retired.forEach((r) => redirects.push({ ...r, permanent: true }));
+
     // Redirect known moved pages
     // Add new entries here as URLs change over time
     // Format: { source: '/old-path', destination: '/new-path', permanent: true }

@@ -11,7 +11,6 @@ export default function NotFound() {
     { href: '/faq', label: 'FAQs' },
     { href: '/blogs', label: 'Blogs' },
     { href: '/about', label: 'About' },
-    { href: '/patient-guides', label: 'Patient Guides' },
   ];
 
   return (
@@ -48,7 +47,7 @@ export default function NotFound() {
           </Link>
         </div>
         <div className="border-t border-gray-100 pt-12">
-          <Label className="mb-6">Explore Orthopedic Resources</Label>
+          <Label className="mb-6">Resources</Label>
           <nav className="flex flex-wrap justify-center gap-3" aria-label="404 quick links">
             {quickLinks.map((link) => (
               <Link

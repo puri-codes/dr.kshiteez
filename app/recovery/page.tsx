@@ -8,11 +8,11 @@ import { recovery } from '../../lib/content/recovery';
 import { Label } from '../../components/Label';
 
 export const metadata: Metadata = {
-  title: 'Recovery Guides | Dr. Kshiteez Puri Nepal',
-  description: 'Comprehensive recovery guides for orthopedic procedures including knee replacement, arthroscopy, ACL reconstruction, and fracture recovery from Dr. Kshiteez Puri.',
+  title: 'Recovery guides',
+  description: 'Recovery guides for after surgery, rehabilitation and fracture healing.',
   openGraph: {
-    title: 'Recovery Guides | Dr. Kshiteez Puri Nepal',
-    description: 'Expert recovery guides for orthopedic surgery and rehabilitation.',
+    title: 'Recovery guides | Dr. Kshiteez Puri',
+    description: 'Recovery guides for after surgery, rehabilitation and fracture healing.',
   },
   alternates: {
     canonical: 'https://kshiteezpuri.com.np/recovery',
@@ -29,7 +29,7 @@ export default function RecoveryPage() {
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="text-center max-w-4xl mx-auto mb-16">
               <Reveal>
-                <Label className="mb-4">PATIENT RECOVERY GUIDES</Label>
+                <Label className="mb-4">Recovery</Label>
               </Reveal>
               <Reveal delay={100}>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-[#1a36e8] tracking-tight">Recovery & Rehabilitation</h1>

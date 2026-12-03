@@ -26,9 +26,9 @@ export const services: Record<string, ContentPage> = {
   'knee-replacement': {
     slug: 'knee-replacement',
     title: 'Knee Replacement Surgery',
-    metaTitle: 'Knee Replacement Surgery Nepal | Dr. Kshiteez Puri',
-    metaDescription: 'Total and partial knee replacement surgery in Nepal by Dr. Kshiteez Puri. Advanced knee replacement for arthritis, deformity, and chronic knee pain. Consultation in Chitwan and Kathmandu.',
-    h1: 'Knee Replacement Surgery in Nepal',
+    metaTitle: 'Knee Replacement Surgery',
+    metaDescription: 'Total and partial knee replacement surgery by Dr. Kshiteez Puri. Advanced knee replacement for arthritis, deformity, and chronic knee pain. Consultation in Chitwan and Kathmandu.',
+    h1: 'Knee Replacement Surgery',
     summary: 'Knee replacement surgery is a highly effective procedure for patients with advanced knee arthritis, deformity, or chronic knee pain that has not responded to conservative treatments. Dr. Kshiteez Puri provides comprehensive knee replacement services including total knee replacement (TKR) and partial knee replacement.',
     introParagraphs: [
       'Knee replacement surgery, also known as knee arthroplasty, is one of the most successful orthopedic procedures performed today. It involves replacing damaged articular surfaces of the knee joint with prosthetic components to relieve pain, restore function, and improve quality of life.',
@@ -89,9 +89,9 @@ export const services: Record<string, ContentPage> = {
   'hip-replacement': {
     slug: 'hip-replacement',
     title: 'Hip Replacement Surgery',
-    metaTitle: 'Hip Replacement Surgery Nepal | Dr. Kshiteez Puri',
-    metaDescription: 'Total hip replacement surgery in Nepal by Dr. Kshiteez Puri. Advanced hip replacement for arthritis, avascular necrosis, and hip fractures. Consult in Chitwan and Kathmandu.',
-    h1: 'Hip Replacement Surgery in Nepal',
+    metaTitle: 'Hip Replacement Surgery',
+    metaDescription: 'Total hip replacement surgery by Dr. Kshiteez Puri. Advanced hip replacement for arthritis, avascular necrosis, and hip fractures. Consult in Chitwan and Kathmandu.',
+    h1: 'Hip Replacement Surgery',
     summary: 'Hip replacement surgery is a highly successful procedure for relieving hip pain and restoring function in patients with advanced hip arthritis, avascular necrosis, or certain hip fractures.',
     introParagraphs: [
       'Hip replacement surgery, or hip arthroplasty, involves removing damaged articular cartilage and bone from the hip joint and replacing them with artificial components. It is one of the most effective orthopedic procedures for relieving pain and restoring mobility.',
@@ -135,9 +135,9 @@ export const services: Record<string, ContentPage> = {
   'sports-injury-treatment': {
     slug: 'sports-injury-treatment',
     title: 'Sports Injury Treatment',
-    metaTitle: 'Sports Injury Treatment Nepal | Dr. Kshiteez Puri',
-    metaDescription: 'Expert sports injury treatment in Nepal by Dr. Kshiteez Puri. ACL reconstruction, meniscus repair, shoulder stabilization, and sports rehabilitation in Chitwan and Kathmandu.',
-    h1: 'Sports Injury Treatment in Nepal',
+    metaTitle: 'Sports Injury Treatment',
+    metaDescription: 'Sports injury treatment by Dr. Kshiteez Puri. ACL reconstruction, meniscus repair, shoulder stabilization, and sports rehabilitation in Chitwan and Kathmandu.',
+    h1: 'Sports Injury Treatment',
     summary: 'Sports injuries require specialized care to ensure optimal healing and safe return to activity. Dr. Kshiteez Puri provides comprehensive management of sports-related injuries from initial evaluation through rehabilitation.',
     introParagraphs: [
       'Sports injuries can range from minor sprains to complex ligament tears requiring surgical reconstruction. Proper diagnosis and timely treatment are essential for optimal outcomes and prevention of long-term joint problems.',
@@ -173,9 +173,9 @@ export const services: Record<string, ContentPage> = {
   'fracture-management': {
     slug: 'fracture-management',
     title: 'Fracture Management',
-    metaTitle: 'Fracture Management Nepal | Dr. Kshiteez Puri',
-    metaDescription: 'Expert fracture management in Nepal by Dr. Kshiteez Puri. Casting, splinting, internal and external fixation for all types of fractures. Emergency care in Chitwan and Kathmandu.',
-    h1: 'Fracture Management in Nepal',
+    metaTitle: 'Fracture Management',
+    metaDescription: 'Fracture management by Dr. Kshiteez Puri. Casting, splinting, internal and external fixation for all types of fractures. Emergency care in Chitwan and Kathmandu.',
+    h1: 'Fracture Management',
     summary: 'Comprehensive fracture care from initial assessment through healing. Dr. Kshiteez Puri manages all types of fractures using evidence-based approaches tailored to each patient.',
     introParagraphs: [
       'Fractures are among the most common orthopedic emergencies. Proper management is crucial for ensuring optimal healing, preventing complications, and restoring function.',
@@ -219,9 +219,9 @@ export const services: Record<string, ContentPage> = {
   'arthritis-treatment': {
     slug: 'arthritis-treatment',
     title: 'Arthritis Treatment',
-    metaTitle: 'Arthritis Treatment Nepal | Dr. Kshiteez Puri',
-    metaDescription: 'Comprehensive arthritis treatment in Nepal by Dr. Kshiteez Puri. Management of osteoarthritis, rheumatoid arthritis, and inflammatory joint conditions. Non-surgical and surgical options.',
-    h1: 'Arthritis Treatment in Nepal',
+    metaTitle: 'Arthritis Treatment',
+    metaDescription: 'Arthritis treatment by Dr. Kshiteez Puri. Management of osteoarthritis, rheumatoid arthritis, and inflammatory joint conditions. Non-surgical and surgical options.',
+    h1: 'Arthritis Treatment',
     summary: 'Arthritis is a common condition causing joint pain, stiffness, and reduced function. Dr. Kshiteez Puri provides comprehensive arthritis management from conservative care to surgical intervention.',
     introParagraphs: [
       'Arthritis affects millions of people worldwide and is a leading cause of disability. It involves inflammation of one or more joints, causing pain, swelling, stiffness, and decreased range of motion.',
@@ -264,9 +264,9 @@ export const services: Record<string, ContentPage> = {
   'back-pain-treatment': {
     slug: 'back-pain-treatment',
     title: 'Back Pain Treatment',
-    metaTitle: 'Back Pain Treatment Nepal | Dr. Kshiteez Puri',
-    metaDescription: 'Expert back pain treatment in Nepal by Dr. Kshiteez Puri. Evaluation and management of back pain, neck pain, sciatica, and spine conditions in Chitwan and Kathmandu.',
-    h1: 'Back Pain Treatment in Nepal',
+    metaTitle: 'Back Pain Treatment',
+    metaDescription: 'Back pain treatment by Dr. Kshiteez Puri. Evaluation and management of back pain, neck pain, sciatica, and spine conditions in Chitwan and Kathmandu.',
+    h1: 'Back Pain Treatment',
     summary: 'Back pain is one of the most common reasons people seek medical care. Dr. Kshiteez Puri provides comprehensive evaluation and treatment for back pain, neck pain, and related spine conditions.',
     introParagraphs: [
       'Back pain affects people of all ages and can significantly impact quality of life. Most episodes of back pain are mechanical in nature and improve with conservative care.',
@@ -303,9 +303,9 @@ export const services: Record<string, ContentPage> = {
   'arthroscopy': {
     slug: 'arthroscopy',
     title: 'Arthroscopic Surgery',
-    metaTitle: 'Arthroscopic Surgery Nepal | Dr. Kshiteez Puri',
-    metaDescription: 'Minimally invasive arthroscopic surgery in Nepal by Dr. Kshiteez Puri. Knee and shoulder arthroscopy for meniscal tears, ACL reconstruction, and joint conditions.',
-    h1: 'Arthroscopic Surgery in Nepal',
+    metaTitle: 'Arthroscopic Surgery',
+    metaDescription: 'Minimally invasive arthroscopic surgery by Dr. Kshiteez Puri. Knee and shoulder arthroscopy for meniscal tears, ACL reconstruction, and joint conditions.',
+    h1: 'Arthroscopic Surgery',
     summary: 'Arthroscopy is a minimally invasive surgical procedure that allows visualization and treatment of joint pathology through small incisions, resulting in faster recovery and less post-operative pain.',
     introParagraphs: [
       'Arthroscopy has revolutionized orthopedic surgery by enabling diagnosis and treatment of joint conditions without large incisions. A small camera (arthroscope) is inserted into the joint, allowing the surgeon to see and treat pathology on a monitor.',
@@ -340,9 +340,9 @@ export const services: Record<string, ContentPage> = {
   'trauma-care': {
     slug: 'trauma-care',
     title: 'Trauma & Emergency Orthopedic Care',
-    metaTitle: 'Trauma & Emergency Orthopedic Care Nepal | Dr. Kshiteez Puri',
-    metaDescription: 'Emergency orthopedic trauma care in Nepal by Dr. Kshiteez Puri. Acute management of fractures, dislocations, open fractures, and polytrauma in Chitwan and Kathmandu.',
-    h1: 'Trauma & Emergency Orthopedic Care in Nepal',
+    metaTitle: 'Trauma & Emergency Orthopedic Care',
+    metaDescription: 'Emergency orthopedic trauma care by Dr. Kshiteez Puri. Acute management of fractures, dislocations, open fractures, and polytrauma in Chitwan and Kathmandu.',
+    h1: 'Trauma & Emergency Orthopedic Care',
     summary: 'Immediate, expert care for orthopedic emergencies including fractures, dislocations, open fractures, and polytrauma. Dr. Kshiteez Puri provides timely assessment and treatment of acute musculoskeletal injuries.',
     introParagraphs: [
       'Orthopedic trauma requires prompt assessment and treatment to prevent complications and optimize outcomes. From minor fractures to life-threatening polytrauma, a systematic approach is essential.',

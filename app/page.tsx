@@ -16,13 +16,11 @@ import Link from 'next/link';
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Dr. Kshiteez Puri — Orthopedic Surgeon Nepal | Bone & Joint Specialist',
   description:
-    'Dr. Kshiteez Puri — Orthopedic Surgeon in Nepal and Kathmandu. Specializing in knee replacement, hip replacement, sports injury treatment, fracture care, arthritis and back pain management. Consultations in Chitwan, Kathmandu, and online across Nepal.',
+    'Dr. Kshiteez Puri is an orthopedic surgeon in Bharatpur, Chitwan. He treats knee and hip problems, sports injuries, fractures, arthritis and back pain, and sees patients in Chitwan, Kathmandu and online.',
   openGraph: {
-    title: 'Dr. Kshiteez Puri — Orthopedic Surgeon Nepal',
-    description:
-      'Expert orthopedic care in Nepal. Knee replacement, hip replacement, sports injury treatment, fracture care, arthritis and back pain management.',
+    title: 'Dr. Kshiteez Puri | Orthopedic Surgeon in Chitwan, Nepal',
+    description: 'Dr. Kshiteez Puri is an orthopedic surgeon in Bharatpur, Chitwan. He treats knee and hip problems, sports injuries, fractures, arthritis and back pain, and sees patients in Chitwan, Kathmandu and online.',
   },
   alternates: {
     canonical: 'https://kshiteezpuri.com.np',
@@ -47,7 +45,7 @@ export default async function Page() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
               <div className="lg:col-span-4 lg:sticky lg:top-32 lg:self-start">
                 <Reveal>
-                  <Label className="mb-6">EXPLORE — ORTHOPEDIC RESOURCES</Label>
+                  <Label className="mb-6">Resources</Label>
                 </Reveal>
                 <Reveal delay={100}>
                   <h2 className="text-4xl md:text-6xl text-[#1a36e8] tracking-tight">
@@ -64,14 +62,10 @@ export default async function Page() {
               <ul className="lg:col-span-8 border-t border-gray-900/20">
                 {[
                 { title: 'Services', desc: 'Knee replacement, hip replacement, sports injuries, fracture care and more.', href: '/services', count: '8 Services' },
-                { title: 'Orthopedic', desc: 'A pillar guide to orthopedics, symptoms, consultations, and treatment pathways.', href: '/orthopedic', count: 'Pillar' },
                 { title: 'Conditions', desc: 'Osteoarthritis, ACL tears, meniscus tears, frozen shoulder & more.', href: '/conditions', count: '5 Conditions' },
                 { title: 'Symptoms', desc: 'Knee pain, hip pain, shoulder pain, back pain & joint swelling.', href: '/symptoms', count: '6 Symptoms' },
                 { title: 'Recovery', desc: 'Recovery guides for surgery, rehabilitation and fracture healing.', href: '/recovery', count: '4 Guides' },
-                { title: 'Ortho Doctor Near Me', desc: 'Local-search guidance for patients looking for an orthopedic doctor nearby.', href: '/ortho-doctor-near-me', count: 'Local' },
-                { title: 'Chitwan Guide', desc: 'How to choose an orthopedic doctor in Chitwan using verified information.', href: '/best-ortho-doctor-in-chitwan', count: 'Local' },
-                { title: 'FAQs', desc: 'Answers to common questions about orthopedic care and treatment.', href: '/faq', count: '20+ Questions' },
-                { title: 'Patient Guides', desc: 'Preparation, nutrition, pain management and home recovery tips.', href: '/patient-guides', count: '8 Guides' },
+                { title: 'FAQs', desc: 'Answers to common questions about orthopedic care and treatment.', href: '/faq', count: '15 Questions' },
                 { title: 'Blogs', desc: 'Clinical articles and educational posts on orthopedic care.', href: '/blogs', count: 'Articles' },
                 { title: 'About', desc: 'Learn about Dr. Kshiteez Puri, qualifications and approach.', href: '/about', count: 'Profile' },
               ].map((item, i) => (

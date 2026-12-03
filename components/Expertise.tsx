@@ -27,21 +27,13 @@ export const Expertise: React.FC = () => {
         
         <div className="flex flex-col items-start mb-16 md:mb-24 max-w-3xl">
           <Reveal>
-            <Label className="mb-6">EXPERTISE — ORTHOPEDIC SURGEON NEPAL</Label>
+            <Label className="mb-6">Expertise</Label>
           </Reveal>
           <Reveal delay={100}>
             <h2 className="text-4xl md:text-5xl lg:text-7xl text-[#1a36e8] tracking-tight">
               Core Competencies
             </h2>
           </Reveal>
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'MedicalBusiness',
-            name: 'Dr. Kshiteez Puri Orthopedic Services',
-            description: 'Specialized orthopedic services: knee replacement surgery, hip replacement, sports injury treatment, spine and back pain management, arthritis care and fracture treatment across Kathmandu and Nepal.',
-            serviceType: ['Knee replacement surgery', 'Hip replacement', 'Sports injury treatment', 'Spine and back pain management', 'Arthritis care', 'Fracture treatment'],
-            areaServed: ['Kathmandu', 'Nepal']
-          }) }} />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-16 items-start">

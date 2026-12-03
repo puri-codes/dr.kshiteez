@@ -18,7 +18,7 @@ export const Blogs: React.FC<BlogsProps> = ({ posts }) => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-20">
           <div className="md:col-span-3">
             <Reveal>
-              <Label>BLOGS</Label>
+              <Label>Blog</Label>
             </Reveal>
           </div>
           <div className="md:col-span-6">
@@ -29,7 +29,7 @@ export const Blogs: React.FC<BlogsProps> = ({ posts }) => {
             </Reveal>
             <Reveal delay={200}>
               <p className="text-gray-600 leading-relaxed max-w-lg">
-                Selected clinical publications and case reports documenting clinical experience and research in orthopedic surgery Nepal, sports injury treatment, fracture care and techniques in joint preservation and nerve repair.
+                Clinical writing and case reports from my practice, covering sports injuries, fractures, joint preservation and nerve repair.
               </p>
             </Reveal>
           </div>

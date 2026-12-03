@@ -48,7 +48,7 @@ export default async function SymptomPage({ params }: Props) {
         <section className="py-8 md:py-16 bg-white">
           <div className="container mx-auto px-6 max-w-4xl">
             <Reveal>
-              <Label className="mb-4">SYMPTOM GUIDE</Label>
+              <Label className="mb-4">Symptoms</Label>
             </Reveal>
             <Reveal delay={100}>
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-medium text-[#1a36e8] tracking-tight leading-tight">{symptom.h1}</h1>

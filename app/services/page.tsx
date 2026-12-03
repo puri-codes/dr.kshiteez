@@ -7,13 +7,12 @@ import Link from 'next/link';
 import { Label } from '../../components/Label';
 
 export const metadata: Metadata = {
-  title: 'Orthopedic Services | Dr. Kshiteez Puri Nepal',
+  title: 'Services',
   description:
-    'Comprehensive orthopedic services in Nepal: knee replacement, hip replacement, sports injury treatment, fracture management, arthritis care, spine treatment, and arthroscopic surgery. Consult Dr. Kshiteez Puri in Chitwan or Kathmandu.',
+    'Orthopedic services from Dr. Kshiteez Puri: knee and hip replacement, sports injuries, fractures, arthritis, spine care and arthroscopic surgery.',
   openGraph: {
-    title: 'Orthopedic Services | Dr. Kshiteez Puri Nepal',
-    description:
-      'Complete orthopedic services in Nepal: joint replacement, sports medicine, fracture care, and spine treatment.',
+    title: 'Services | Dr. Kshiteez Puri',
+    description: 'Orthopedic services from Dr. Kshiteez Puri: knee and hip replacement, sports injuries, fractures, arthritis, spine care and arthroscopic surgery.',
   },
   alternates: {
     canonical: 'https://kshiteezpuri.com.np/services',
@@ -113,7 +112,7 @@ export default function ServicesPage() {
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="text-center max-w-4xl mx-auto mb-16">
               <Reveal>
-                <Label className="mb-4">SERVICES — ORTHOPEDIC SURGEON NEPAL</Label>
+                <Label className="mb-4">Services</Label>
               </Reveal>
               <Reveal delay={100}>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-[#1a36e8] tracking-tight">

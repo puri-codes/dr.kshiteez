@@ -8,11 +8,11 @@ import { symptoms } from '../../lib/content/symptoms';
 import { Label } from '../../components/Label';
 
 export const metadata: Metadata = {
-  title: 'Orthopedic Symptoms Guide | Dr. Kshiteez Puri Nepal',
-  description: 'Learn about common orthopedic symptoms including knee pain, hip pain, shoulder pain, back pain, and joint swelling. Expert guidance from Dr. Kshiteez Puri.',
+  title: 'Symptoms',
+  description: 'Common orthopedic symptoms such as knee, hip, shoulder and back pain, and when it is time to see a doctor.',
   openGraph: {
-    title: 'Orthopedic Symptoms Guide | Dr. Kshiteez Puri Nepal',
-    description: 'Comprehensive guide to orthopedic symptoms and when to seek medical care.',
+    title: 'Symptoms | Dr. Kshiteez Puri',
+    description: 'Common orthopedic symptoms such as knee, hip, shoulder and back pain, and when it is time to see a doctor.',
   },
   alternates: {
     canonical: 'https://kshiteezpuri.com.np/symptoms',
@@ -29,7 +29,7 @@ export default function SymptomsPage() {
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="text-center max-w-4xl mx-auto mb-16">
               <Reveal>
-                <Label className="mb-4">SYMPTOM GUIDE</Label>
+                <Label className="mb-4">Symptoms</Label>
               </Reveal>
               <Reveal delay={100}>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-[#1a36e8] tracking-tight">Common Orthopedic Symptoms</h1>

@@ -52,36 +52,30 @@ export const Footer: React.FC = () => {
                   Dr. Kshiteez Puri
                 </h2>
                 <p className="max-w-md text-sm leading-relaxed text-blue-100/80">
-                  Orthopedic Surgeon focused on clear diagnosis, thoughtful treatment, and patient-first care.
+                  Orthopedic surgeon focused on clear diagnosis, thoughtful treatment, and patient-first care.
                 </p>
               </div>
               <nav className="grid grid-cols-2 gap-x-6 gap-y-1" aria-label="Quick links">
                 <Link href="/services" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
                   Services
                 </Link>
-                <Link href="/orthopedic" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
-                  Orthopedic
-                </Link>
                 <Link href="/conditions" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
                   Conditions
-                </Link>
-                <Link href="/ortho-doctor-near-me" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
-                  Ortho Doctor Near Me
                 </Link>
                 <Link href="/symptoms" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
                   Symptoms
                 </Link>
-                <Link href="/best-ortho-doctor-in-chitwan" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
-                  Chitwan Guide
-                </Link>
                 <Link href="/recovery" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
                   Recovery
+                </Link>
+                <Link href="/blogs" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
+                  Blogs
                 </Link>
                 <Link href="/faq" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
                   FAQs
                 </Link>
-                <Link href="/patient-guides" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
-                  Patient Guides
+                <Link href="/about" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
+                  About
                 </Link>
               </nav>
             </div>
@@ -167,10 +161,7 @@ export const Footer: React.FC = () => {
         <div className="mt-12 border-t border-white/10 pt-6">
           <Reveal delay={160} className="flex flex-col items-center justify-between gap-3 text-center md:flex-row md:text-left">
             <p className="text-xs text-blue-200/70">
-              &copy; 2026 Dr. Kshiteez Puri Orthopedic Surgeon
-            </p>
-            <p className="text-xs text-blue-200/65">
-              A calm, clinical presence carried through every section of the site.
+              &copy; {new Date().getFullYear()} Dr. Kshiteez Puri
             </p>
           </Reveal>
         </div>

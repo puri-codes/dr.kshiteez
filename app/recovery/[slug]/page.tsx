@@ -46,7 +46,7 @@ export default async function RecoveryDetailPage({ params }: Props) {
 
         <section className="py-8 md:py-16 bg-white">
           <div className="container mx-auto px-6 max-w-4xl">
-            <Reveal><Label className="mb-4">RECOVERY GUIDE</Label></Reveal>
+            <Reveal><Label className="mb-4">Recovery</Label></Reveal>
             <Reveal delay={100}><h1 className="text-4xl sm:text-5xl md:text-6xl font-medium text-[#1a36e8] tracking-tight leading-tight">{page.h1}</h1></Reveal>
             <Reveal delay={200}><p className="mt-6 text-lg text-gray-600 leading-relaxed">{page.summary}</p></Reveal>
           </div>

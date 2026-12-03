@@ -19,8 +19,8 @@ export const conditions: Record<string, ConditionPage> = {
   'osteoarthritis': {
     slug: 'osteoarthritis',
     title: 'Osteoarthritis',
-    metaTitle: 'Osteoarthritis Treatment Nepal | Dr. Kshiteez Puri',
-    metaDescription: 'Expert osteoarthritis treatment in Nepal. Learn about causes, symptoms, and treatment options for knee, hip, and hand osteoarthritis from Dr. Kshiteez Puri.',
+    metaTitle: 'Osteoarthritis Treatment',
+    metaDescription: 'Osteoarthritis treatment. Learn about causes, symptoms, and treatment options for knee, hip, and hand osteoarthritis from Dr. Kshiteez Puri.',
     h1: 'Osteoarthritis — Causes, Symptoms & Treatment',
     summary: 'Osteoarthritis is the most common form of arthritis, caused by progressive wear of articular cartilage. It commonly affects the knees, hips, hands, and spine.',
     introParagraphs: [
@@ -78,8 +78,8 @@ export const conditions: Record<string, ConditionPage> = {
   'rheumatoid-arthritis': {
     slug: 'rheumatoid-arthritis',
     title: 'Rheumatoid Arthritis',
-    metaTitle: 'Rheumatoid Arthritis Treatment Nepal | Dr. Kshiteez Puri',
-    metaDescription: 'Learn about rheumatoid arthritis causes, symptoms, and treatment options from Dr. Kshiteez Puri in Nepal. Comprehensive care for inflammatory joint conditions.',
+    metaTitle: 'Rheumatoid Arthritis Treatment',
+    metaDescription: 'Learn about rheumatoid arthritis causes, symptoms, and treatment options from Dr. Kshiteez Puri. Comprehensive care for inflammatory joint conditions.',
     h1: 'Rheumatoid Arthritis — Understanding & Managing the Condition',
     summary: 'Rheumatoid arthritis is a chronic autoimmune inflammatory condition that primarily affects joints, causing pain, swelling, stiffness, and potential joint damage.',
     introParagraphs: [
@@ -111,8 +111,8 @@ export const conditions: Record<string, ConditionPage> = {
   'acl-tear': {
     slug: 'acl-tear',
     title: 'ACL Tear',
-    metaTitle: 'ACL Tear Treatment Nepal | Dr. Kshiteez Puri',
-    metaDescription: 'Expert ACL tear treatment in Nepal by Dr. Kshiteez Puri. ACL reconstruction surgery, rehabilitation, and return-to-sport protocol in Chitwan and Kathmandu.',
+    metaTitle: 'ACL Tear Treatment',
+    metaDescription: 'ACL tear treatment by Dr. Kshiteez Puri. ACL reconstruction surgery, rehabilitation, and return-to-sport protocol in Chitwan and Kathmandu.',
     h1: 'ACL Tear — Diagnosis, Treatment & Recovery',
     summary: 'An ACL tear is a common knee injury, especially among athletes. The anterior cruciate ligament provides stability to the knee, and when torn, it can lead to instability and difficulty with pivoting activities.',
     introParagraphs: [
@@ -144,8 +144,8 @@ export const conditions: Record<string, ConditionPage> = {
   'meniscus-tear': {
     slug: 'meniscus-tear',
     title: 'Meniscus Tear',
-    metaTitle: 'Meniscus Tear Treatment Nepal | Dr. Kshiteez Puri',
-    metaDescription: 'Expert meniscus tear treatment in Nepal by Dr. Kshiteez Puri. Meniscal repair and partial meniscectomy for knee cartilage tears in Chitwan and Kathmandu.',
+    metaTitle: 'Meniscus Tear Treatment',
+    metaDescription: 'Meniscus tear treatment by Dr. Kshiteez Puri. Meniscal repair and partial meniscectomy for knee cartilage tears in Chitwan and Kathmandu.',
     h1: 'Meniscus Tear — Causes, Diagnosis & Treatment',
     summary: 'A meniscus tear is a common knee injury involving damage to the C-shaped cartilage that cushions the knee joint. Treatment options range from conservative management to arthroscopic surgery.',
     introParagraphs: [
@@ -178,8 +178,8 @@ export const conditions: Record<string, ConditionPage> = {
   'frozen-shoulder': {
     slug: 'frozen-shoulder',
     title: 'Frozen Shoulder (Adhesive Capsulitis)',
-    metaTitle: 'Frozen Shoulder Treatment Nepal | Dr. Kshiteez Puri',
-    metaDescription: 'Expert frozen shoulder treatment in Nepal by Dr. Kshiteez Puri. Management of adhesive capsulitis with physical therapy, injections, and mobilization techniques.',
+    metaTitle: 'Frozen Shoulder Treatment',
+    metaDescription: 'Frozen shoulder treatment by Dr. Kshiteez Puri. Management of adhesive capsulitis with physical therapy, injections, and mobilization techniques.',
     h1: 'Frozen Shoulder — Causes, Symptoms & Treatment',
     summary: 'Frozen shoulder, also known as adhesive capsulitis, is a condition characterized by progressive stiffness and pain in the shoulder joint, often developing gradually over months.',
     introParagraphs: [

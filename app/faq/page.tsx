@@ -7,11 +7,11 @@ import Link from 'next/link';
 import { Label } from '../../components/Label';
 
 export const metadata: Metadata = {
-  title: 'FAQs — Orthopedic Surgery & Treatment | Dr. Kshiteez Puri Nepal',
-  description: 'Frequently asked questions about orthopedic surgery, knee replacement, hip replacement, fracture treatment, sports injuries, and recovery answered by Dr. Kshiteez Puri in Nepal.',
+  title: 'FAQs',
+  description: 'Answers to common questions about orthopedic surgery, knee and hip replacement, fractures, sports injuries and recovery.',
   openGraph: {
-    title: 'FAQs — Orthopedic Surgery & Treatment | Dr. Kshiteez Puri Nepal',
-    description: 'Expert answers to common orthopedic questions about surgery, treatment, recovery, and rehabilitation.',
+    title: 'FAQs | Dr. Kshiteez Puri',
+    description: 'Answers to common questions about orthopedic surgery, knee and hip replacement, fractures, sports injuries and recovery.',
   },
   alternates: {
     canonical: 'https://kshiteezpuri.com.np/faq',

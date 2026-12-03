@@ -30,21 +30,13 @@ export const Experience: React.FC = () => {
           {/* Header */}
           <div className="md:col-span-4 md:sticky md:top-28 md:self-start">
             <Reveal>
-              <Label className="mb-6">EXPERIENCE — ORTHOPEDIC CARE NEPAL</Label>
+              <Label className="mb-6">Experience</Label>
             </Reveal>
             <Reveal delay={100}>
               <h2 className="text-4xl md:text-6xl text-[#1a36e8] tracking-tight">
                 Professional Journey
               </h2>
             </Reveal>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Physician',
-              name: 'Dr. Kshiteez Puri',
-              description: 'Clinical and surgical experience in orthopedic practice, trauma and fracture care, joint replacement and sports injury management in Kathmandu and regional centers across Nepal.',
-              medicalSpecialty: 'Orthopedics',
-              areaServed: ['Kathmandu', 'Nepal']
-            }) }} />
           </div>
 
           {/* Timeline */}

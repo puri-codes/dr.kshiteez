@@ -83,7 +83,7 @@ export const Navbar: React.FC = () => {
         <Link href="/#home" className="flex flex-shrink-0 items-center" aria-label="Dr. Kshiteez Puri — home">
           <Image
             src="/images/dr-kshiteez.png"
-            alt="Dr. Kshiteez Puri — Orthopedic Surgeon Nepal"
+            alt="Dr. Kshiteez Puri"
             width={132}
             height={40}
             priority

@@ -8,11 +8,11 @@ import { conditions } from '../../lib/content/conditions';
 import { Label } from '../../components/Label';
 
 export const metadata: Metadata = {
-  title: 'Orthopedic Conditions Treated | Dr. Kshiteez Puri Nepal',
-  description: 'Comprehensive information about orthopedic conditions treated by Dr. Kshiteez Puri including osteoarthritis, ACL tears, meniscus tears, frozen shoulder, and rheumatoid arthritis.',
+  title: 'Conditions',
+  description: 'Orthopedic conditions Dr. Kshiteez Puri treats, including osteoarthritis, ACL and meniscus tears and frozen shoulder.',
   openGraph: {
-    title: 'Orthopedic Conditions Treated | Dr. Kshiteez Puri Nepal',
-    description: 'Learn about common orthopedic conditions and their treatment options.',
+    title: 'Conditions | Dr. Kshiteez Puri',
+    description: 'Orthopedic conditions Dr. Kshiteez Puri treats, including osteoarthritis, ACL and meniscus tears and frozen shoulder.',
   },
   alternates: {
     canonical: 'https://kshiteezpuri.com.np/conditions',
@@ -29,7 +29,7 @@ export default function ConditionsPage() {
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="text-center max-w-4xl mx-auto mb-16">
               <Reveal>
-                <Label className="mb-4">ORTHOPEDIC CONDITIONS</Label>
+                <Label className="mb-4">Conditions</Label>
               </Reveal>
               <Reveal delay={100}>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-[#1a36e8] tracking-tight">Conditions I Treat</h1>

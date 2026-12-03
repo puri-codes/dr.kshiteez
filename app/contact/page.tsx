@@ -5,13 +5,12 @@ import { Footer } from '../../components/Footer';
 import { Contact } from '../../components/Contact';
 
 export const metadata: Metadata = {
-  title: 'Contact Dr. Kshiteez Puri | Orthopedic Consultation Nepal',
+  title: 'Contact',
   description:
-    'Book an orthopedic consultation with Dr. Kshiteez Puri in Chitwan, Nepal. Call +977 9866366061 or email kshiteez_puri@outlook.com for knee, hip, spine, fracture, and sports injury appointments.',
+    'Book an appointment with Dr. Kshiteez Puri in Bharatpur, Chitwan. Call +977 9866366061 or email kshiteez_puri@outlook.com.',
   openGraph: {
-    title: 'Contact Dr. Kshiteez Puri | Orthopedic Consultation Nepal',
-    description:
-      'Book an orthopedic consultation with Dr. Kshiteez Puri. Call +977 9866366061 for appointments.',
+    title: 'Contact | Dr. Kshiteez Puri',
+    description: 'Book an appointment with Dr. Kshiteez Puri in Bharatpur, Chitwan. Call +977 9866366061 or email kshiteez_puri@outlook.com.',
   },
   alternates: {
     canonical: 'https://kshiteezpuri.com.np/contact',

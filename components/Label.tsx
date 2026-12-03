@@ -4,6 +4,8 @@ const SMALL = new Set(['a', 'an', 'the', 'of', 'in', 'and', 'to', 'for']);
 
 /** Turns a SHOUTING string into readable title case, e.g. "ABOUT — ORTHOPEDIC SURGEON NEPAL" */
 export function titleCase(input: string) {
+  // Already written in normal case: leave it exactly as authored
+  if (input !== input.toUpperCase()) return input;
   return input
     .toLowerCase()
     .split(' ')

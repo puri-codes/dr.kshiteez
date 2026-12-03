@@ -18,8 +18,8 @@ export const recovery: Record<string, RecoveryPage> = {
   'knee-replacement-recovery': {
     slug: 'knee-replacement-recovery',
     title: 'Knee Replacement Recovery',
-    metaTitle: 'Knee Replacement Recovery Guide | Dr. Kshiteez Puri Nepal',
-    metaDescription: 'Complete knee replacement recovery guide by Dr. Kshiteez Puri. Hospital stay, home recovery, physical therapy timeline, and return to daily activities in Nepal.',
+    metaTitle: 'Knee Replacement Recovery Guide',
+    metaDescription: 'Knee replacement recovery guide by Dr. Kshiteez Puri. Hospital stay, home recovery, physical therapy timeline, and return to daily activities.',
     h1: 'Knee Replacement Recovery — A Complete Guide',
     summary: 'Recovery from knee replacement surgery follows a structured pathway. Understanding what to expect at each stage helps you prepare and achieve the best possible outcome.',
     introParagraphs: [
@@ -81,7 +81,7 @@ export const recovery: Record<string, RecoveryPage> = {
   'arthroscopy-recovery': {
     slug: 'arthroscopy-recovery',
     title: 'Arthroscopy Recovery',
-    metaTitle: 'Arthroscopy Recovery Guide | Dr. Kshiteez Puri Nepal',
+    metaTitle: 'Arthroscopy Recovery Guide',
     metaDescription: 'Arthroscopic surgery recovery guide by Dr. Kshiteez Puri. Recovery timeline for knee and shoulder arthroscopy including meniscal surgery, ACL reconstruction, and rotator cuff repair.',
     h1: 'Arthroscopy Recovery — What to Expect',
     summary: 'Arthroscopy recovery is generally faster than open surgery, but the timeline varies significantly depending on the specific procedure performed.',
@@ -126,8 +126,8 @@ export const recovery: Record<string, RecoveryPage> = {
   'acl-recovery': {
     slug: 'acl-recovery',
     title: 'ACL Recovery',
-    metaTitle: 'ACL Recovery Guide | Dr. Kshiteez Puri Nepal',
-    metaDescription: 'Complete ACL reconstruction recovery guide by Dr. Kshiteez Puri. Recovery timeline, rehabilitation phases, and return-to-sport protocols for ACL surgery in Nepal.',
+    metaTitle: 'ACL Recovery Guide',
+    metaDescription: 'ACL reconstruction recovery guide by Dr. Kshiteez Puri. Recovery timeline, rehabilitation phases, and return-to-sport protocols for ACL surgery.',
     h1: 'ACL Recovery — Timeline & Rehabilitation Guide',
     summary: 'ACL reconstruction recovery requires a structured rehabilitation program lasting 6-12 months. Understanding each phase helps you work toward a safe return to sport.',
     introParagraphs: [
@@ -190,8 +190,8 @@ export const recovery: Record<string, RecoveryPage> = {
   'fracture-recovery': {
     slug: 'fracture-recovery',
     title: 'Fracture Recovery',
-    metaTitle: 'Fracture Recovery Guide | Dr. Kshiteez Puri Nepal',
-    metaDescription: 'Complete fracture recovery guide by Dr. Kshiteez Puri. Bone healing timeline, rehabilitation, nutrition for bone health, and return to activities after fractures.',
+    metaTitle: 'Fracture Recovery Guide',
+    metaDescription: 'Fracture recovery guide by Dr. Kshiteez Puri. Bone healing timeline, rehabilitation, nutrition for bone health, and return to activities after fractures.',
     h1: 'Fracture Recovery — Bone Healing & Rehabilitation',
     summary: 'Fracture healing is a complex biological process that requires time, proper nutrition, and appropriate rehabilitation. Understanding the healing process helps you support your recovery.',
     introParagraphs: [

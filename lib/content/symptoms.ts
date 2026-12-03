@@ -19,8 +19,8 @@ export const symptoms: Record<string, SymptomPage> = {
   'knee-pain': {
     slug: 'knee-pain',
     title: 'Knee Pain',
-    metaTitle: 'Knee Pain Treatment Nepal | Dr. Kshiteez Puri',
-    metaDescription: 'Expert knee pain treatment in Nepal by Dr. Kshiteez Puri. Causes, diagnosis, and treatment options for knee pain including arthritis, ligament injuries, and meniscus tears.',
+    metaTitle: 'Knee Pain Treatment',
+    metaDescription: 'Knee pain treatment by Dr. Kshiteez Puri. Causes, diagnosis, and treatment options for knee pain including arthritis, ligament injuries, and meniscus tears.',
     h1: 'Knee Pain — Causes, Diagnosis & Treatment',
     summary: 'Knee pain is one of the most common musculoskeletal complaints, affecting people of all ages. It can result from acute injury, chronic conditions, or overuse.',
     introParagraphs: [
@@ -55,8 +55,8 @@ export const symptoms: Record<string, SymptomPage> = {
   'hip-pain': {
     slug: 'hip-pain',
     title: 'Hip Pain',
-    metaTitle: 'Hip Pain Treatment Nepal | Dr. Kshiteez Puri',
-    metaDescription: 'Expert hip pain treatment in Nepal by Dr. Kshiteez Puri. Causes, diagnosis, and treatment for hip arthritis, bursitis, and tendonitis in Chitwan and Kathmandu.',
+    metaTitle: 'Hip Pain Treatment',
+    metaDescription: 'Hip pain treatment by Dr. Kshiteez Puri. Causes, diagnosis, and treatment for hip arthritis, bursitis, and tendonitis in Chitwan and Kathmandu.',
     h1: 'Hip Pain — Causes, Diagnosis & Treatment',
     summary: 'Hip pain is a common complaint that can significantly affect mobility and quality of life. It may originate from the hip joint itself or from surrounding structures.',
     introParagraphs: [
@@ -88,8 +88,8 @@ export const symptoms: Record<string, SymptomPage> = {
   'shoulder-pain': {
     slug: 'shoulder-pain',
     title: 'Shoulder Pain',
-    metaTitle: 'Shoulder Pain Treatment Nepal | Dr. Kshiteez Puri',
-    metaDescription: 'Expert shoulder pain treatment in Nepal by Dr. Kshiteez Puri. Rotator cuff injuries, frozen shoulder, impingement, and shoulder arthritis diagnosis and treatment.',
+    metaTitle: 'Shoulder Pain Treatment',
+    metaDescription: 'Shoulder pain treatment by Dr. Kshiteez Puri. Rotator cuff injuries, frozen shoulder, impingement, and shoulder arthritis diagnosis and treatment.',
     h1: 'Shoulder Pain — Causes, Diagnosis & Treatment',
     summary: 'Shoulder pain can arise from various structures including the rotator cuff, labrum, bursa, or the joint itself. Proper diagnosis is key to effective treatment.',
     introParagraphs: [
@@ -122,8 +122,8 @@ export const symptoms: Record<string, SymptomPage> = {
   'joint-swelling': {
     slug: 'joint-swelling',
     title: 'Joint Swelling',
-    metaTitle: 'Joint Swelling Treatment Nepal | Dr. Kshiteez Puri',
-    metaDescription: 'Expert evaluation of joint swelling in Nepal by Dr. Kshiteez Puri. Causes include arthritis, injury, infection, and gout. Diagnosis and treatment in Chitwan and Kathmandu.',
+    metaTitle: 'Joint Swelling Treatment',
+    metaDescription: 'Evaluation of joint swelling by Dr. Kshiteez Puri. Causes include arthritis, injury, infection, and gout. Diagnosis and treatment in Chitwan and Kathmandu.',
     h1: 'Joint Swelling — Causes & Treatment',
     summary: 'Joint swelling (effusion) occurs when excess fluid accumulates in or around a joint. It can be a sign of injury, inflammation, infection, or systemic disease.',
     introParagraphs: [
@@ -155,8 +155,8 @@ export const symptoms: Record<string, SymptomPage> = {
   'back-pain': {
     slug: 'back-pain',
     title: 'Back Pain',
-    metaTitle: 'Back Pain Treatment Nepal | Dr. Kshiteez Puri',
-    metaDescription: 'Expert back pain treatment in Nepal by Dr. Kshiteez Puri. Causes, diagnosis, and treatment for lower back pain, sciatica, and spine conditions in Chitwan and Kathmandu.',
+    metaTitle: 'Back Pain Treatment',
+    metaDescription: 'Back pain treatment by Dr. Kshiteez Puri. Causes, diagnosis, and treatment for lower back pain, sciatica, and spine conditions in Chitwan and Kathmandu.',
     h1: 'Back Pain — Causes, Diagnosis & Treatment',
     summary: 'Back pain is one of the most common reasons for medical visits. It can range from a dull ache to sharp, debilitating pain and may be acute or chronic.',
     introParagraphs: [
@@ -189,8 +189,8 @@ export const symptoms: Record<string, SymptomPage> = {
   'neck-pain': {
     slug: 'neck-pain',
     title: 'Neck Pain',
-    metaTitle: 'Neck Pain Treatment Nepal | Dr. Kshiteez Puri',
-    metaDescription: 'Expert neck pain treatment in Nepal by Dr. Kshiteez Puri. Causes include muscle strain, disc herniation, and cervical spondylosis in Chitwan and Kathmandu.',
+    metaTitle: 'Neck Pain Treatment',
+    metaDescription: 'Neck pain treatment by Dr. Kshiteez Puri. Causes include muscle strain, disc herniation, and cervical spondylosis in Chitwan and Kathmandu.',
     h1: 'Neck Pain — Causes, Diagnosis & Treatment',
     summary: 'Neck pain is a common condition that can range from mild discomfort to severe, debilitating pain. It often improves with conservative treatment.',
     introParagraphs: [

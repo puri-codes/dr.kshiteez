@@ -7,13 +7,12 @@ import Link from 'next/link';
 import { Label } from '../../components/Label';
 
 export const metadata: Metadata = {
-  title: 'About Dr. Kshiteez Puri | Orthopedic Surgeon Nepal',
+  title: 'About',
   description:
-    'Learn about Dr. Kshiteez Puri, an orthopedic surgeon in Nepal with specialist training from Grande International Hospital and NBMS. Expertise in joint replacement, fracture care, sports injury treatment, and spine care.',
+    'Dr. Kshiteez Puri is an orthopedic surgeon in Chitwan, Nepal, with specialist training at Grande International Hospital (NBMS). His focus is joint replacement, fractures, sports injuries and spine care.',
   openGraph: {
-    title: 'About Dr. Kshiteez Puri | Orthopedic Surgeon Nepal',
-    description:
-      'Learn about Dr. Kshiteez Puri, an orthopedic surgeon in Nepal with specialist training from Grande International Hospital and NBMS.',
+    title: 'About | Dr. Kshiteez Puri',
+    description: 'Dr. Kshiteez Puri is an orthopedic surgeon in Chitwan, Nepal, with specialist training at Grande International Hospital (NBMS). His focus is joint replacement, fractures, sports injuries and spine care.',
   },
   alternates: {
     canonical: 'https://kshiteezpuri.com.np/about',
@@ -32,7 +31,7 @@ export default function AboutPage() {
             <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-20">
               <div className="flex-1">
                 <Reveal>
-                  <Label className="mb-6">ABOUT — ORTHOPEDIC SURGEON NEPAL</Label>
+                  <Label className="mb-6">About</Label>
                 </Reveal>
                 <Reveal delay={100}>
                   <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium text-[#1a36e8] leading-tight tracking-tight">
@@ -41,10 +40,8 @@ export default function AboutPage() {
                 </Reveal>
                 <Reveal delay={200}>
                   <p className="text-xl text-gray-600 mt-6 leading-relaxed max-w-2xl">
-                    Orthopedic Surgeon in Nepal specializing in bone and joint care, 
-                    knee and hip replacements, sports injury treatment, fracture management, 
-                    and spine care. Based in Chitwan, serving patients across Kathmandu, 
-                    Lalitpur, Pokhara, and all of Nepal.
+                    Orthopedic surgeon based in Chitwan. I specialize in bone and joint care, knee and hip
+                    replacements, sports injuries, fractures and spine care, and I see patients from across Nepal.
                   </p>
                 </Reveal>
               </div>
@@ -53,7 +50,7 @@ export default function AboutPage() {
                   <div className="relative w-full max-w-[340px] aspect-[3/4] rounded-md overflow-hidden shadow-lg">
                     <img
                       src="/images/dr-kshiteez-puri.jpeg"
-                      alt="Dr. Kshiteez Puri — Orthopedic Surgeon Nepal — Bone & Joint Specialist"
+                      alt="Dr. Kshiteez Puri"
                       className="w-full h-full object-cover"
                       loading="eager"
                     />

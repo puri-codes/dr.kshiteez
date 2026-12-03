@@ -19,65 +19,14 @@ const body = Instrument_Sans({
   display: 'swap',
 });
 
-const KEYWORDS = [
-  'Dr. Kshiteez Puri',
-  'Orthopedic Surgeon Nepal',
-  'Best orthopedic surgeon in Nepal',
-  'Orthopedic doctor Kathmandu',
-  'Bone specialist Nepal',
-  'Joint specialist Kathmandu',
-  'Knee replacement Nepal',
-  'Hip replacement Nepal',
-  'Sports injury specialist Nepal',
-  'Trauma surgeon Nepal',
-  'Fracture treatment Nepal',
-  'Arthritis treatment Nepal',
-  'Back pain specialist Nepal',
-  'Spine specialist Nepal',
-  'Orthopedic consultation Kathmandu',
-  'Knee pain treatment Nepal',
-  'Back pain treatment Kathmandu',
-  'Joint pain specialist Nepal',
-  'Fracture treatment Kathmandu',
-  'Sports injury treatment Nepal',
-  'Shoulder pain treatment Nepal',
-  'Neck pain specialist Kathmandu',
-  'Orthopedic surgery Nepal',
-  'Bone and joint care Nepal',
-  'Best orthopedic surgeon in Kathmandu',
-  'Orthopedic consultation in Nepal',
-  'Knee replacement surgeon Nepal',
-  'Bone specialist near me',
-  'Sports injury doctor Kathmandu',
-  'Fracture specialist Nepal',
-  'Arthritis treatment specialist Nepal',
-  'Back pain doctor Kathmandu',
-  'Joint replacement surgeon Nepal',
-  'Orthopedic clinic Kathmandu',
-  'Doctor in Nepal',
-  'Medical specialist Nepal',
-  'Healthcare expert Nepal',
-  'Medical consultation Nepal',
-  'Online doctor consultation Nepal',
-  'Nepal healthcare services',
-  'Specialist doctor Kathmandu',
-  'Doctor in Kathmandu',
-  'Bone & Joint Specialist Nepal',
-  'Knee Replacement Surgery Nepal',
-  'Fracture Care Kathmandu',
-  'Arthritis Treatment Nepal',
-  'Back Pain Specialist Nepal',
-];
-
 export const metadata: Metadata = {
   metadataBase: new URL('https://kshiteezpuri.com.np'),
   title: {
-    default: 'Dr. Kshiteez Puri — Orthopedic Surgeon Nepal | Bone & Joint Specialist',
+    default: 'Dr. Kshiteez Puri | Orthopedic Surgeon in Chitwan, Nepal',
     template: '%s | Dr. Kshiteez Puri',
   },
   description:
-    'Dr. Kshiteez Puri — Orthopedic Surgeon in Nepal and Kathmandu. Bone & joint specialist offering knee replacement, hip replacement, sports injury treatment, fracture care, arthritis and back pain management. Consultations available in Kathmandu, Chitwan, and online across Nepal.',
-  keywords: KEYWORDS,
+    'Dr. Kshiteez Puri is an orthopedic surgeon in Bharatpur, Chitwan. He treats knee and hip problems, sports injuries, fractures, arthritis and back pain, and sees patients in Chitwan, Kathmandu and online.',
   authors: [{ name: 'Dr. Kshiteez Puri' }],
   creator: 'Dr. Kshiteez Puri',
   publisher: 'Dr. Kshiteez Puri',
@@ -98,25 +47,25 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    siteName: 'Dr. Kshiteez Puri — Orthopedic Surgeon Nepal',
-    title: 'Dr. Kshiteez Puri — Orthopedic Surgeon Nepal | Bone & Joint Specialist',
+    siteName: 'Dr. Kshiteez Puri',
+    title: 'Dr. Kshiteez Puri | Orthopedic Surgeon in Chitwan, Nepal',
     description:
-      'Orthopedic Surgeon in Nepal. Knee replacement, hip replacement, sports injury treatment, fracture care, arthritis and back pain management.',
+      'Orthopedic surgeon in Chitwan, Nepal. Knee and hip care, sports injuries, fractures, arthritis and back pain.',
     url: 'https://kshiteezpuri.com.np',
     images: [
       {
         url: '/images/dr-kshiteez.png',
         width: 800,
         height: 400,
-        alt: 'Dr. Kshiteez Puri — Orthopedic Surgeon Nepal',
+        alt: 'Dr. Kshiteez Puri',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dr. Kshiteez Puri — Orthopedic Surgeon Nepal',
+    title: 'Dr. Kshiteez Puri | Orthopedic Surgeon in Chitwan, Nepal',
     description:
-      'Orthopedic Surgeon in Nepal specializing in knee replacement, hip replacement, sports injury treatment, fracture care, and arthritis management.',
+      'Orthopedic surgeon in Chitwan, Nepal. Knee and hip care, sports injuries, fractures, arthritis and back pain.',
     images: ['/images/dr-kshiteez.png'],
     creator: '@kshiteez7',
   },
@@ -149,10 +98,6 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
-        <meta name="keywords" content={KEYWORDS.join(', ')} />
-        <meta name="author" content="Dr. Kshiteez Puri" />
-        <meta name="robots" content="index, follow" />
-        <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/favicon.svg" />
       </head>
@@ -167,13 +112,14 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               '@context': 'https://schema.org',
-              '@type': 'MedicalBusiness',
+              '@type': ['MedicalBusiness', 'Physician'],
+              medicalSpecialty: 'Orthopedic',
               '@id': 'https://kshiteezpuri.com.np/#organization',
-              name: 'Dr. Kshiteez Puri — Orthopedic Surgeon',
+              name: 'Dr. Kshiteez Puri',
               url: 'https://kshiteezpuri.com.np',
               logo: 'https://kshiteezpuri.com.np/images/dr-kshiteez.png',
               image: 'https://kshiteezpuri.com.np/images/dr-kshiteez-puri.jpeg',
-              description: 'Orthopedic Surgeon in Nepal providing knee replacement, sports injury treatment, fracture care, arthritis and back pain treatments.',
+              description: 'Orthopedic surgeon in Bharatpur, Chitwan, Nepal.',
               telephone: '+9779866366061',
               email: 'kshiteez_puri@outlook.com',
               address: {
@@ -220,67 +166,10 @@ export default function RootLayout({
               '@type': 'WebSite',
               '@id': 'https://kshiteezpuri.com.np/#website',
               url: 'https://kshiteezpuri.com.np',
-              name: 'Dr. Kshiteez Puri — Orthopedic Surgeon Nepal',
-              description: 'Orthopedic Surgeon in Nepal. Knee replacement, hip replacement, sports injury treatment, fracture care, arthritis and back pain management.',
+              name: 'Dr. Kshiteez Puri',
               publisher: {
                 '@id': 'https://kshiteezpuri.com.np/#organization',
               },
-            }),
-          }}
-        />
-
-        {/* LocalBusiness Schema */}
-        <Script
-          id="localbusiness-jsonld"
-          type="application/ld+json"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'LocalBusiness',
-              '@id': 'https://kshiteezpuri.com.np/#localbusiness',
-              name: 'Dr. Kshiteez Puri Orthopedic Clinic',
-              image: 'https://kshiteezpuri.com.np/images/dr-kshiteez-puri.jpeg',
-              telephone: '+9779866366061',
-              email: 'kshiteez_puri@outlook.com',
-              address: {
-                '@type': 'PostalAddress',
-                streetAddress: 'Bharatpur 44200',
-                addressLocality: 'Chitwan',
-                addressRegion: 'Bagmati',
-                addressCountry: 'NP',
-              },
-              geo: {
-                '@type': 'GeoCoordinates',
-                latitude: 27.6753,
-                longitude: 84.4325,
-              },
-              openingHoursSpecification: [
-                {
-                  '@type': 'OpeningHoursSpecification',
-                  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-                  opens: '09:00',
-                  closes: '17:00',
-                },
-              ],
-              areaServed: ['Kathmandu Valley', 'Chitwan', 'Pokhara', 'Nepal'],
-            }),
-          }}
-        />
-
-        {/* BreadcrumbList Schema (Homepage) */}
-        <Script
-          id="breadcrumb-jsonld"
-          type="application/ld+json"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'BreadcrumbList',
-              '@id': 'https://kshiteezpuri.com.np/#breadcrumb',
-              itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://kshiteezpuri.com.np' },
-              ],
             }),
           }}
         />

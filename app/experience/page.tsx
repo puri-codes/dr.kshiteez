@@ -6,13 +6,12 @@ import { Reveal } from '../../components/Reveal';
 import { Label } from '../../components/Label';
 
 export const metadata: Metadata = {
-  title: 'Experience | Dr. Kshiteez Puri — Orthopedic Surgeon Nepal',
+  title: 'Experience',
   description:
-    'Professional journey of Dr. Kshiteez Puri: Orthopedic specialist trained at Grande International Hospital, NBMS certified, MBBS from Taishan Medical University. Clinical experience in trauma, joint replacement, fracture care, and sports injuries.',
+    'Dr. Kshiteez Puri\'s training and clinical experience in orthopedics, from MBBS to specialist residency at Grande International Hospital.',
   openGraph: {
-    title: 'Experience | Dr. Kshiteez Puri — Orthopedic Surgeon Nepal',
-    description:
-      'Professional journey of Dr. Kshiteez Puri — orthopedic specialist trained at Grande International Hospital, Kathmandu.',
+    title: 'Experience | Dr. Kshiteez Puri',
+    description: 'Dr. Kshiteez Puri\'s training and clinical experience in orthopedics, from MBBS to specialist residency at Grande International Hospital.',
   },
   alternates: {
     canonical: 'https://kshiteezpuri.com.np/experience',
@@ -66,7 +65,7 @@ export default function ExperiencePage() {
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="text-center mb-16">
               <Reveal>
-                <Label className="mb-4">EXPERIENCE — ORTHOPEDIC CARE NEPAL</Label>
+                <Label className="mb-4">Experience</Label>
               </Reveal>
               <Reveal delay={100}>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-[#1a36e8] tracking-tight">

@@ -7,13 +7,12 @@ import Link from 'next/link';
 import { Label } from '../../components/Label';
 
 export const metadata: Metadata = {
-  title: 'Expertise | Dr. Kshiteez Puri — Orthopedic Surgeon Nepal',
+  title: 'Expertise',
   description:
-    'Dr. Kshiteez Puri specializes in orthopedic clinical examination, fracture management, trauma & emergency care, joint replacement, sports injury treatment, and spine care in Nepal.',
+    'What Dr. Kshiteez Puri treats: fractures, trauma and emergency care, joint replacement, sports injuries and spine problems.',
   openGraph: {
-    title: 'Expertise | Dr. Kshiteez Puri — Orthopedic Surgeon Nepal',
-    description:
-      'Comprehensive orthopedic expertise including fracture management, trauma care, joint replacement, sports injury treatment, and spine care in Nepal.',
+    title: 'Expertise | Dr. Kshiteez Puri',
+    description: 'What Dr. Kshiteez Puri treats: fractures, trauma and emergency care, joint replacement, sports injuries and spine problems.',
   },
   alternates: {
     canonical: 'https://kshiteezpuri.com.np/expertise',
@@ -75,7 +74,7 @@ export default function ExpertisePage() {
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="text-center max-w-4xl mx-auto">
               <Reveal>
-                <Label className="mb-4">EXPERTISE — ORTHOPEDIC SURGEON NEPAL</Label>
+                <Label className="mb-4">Expertise</Label>
               </Reveal>
               <Reveal delay={100}>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-[#1a36e8] tracking-tight">

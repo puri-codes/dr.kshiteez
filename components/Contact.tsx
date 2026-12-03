@@ -34,7 +34,7 @@ ${data.get('email') ?? ''}`;
       <div className="container mx-auto px-6 relative z-10 max-w-3xl flex flex-col items-center text-center">
         
         <Reveal>
-          <Label className="mb-6 justify-center">BOOK AN ORTHOPEDIC CONSULTATION</Label>
+          <Label className="mb-6 justify-center">Book a consultation</Label>
         </Reveal>
         
         <Reveal delay={100}>
@@ -43,15 +43,6 @@ ${data.get('email') ?? ''}`;
           </h2>
         </Reveal>
 
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'MedicalBusiness',
-          name: 'Dr. Kshiteez Puri Orthopedic Clinic',
-          description: 'Specialized orthopedic services: knee replacement surgery, hip replacement, sports injury treatment, spine and back pain management, arthritis care and fracture treatment across Kathmandu and Nepal. To schedule an appointment for orthopedic consultation, knee replacement evaluation, sports injury treatment or fracture care, contact the clinic in Kathmandu or request an online doctor consultation across Nepal.',
-          serviceType: ['Orthopedic consultation', 'Knee replacement evaluation', 'Sports injury treatment', 'Fracture care'],
-          areaServed: ['Kathmandu', 'Nepal', 'Online'],
-          telephone: '+9779866366061'
-        }) }} />
 
         <Reveal delay={200} className="w-full">
           <form className="w-full flex flex-col gap-8" onSubmit={handleSubmit}>
