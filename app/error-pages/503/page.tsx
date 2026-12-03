@@ -1,20 +1,17 @@
-import React from 'react';
-import { ErrorPage } from '../../../components/ErrorPage';
 import type { Metadata } from 'next';
+import { ErrorScreen } from '../../../components/ErrorScreen';
 
 export const metadata: Metadata = {
-  title: 'Service Unavailable — Dr. Kshiteez Puri',
-  description: 'The service is temporarily unavailable. Please try again later.',
+  title: 'Temporarily unavailable',
   robots: { index: false, follow: false },
 };
 
-export default function UnavailablePage() {
+export default function Page() {
   return (
-    <ErrorPage
+    <ErrorScreen
       code={503}
-      title="Service Unavailable"
-      message="We are currently performing maintenance or experiencing a temporary issue. Please check back shortly."
-      description="Your patience is appreciated. If the issue persists, feel free to contact us."
+      title="We'll be back shortly."
+      message="The site is temporarily down for maintenance or is too busy. Please try again in a few minutes."
     />
   );
 }

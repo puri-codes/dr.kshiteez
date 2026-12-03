@@ -3,58 +3,53 @@
 import React from 'react';
 import './globals.css';
 
-export default function GlobalError({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+// Replaces the whole layout, so it cannot use the navbar or the site fonts.
+export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   React.useEffect(() => {
     console.error('Fatal error:', error);
   }, [error]);
 
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="robots" content="noindex, nofollow" />
-        <title>Error — Dr. Kshiteez Puri</title>
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <title>Something went wrong | Dr. Kshiteez Puri</title>
+        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
       </head>
-      <body className="min-h-screen bg-white text-[#171717] font-sans selection:bg-[#1a36e8] selection:text-white overflow-x-hidden">
-        <section className="py-24 md:py-32 bg-white min-h-screen flex items-center">
-          <div className="container mx-auto px-6 max-w-4xl text-center">
-            <span
-              className="text-[120px] md:text-[200px] font-bold text-[#1a36e8]/10 leading-none select-none block"
-              aria-hidden="true"
+      <body className="min-h-screen bg-white text-[#171717] font-sans selection:bg-[#1a36e8] selection:text-white">
+        <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-16">
+          <p className="mb-6 flex items-center gap-3 text-base font-medium text-gray-700">
+            <span aria-hidden="true" className="h-px w-8 bg-[#1a36e8]" />
+            Error 500
+          </p>
+          <h1 className="text-5xl md:text-6xl font-medium leading-[1.05] tracking-tight text-[#1a36e8]" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>
+            Something went wrong on our side.
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-600">
+            The site could not load. This is not caused by anything you did. Try again in a moment.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-2">
+            <button
+              type="button"
+              onClick={reset}
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-black px-7 py-3 text-sm font-medium text-white hover:bg-neutral-800"
             >
-              500
-            </span>
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-medium text-[#171717] tracking-tight -mt-6 md:-mt-10 mb-6">
-              Something Went Wrong
-            </h1>
-            <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed mb-10">
-              A critical error occurred. Please try again or return home.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button
-                onClick={reset}
-                className="group inline-flex items-center justify-center gap-3 rounded-full bg-black px-8 py-4 text-sm font-medium text-white transition-all duration-300 hover:bg-neutral-800 hover:scale-105"
-              >
-                Try Again
-                <span className="h-2 w-2 rounded-full bg-white transition-transform duration-300 group-hover:scale-150" />
-              </button>
-              <a
-                href="/"
-                className="inline-flex items-center justify-center rounded-full border border-gray-200 bg-white px-8 py-4 text-sm font-medium text-gray-700 transition-colors hover:border-[#1a36e8]/25 hover:text-[#1a36e8]"
-              >
-                Return Home
-              </a>
-            </div>
+              Try again
+            </button>
+            <a href="/" className="inline-flex min-h-12 items-center text-sm font-medium text-gray-700 underline underline-offset-4 hover:text-[#1a36e8]">
+              Go to the home page
+            </a>
+            <a href="tel:+9779866366061" className="inline-flex min-h-12 items-center text-sm font-medium text-gray-700 underline underline-offset-4 hover:text-[#1a36e8]">
+              Call +977 9866366061
+            </a>
           </div>
-        </section>
+          <p className="mt-10 max-w-xl text-sm leading-relaxed text-gray-500">
+            Hurt and need help now? Please do not wait for this page. Call +977 9866366061 or go to your nearest emergency room.
+          </p>
+          {error.digest && <p className="mt-4 text-xs text-gray-400">Reference: {error.digest}</p>}
+        </main>
       </body>
     </html>
   );

@@ -1,20 +1,17 @@
-import React from 'react';
-import { ErrorPage } from '../../../components/ErrorPage';
 import type { Metadata } from 'next';
+import { ErrorScreen } from '../../../components/ErrorScreen';
 
 export const metadata: Metadata = {
-  title: 'Too Many Requests — Dr. Kshiteez Puri',
-  description: 'You have sent too many requests. Please wait and try again.',
+  title: 'Too many requests',
   robots: { index: false, follow: false },
 };
 
-export default function RateLimitedPage() {
+export default function Page() {
   return (
-    <ErrorPage
+    <ErrorScreen
       code={429}
-      title="Too Many Requests"
-      message="You have sent too many requests in a short period. Please wait a moment before trying again."
-      description="This limit helps us maintain performance and security for all users."
+      title="Too many requests, please slow down."
+      message="Too many requests came from your connection in a short time. Wait a minute, then try again."
     />
   );
 }

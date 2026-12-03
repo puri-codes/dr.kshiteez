@@ -1,66 +1,36 @@
-import React from 'react';
-import Link from 'next/link';
-import { Label } from '../components/Label';
+import type { Metadata } from 'next';
+import { ErrorScreen } from '../components/ErrorScreen';
+import { SuggestedPages } from '../components/SuggestedPages';
+import { services } from '../lib/content/services';
+import { conditions } from '../lib/content/conditions';
+import { symptoms } from '../lib/content/symptoms';
+import { recovery } from '../lib/content/recovery';
+
+export const metadata: Metadata = {
+  title: 'Page not found',
+  robots: { index: false, follow: true },
+};
+
+const pages = [
+  ...Object.entries(services).map(([s, p]) => ({ href: `/services/${s}`, title: p.title })),
+  ...Object.entries(conditions).map(([s, p]) => ({ href: `/conditions/${s}`, title: p.title })),
+  ...Object.entries(symptoms).map(([s, p]) => ({ href: `/symptoms/${s}`, title: p.title })),
+  ...Object.entries(recovery).map(([s, p]) => ({ href: `/recovery/${s}`, title: p.title })),
+  { href: '/blogs', title: 'Blogs' },
+  { href: '/about', title: 'About Dr. Kshiteez Puri' },
+  { href: '/experience', title: 'Experience' },
+  { href: '/faq', title: 'FAQs' },
+  { href: '/contact', title: 'Contact' },
+];
 
 export default function NotFound() {
-  const quickLinks = [
-    { href: '/services', label: 'Services' },
-    { href: '/conditions', label: 'Conditions' },
-    { href: '/symptoms', label: 'Symptoms' },
-    { href: '/recovery', label: 'Recovery' },
-    { href: '/faq', label: 'FAQs' },
-    { href: '/blogs', label: 'Blogs' },
-    { href: '/about', label: 'About' },
-  ];
-
   return (
-    <section className="py-24 md:py-32 bg-white min-h-[80vh] flex items-center">
-      <div className="container mx-auto px-6 max-w-4xl text-center">
-        <span
-          className="text-[120px] md:text-[200px] font-bold text-[#1a36e8]/10 leading-none select-none block"
-          aria-hidden="true"
-        >
-          404
-        </span>
-        <h1 className="text-3xl md:text-5xl lg:text-6xl font-medium text-[#171717] tracking-tight -mt-6 md:-mt-10 mb-6">
-          Page Not Found
-        </h1>
-        <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed mb-3">
-          The page you are looking for does not exist or has been moved.
-        </p>
-        <p className="text-sm text-gray-500 max-w-xl mx-auto mb-10">
-          If you followed a bookmark or link, the page may have been restructured. Use the links below or return home to find what you need.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-          <Link
-            href="/"
-            className="group inline-flex items-center justify-center gap-3 rounded-full bg-black px-8 py-4 text-sm font-medium text-white transition-all duration-300 hover:bg-neutral-800 hover:scale-105"
-          >
-            Return Home
-            <span className="h-2 w-2 rounded-full bg-white transition-transform duration-300 group-hover:scale-150" />
-          </Link>
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center rounded-full border border-gray-200 bg-white px-8 py-4 text-sm font-medium text-gray-700 transition-colors hover:border-[#1a36e8]/25 hover:text-[#1a36e8]"
-          >
-            Contact Us
-          </Link>
-        </div>
-        <div className="border-t border-gray-100 pt-12">
-          <Label className="mb-6">Resources</Label>
-          <nav className="flex flex-wrap justify-center gap-3" aria-label="404 quick links">
-            {quickLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="rounded-full border border-gray-200 bg-white px-5 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:border-[#1a36e8]/25 hover:text-[#1a36e8] hover:bg-[#1a36e8]/5"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      </div>
-    </section>
+    <ErrorScreen
+      code={404}
+      title="This page isn't here."
+      message="The address may have a typo, or the page has moved or been removed."
+      note="Check the address, or pick up from one of the pages below."
+      extra={<SuggestedPages pages={pages} />}
+    />
   );
 }
