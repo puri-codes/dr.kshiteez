@@ -6,11 +6,16 @@ import { Reveal } from '../../components/Reveal';
 import Link from 'next/link';
 import { symptoms } from '../../lib/content/symptoms';
 import { Label } from '../../components/Label';
+import { JsonLd } from '../../components/JsonLd';
+import { breadcrumbLd, pageLd } from '../../lib/seo';
+import { symptoms as ldSource } from '../../lib/content/symptoms';
 
 export const metadata: Metadata = {
   title: 'Symptoms',
   description: 'Common orthopedic symptoms such as knee, hip, shoulder and back pain, and when it is time to see a doctor.',
+  twitter: { card: 'summary_large_image', images: ['/opengraph-image'] },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'Symptoms | Dr. Kshiteez Puri',
     description: 'Common orthopedic symptoms such as knee, hip, shoulder and back pain, and when it is time to see a doctor.',
   },
@@ -54,6 +59,13 @@ export default function SymptomsPage() {
           </div>
         </section>
       </main>
+      <JsonLd
+        data={[
+          breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Symptoms', path: '/symptoms' }]),
+          pageLd({ kind: 'CollectionPage', path: '/symptoms', name: 'Symptoms', description: 'Joint and bone symptoms, their causes and when to see a doctor.', items: Object.entries(ldSource).map(([slug, p]) => ({ name: p.title, path: `/symptoms/${slug}` })) }),
+        ]}
+      />
+
       <Footer />
     </div>
   );

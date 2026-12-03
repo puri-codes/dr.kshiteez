@@ -77,6 +77,15 @@ export const Footer: React.FC = () => {
                 <Link href="/about" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
                   About
                 </Link>
+                <Link href="/experience" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
+                  Experience
+                </Link>
+                <Link href="/expertise" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
+                  Expertise
+                </Link>
+                <Link href="/contact" className="block py-1.5 text-sm text-blue-100/75 hover:text-white transition-colors duration-200">
+                  Contact
+                </Link>
               </nav>
             </div>
           </Reveal>

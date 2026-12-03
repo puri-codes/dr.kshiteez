@@ -1,9 +1,10 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import Script from 'next/script';
 import './globals.css';
 import { Fraunces, Instrument_Sans } from 'next/font/google';
 import { AppShellGate } from '../components/AppShellGate';
+import { JsonLd } from '../components/JsonLd';
+import { ORG_ID, WEBSITE_ID, SITE_URL } from '../lib/seo';
 
 const display = Fraunces({
   subsets: ['latin'],
@@ -19,6 +20,12 @@ const body = Instrument_Sans({
   display: 'swap',
 });
 
+export const viewport: Viewport = {
+  themeColor: '#1a36e8',
+  width: 'device-width',
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://kshiteezpuri.com.np'),
   title: {
@@ -27,7 +34,8 @@ export const metadata: Metadata = {
   },
   description:
     'Dr. Kshiteez Puri is an orthopedic surgeon in Bharatpur, Chitwan. He treats knee and hip problems, sports injuries, fractures, arthritis and back pain, and sees patients in Chitwan, Kathmandu and online.',
-  authors: [{ name: 'Dr. Kshiteez Puri' }],
+  applicationName: 'Dr. Kshiteez Puri',
+  authors: [{ name: 'Dr. Kshiteez Puri', url: 'https://kshiteezpuri.com.np/about' }],
   creator: 'Dr. Kshiteez Puri',
   publisher: 'Dr. Kshiteez Puri',
   formatDetection: {
@@ -52,21 +60,12 @@ export const metadata: Metadata = {
     description:
       'Orthopedic surgeon in Chitwan, Nepal. Knee and hip care, sports injuries, fractures, arthritis and back pain.',
     url: 'https://kshiteezpuri.com.np',
-    images: [
-      {
-        url: '/images/dr-kshiteez.png',
-        width: 800,
-        height: 400,
-        alt: 'Dr. Kshiteez Puri',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Dr. Kshiteez Puri | Orthopedic Surgeon in Chitwan, Nepal',
     description:
       'Orthopedic surgeon in Chitwan, Nepal. Knee and hip care, sports injuries, fractures, arthritis and back pain.',
-    images: ['/images/dr-kshiteez.png'],
     creator: '@kshiteez7',
   },
   other: {
@@ -98,80 +97,99 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/favicon.svg" />
       </head>
       <body className="min-h-screen bg-white text-[#171717] font-sans selection:bg-[#1a36e8] selection:text-white overflow-x-hidden pb-16 md:pb-0">
         <a href="#main-content" className="skip-link">Skip to content</a>
 
-        {/* Organization Schema */}
-        <Script
-          id="organization-jsonld"
-          type="application/ld+json"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
+        <JsonLd
+          data={[
+            {
               '@context': 'https://schema.org',
-              '@type': ['MedicalBusiness', 'Physician'],
-              medicalSpecialty: 'Orthopedic',
-              '@id': 'https://kshiteezpuri.com.np/#organization',
+              '@type': ['Physician', 'MedicalBusiness'],
+              '@id': ORG_ID,
               name: 'Dr. Kshiteez Puri',
-              url: 'https://kshiteezpuri.com.np',
-              logo: 'https://kshiteezpuri.com.np/images/dr-kshiteez.png',
-              image: 'https://kshiteezpuri.com.np/images/dr-kshiteez-puri.jpeg',
-              description: 'Orthopedic surgeon in Bharatpur, Chitwan, Nepal.',
+              alternateName: 'Dr. Kshiteez Puri, Orthopedic Surgeon',
+              url: SITE_URL,
+              logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png`, width: 512, height: 512 },
+              image: `${SITE_URL}/images/dr-kshiteez-puri.jpeg`,
+              description:
+                'Orthopedic surgeon in Bharatpur, Chitwan, Nepal. Knee and hip replacement, sports injuries, fracture care, arthritis and back pain.',
+              jobTitle: 'Orthopedic Surgeon',
+              medicalSpecialty: 'Orthopedic',
               telephone: '+9779866366061',
               email: 'kshiteez_puri@outlook.com',
               address: {
                 '@type': 'PostalAddress',
                 streetAddress: 'Bharatpur 44200',
-                addressLocality: 'Chitwan',
-                addressRegion: 'Bagmati',
+                addressLocality: 'Bharatpur',
+                addressRegion: 'Bagmati Province',
                 addressCountry: 'NP',
               },
-              geo: {
-                '@type': 'GeoCoordinates',
-                latitude: 27.6753,
-                longitude: 84.4325,
+              geo: { '@type': 'GeoCoordinates', latitude: 27.6753, longitude: 84.4325 },
+              hasMap: 'https://maps.app.goo.gl/ksx2PhYvu8b7TEay9',
+              openingHours: 'Mo-Fr 09:00-17:00',
+              areaServed: [
+                { '@type': 'City', name: 'Bharatpur' },
+                { '@type': 'AdministrativeArea', name: 'Chitwan' },
+                { '@type': 'City', name: 'Kathmandu' },
+                { '@type': 'Country', name: 'Nepal' },
+              ],
+              knowsAbout: [
+                'Knee replacement',
+                'Hip replacement',
+                'Sports injuries',
+                'Fracture management',
+                'Arthritis',
+                'Arthroscopy',
+                'Trauma care',
+                'Spine and back pain',
+              ],
+              alumniOf: [
+                { '@type': 'CollegeOrUniversity', name: 'Taishan Medical University' },
+                { '@type': 'Organization', name: 'Grande International Hospital' },
+              ],
+              hasCredential: [
+                {
+                  '@type': 'EducationalOccupationalCredential',
+                  name: 'MBBS',
+                  credentialCategory: 'degree',
+                  recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Taishan Medical University' },
+                },
+                {
+                  '@type': 'EducationalOccupationalCredential',
+                  name: 'National Board of Medical Specialist (NBMS) in Orthopedics',
+                  credentialCategory: 'certification',
+                },
+              ],
+              availableService: [
+                { '@type': 'MedicalProcedure', name: 'Knee replacement surgery', url: `${SITE_URL}/services/knee-replacement` },
+                { '@type': 'MedicalProcedure', name: 'Hip replacement surgery', url: `${SITE_URL}/services/hip-replacement` },
+                { '@type': 'MedicalTherapy', name: 'Sports injury treatment', url: `${SITE_URL}/services/sports-injury-treatment` },
+                { '@type': 'MedicalProcedure', name: 'Fracture management', url: `${SITE_URL}/services/fracture-management` },
+                { '@type': 'MedicalProcedure', name: 'Arthroscopy', url: `${SITE_URL}/services/arthroscopy` },
+              ],
+              contactPoint: {
+                '@type': 'ContactPoint',
+                contactType: 'appointments',
+                telephone: '+9779866366061',
+                email: 'kshiteez_puri@outlook.com',
               },
               sameAs: [
                 'https://www.linkedin.com/in/dr-kshiteez-puri-9044a6251/',
                 'https://www.instagram.com/kshiteez7/',
                 'https://facebook.com/kshiteez2',
               ],
-              serviceType: [
-                'Knee replacement',
-                'Hip replacement',
-                'Sports injury treatment',
-                'Fracture care',
-                'Arthritis management',
-                'Back pain treatment',
-                'Spine care',
-              ],
-              areaServed: ['Kathmandu', 'Chitwan', 'Lalitpur', 'Pokhara', 'Nepal', 'Online'],
-              hasMap: 'https://maps.app.goo.gl/ksx2PhYvu8b7TEay9',
-              openingHours: 'Mo-Fr 09:00-17:00',
-            }),
-          }}
-        />
-
-        {/* WebSite Schema */}
-        <Script
-          id="website-jsonld"
-          type="application/ld+json"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
+            },
+            {
               '@context': 'https://schema.org',
               '@type': 'WebSite',
-              '@id': 'https://kshiteezpuri.com.np/#website',
-              url: 'https://kshiteezpuri.com.np',
+              '@id': WEBSITE_ID,
+              url: SITE_URL,
               name: 'Dr. Kshiteez Puri',
-              publisher: {
-                '@id': 'https://kshiteezpuri.com.np/#organization',
-              },
-            }),
-          }}
+              inLanguage: 'en',
+              publisher: { '@id': ORG_ID },
+            },
+          ]}
         />
 
         <AppShellGate>

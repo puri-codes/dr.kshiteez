@@ -9,7 +9,9 @@ export const metadata: Metadata = {
   title: 'Work & Projects | Dr. Kshiteez Puri',
   description:
     'Selected design and development projects by Dr. Kshiteez Puri, showcasing expertise in user-centric digital products bridging complex problems with elegant interface solutions.',
+  twitter: { card: 'summary_large_image', images: ['/opengraph-image'] },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'Work & Projects | Dr. Kshiteez Puri',
     description:
       'Selected design and development projects by Dr. Kshiteez Puri.',

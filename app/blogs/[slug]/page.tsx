@@ -4,6 +4,10 @@ import { Navbar } from '../../../components/Navbar';
 import { Footer } from '../../../components/Footer';
 import { ShareButtons } from '../../../components/ShareButtons';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { JsonLd } from '../../../components/JsonLd';
+import { RelatedLinks } from '../../../components/RelatedLinks';
+import { ORG_ID, SITE_URL, abs, breadcrumbLd } from '../../../lib/seo';
 import { sanitizeRichHtml } from '../../../lib/sanitize';
 
 // Cached and refreshed at most once a minute; admin saves refresh it immediately.
@@ -22,19 +26,27 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
     return { title: 'Blog not found', description: 'Blog post not found.' };
   }
 
+  const title = post.seoTitle || post.title;
+  const description = post.seoDescription || post.summary;
+  const image = post.bannerImageUrl || post.imageUrl || '/images/blog.jpg';
+  const url = post.canonicalUrl || `${SITE_URL}/blogs/${post.slug}`;
+
   return {
-    title: `${post.seoTitle || post.title} | Dr. Kshiteez Puri`,
-    description: post.seoDescription || post.summary,
-    keywords: post.seoKeywords.split(',').map((keyword) => keyword.trim()),
-    alternates: post.canonicalUrl ? { canonical: post.canonicalUrl } : undefined,
+    title,
+    description,
+    alternates: { canonical: url },
     robots: post.metaRobots,
     openGraph: {
-      title: post.seoTitle || post.title,
-      description: post.seoDescription || post.summary,
-      images: post.bannerImageUrl ? [{ url: post.bannerImageUrl, alt: post.title }] : undefined,
+      title,
+      description,
       type: 'article',
-      url: post.canonicalUrl || undefined,
+      url,
+      publishedTime: post.publishedAt || post.createdAt,
+      modifiedTime: post.updatedAt,
+      authors: ['Dr. Kshiteez Puri'],
+      images: [{ url: image, alt: post.title }],
     },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
   };
 }
 
@@ -42,23 +54,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug);
 
-  if (!post) {
-    return (
-      <div className="min-h-screen bg-white text-[#171717] font-sans selection:bg-[#1a36e8] selection:text-white">
-        <Navbar />
-        <div className="container mx-auto px-6 py-32 text-center max-w-xl">
-          <h1 className="text-4xl font-semibold text-[#1a36e8] tracking-tight">Post not found</h1>
-          <p className="mt-4 text-gray-500 leading-relaxed">The requested blog post does not exist or has been unpublished.</p>
-          <div className="mt-8">
-            <Link href="/blogs" className="inline-flex items-center gap-2 bg-[#1a36e8] text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-[#1226c7] transition-all">
-              &larr; Back to Blogs
-            </Link>
-          </div>
-        </div>
-        <Footer />
-      </div>
-    );
-  }
+  if (!post) notFound();
 
   const formattedDate = post.publishedAt
     ? new Date(post.publishedAt).toLocaleDateString('en-US', {
@@ -206,13 +202,13 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
                   <div className="h-12 w-12 rounded-full overflow-hidden border border-gray-200 flex-shrink-0">
                     <img
                       src="/images/dr-kshiteez-puri.jpeg"
-                      alt="Dr. Kshiteez Puri — Orthopedic Surgeon Nepal"
+                      alt="Dr. Kshiteez Puri"
                       className="h-full w-full object-cover"
                     />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-gray-900 leading-tight">
-                      Dr. Kshiteez Puri
+                      <Link href="/about" className="hover:text-[#1a36e8] transition-colors">Dr. Kshiteez Puri</Link>
                     </h4>
                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider block">
                       Orthopedic Surgeon
@@ -220,7 +216,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
                   </div>
                 </div>
                 <p className="text-xs text-gray-600 leading-relaxed font-normal">
-                  Orthopedic Surgeon in Nepal specializing in joint replacement, sports injury treatments, and advanced fracture care.
+                  Orthopedic surgeon in Chitwan. Joint replacement, sports injuries and fracture care.
                 </p>
               </div>
             </div>
@@ -228,35 +224,39 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
         </div>
       </main>
 
-      {/* Article Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+      <RelatedLinks
+        heading="Related care"
+        links={[
+          { href: '/services', label: 'Orthopedic services', note: 'What I treat' },
+          { href: '/conditions', label: 'Conditions explained', note: 'Causes and treatment' },
+          { href: '/recovery', label: 'Recovery guides', note: 'After surgery or injury' },
+          { href: '/contact', label: 'Book a consultation', note: 'Bharatpur, Chitwan' },
+        ]}
+      />
+
+      <JsonLd
+        data={[
+          {
             '@context': 'https://schema.org',
-            '@type': 'Article',
+            '@type': 'BlogPosting',
+            '@id': `${SITE_URL}/blogs/${post.slug}#article`,
             headline: post.title,
             description: post.summary,
-            image: post.bannerImageUrl || post.imageUrl || 'https://kshiteezpuri.com.np/images/blog.jpg',
+            image: abs(post.bannerImageUrl || post.imageUrl || '/images/blog.jpg'),
             datePublished: post.publishedAt || post.createdAt,
             dateModified: post.updatedAt,
-            author: {
-              '@type': 'Person',
-              name: 'Dr. Kshiteez Puri',
-              url: 'https://kshiteezpuri.com.np/about',
-              jobTitle: 'Orthopedic Surgeon',
-            },
-            publisher: {
-              '@type': 'Person',
-              name: 'Dr. Kshiteez Puri',
-              url: 'https://kshiteezpuri.com.np',
-            },
-            mainEntityOfPage: {
-              '@type': 'WebPage',
-              '@id': `https://kshiteezpuri.com.np/blogs/${post.slug}`,
-            },
-          }),
-        }}
+            inLanguage: 'en',
+            articleSection: post.category || undefined,
+            author: { '@id': ORG_ID },
+            publisher: { '@id': ORG_ID },
+            mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/blogs/${post.slug}` },
+          },
+          breadcrumbLd([
+            { name: 'Home', path: '/' },
+            { name: 'Blogs', path: '/blogs' },
+            { name: post.title, path: `/blogs/${post.slug}` },
+          ]),
+        ]}
       />
 
       <Footer />

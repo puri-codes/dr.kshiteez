@@ -4,12 +4,16 @@ import { Navbar } from '../../components/Navbar';
 import { Footer } from '../../components/Footer';
 import { Reveal } from '../../components/Reveal';
 import { Label } from '../../components/Label';
+import { JsonLd } from '../../components/JsonLd';
+import { breadcrumbLd, pageLd } from '../../lib/seo';
 
 export const metadata: Metadata = {
   title: 'Experience',
   description:
     'Dr. Kshiteez Puri\'s training and clinical experience in orthopedics, from MBBS to specialist residency at Grande International Hospital.',
+  twitter: { card: 'summary_large_image', images: ['/opengraph-image'] },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'Experience | Dr. Kshiteez Puri',
     description: 'Dr. Kshiteez Puri\'s training and clinical experience in orthopedics, from MBBS to specialist residency at Grande International Hospital.',
   },
@@ -119,24 +123,11 @@ export default function ExperiencePage() {
         </section>
       </main>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'Physician',
-            name: 'Dr. Kshiteez Puri',
-            medicalSpecialty: 'Orthopedics',
-            description: 'Clinical and surgical experience in orthopedic practice, trauma and fracture care, joint replacement and sports injury management in Kathmandu and across Nepal.',
-            url: 'https://kshiteezpuri.com.np/experience',
-            knowsAbout: ['Knee Replacement', 'Hip Replacement', 'Fracture Management', 'Sports Injury Treatment', 'Arthroscopic Surgery'],
-            hasCredential: [
-              { '@type': 'EducationalOccupationalCredential', credentialCategory: 'MBBS', name: 'Bachelor of Medicine, Bachelor of Surgery', educationalInstitution: 'Taishan Medical University' },
-              { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Specialist', name: 'NBMS Orthopedics', educationalInstitution: 'Grande International Hospital' },
-            ],
-            worksFor: { '@type': 'Hospital', name: 'Grande International Hospital', location: 'Kathmandu, Nepal' },
-          }),
-        }}
+      <JsonLd
+        data={[
+          breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Experience', path: '/experience' }]),
+          pageLd({ kind: 'WebPage', path: '/experience', name: 'Experience', description: 'Clinical training and surgical experience of Dr. Kshiteez Puri.' }),
+        ]}
       />
 
       <Footer />

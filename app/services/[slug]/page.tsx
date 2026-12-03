@@ -5,11 +5,20 @@ import { Navbar } from '../../../components/Navbar';
 import { Footer } from '../../../components/Footer';
 import { Reveal } from '../../../components/Reveal';
 import Link from 'next/link';
+import { JsonLd } from '../../../components/JsonLd';
+import { RelatedLinks, buildRelated } from '../../../components/RelatedLinks';
+import { breadcrumbLd, faqLd, medicalPageLd } from '../../../lib/seo';
 import { services } from '../../../lib/content/services';
 import { Label } from '../../../components/Label';
 
 interface Props {
   params: Promise<{ slug: string }>;
+}
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return Object.keys(services).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -21,7 +30,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: service.metaTitle,
     description: service.metaDescription,
     alternates: { canonical: `https://kshiteezpuri.com.np/services/${slug}` },
+    twitter: { card: 'summary_large_image', images: ['/opengraph-image'] },
     openGraph: {
+      images: ['/opengraph-image'],
       title: service.metaTitle,
       description: service.metaDescription,
     },
@@ -273,24 +284,11 @@ export default async function ServicePage({ params }: Props) {
             </div>
           </div>
 
-          {/* FAQ Schema */}
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                '@context': 'https://schema.org',
-                '@type': 'FAQPage',
-                mainEntity: service.faqs.map((faq) => ({
-                  '@type': 'Question',
-                  name: faq.q,
-                  acceptedAnswer: { '@type': 'Answer', text: faq.a },
-                })),
-              }),
-            }}
-          />
         </section>
 
         {/* CTA */}
+        <RelatedLinks links={buildRelated('service', slug, service)} />
+
         <section className="py-16 md:py-24 bg-brand-light">
           <div className="container mx-auto px-6 max-w-4xl text-center">
             <Reveal>
@@ -320,23 +318,14 @@ export default async function ServicePage({ params }: Props) {
         </section>
       </main>
 
-      {/* Service Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'MedicalProcedure',
-            name: service.title,
-            description: service.summary,
-            relevantSpecialty: 'Orthopedics',
-            bodyLocation: ['Knee', 'Hip', 'Shoulder', 'Spine'],
-            howPerformed: service.sections[0]?.content[0] || '',
-            followUp: service.recovery,
-          }),
-        }}
-      />
 
+      <JsonLd
+        data={[
+          breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }, { name: service.title, path: `/services/${slug}` }]),
+          medicalPageLd({ path: `/services/${slug}`, name: service.h1, description: service.metaDescription, about: service.title }),
+          faqLd(service.faqs),
+        ]}
+      />
       <Footer />
     </div>
   );

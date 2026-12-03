@@ -6,11 +6,16 @@ import { Reveal } from '../../components/Reveal';
 import Link from 'next/link';
 import { conditions } from '../../lib/content/conditions';
 import { Label } from '../../components/Label';
+import { JsonLd } from '../../components/JsonLd';
+import { breadcrumbLd, pageLd } from '../../lib/seo';
+import { conditions as ldSource } from '../../lib/content/conditions';
 
 export const metadata: Metadata = {
   title: 'Conditions',
   description: 'Orthopedic conditions Dr. Kshiteez Puri treats, including osteoarthritis, ACL and meniscus tears and frozen shoulder.',
+  twitter: { card: 'summary_large_image', images: ['/opengraph-image'] },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'Conditions | Dr. Kshiteez Puri',
     description: 'Orthopedic conditions Dr. Kshiteez Puri treats, including osteoarthritis, ACL and meniscus tears and frozen shoulder.',
   },
@@ -54,6 +59,13 @@ export default function ConditionsPage() {
           </div>
         </section>
       </main>
+      <JsonLd
+        data={[
+          breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Conditions', path: '/conditions' }]),
+          pageLd({ kind: 'CollectionPage', path: '/conditions', name: 'Conditions', description: 'Orthopedic conditions explained by Dr. Kshiteez Puri.', items: Object.entries(ldSource).map(([slug, p]) => ({ name: p.title, path: `/conditions/${slug}` })) }),
+        ]}
+      />
+
       <Footer />
     </div>
   );

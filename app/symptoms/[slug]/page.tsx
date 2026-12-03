@@ -5,6 +5,8 @@ import { Navbar } from '../../../components/Navbar';
 import { Footer } from '../../../components/Footer';
 import { Reveal } from '../../../components/Reveal';
 import Link from 'next/link';
+import { JsonLd } from '../../../components/JsonLd';
+import { breadcrumbLd, faqLd, medicalPageLd } from '../../../lib/seo';
 import { symptoms } from '../../../lib/content/symptoms';
 import { services } from '../../../lib/content/services';
 import { conditions } from '../../../lib/content/conditions';
@@ -12,6 +14,12 @@ import { Label } from '../../../components/Label';
 
 interface Props {
   params: Promise<{ slug: string }>;
+}
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return Object.keys(symptoms).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -22,7 +30,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: symptom.metaTitle,
     description: symptom.metaDescription,
     alternates: { canonical: `https://kshiteezpuri.com.np/symptoms/${slug}` },
-    openGraph: { title: symptom.metaTitle, description: symptom.metaDescription },
+    twitter: { card: 'summary_large_image', images: ['/opengraph-image'] },
+    openGraph: {
+      images: ['/opengraph-image'], title: symptom.metaTitle, description: symptom.metaDescription },
   };
 }
 
@@ -162,6 +172,13 @@ export default async function SymptomPage({ params }: Props) {
           </div>
         </section>
       </main>
+      <JsonLd
+        data={[
+          breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Symptoms', path: '/symptoms' }, { name: symptom.title, path: `/symptoms/${slug}` }]),
+          medicalPageLd({ path: `/symptoms/${slug}`, name: symptom.h1, description: symptom.metaDescription, about: symptom.title }),
+          faqLd(symptom.faqs),
+        ]}
+      />
       <Footer />
     </div>
   );

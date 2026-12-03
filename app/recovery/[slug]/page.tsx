@@ -5,12 +5,21 @@ import { Navbar } from '../../../components/Navbar';
 import { Footer } from '../../../components/Footer';
 import { Reveal } from '../../../components/Reveal';
 import Link from 'next/link';
+import { JsonLd } from '../../../components/JsonLd';
+import { RelatedLinks, buildRelated } from '../../../components/RelatedLinks';
+import { breadcrumbLd, faqLd, medicalPageLd } from '../../../lib/seo';
 import { recovery } from '../../../lib/content/recovery';
 import { services } from '../../../lib/content/services';
 import { Label } from '../../../components/Label';
 
 interface Props {
   params: Promise<{ slug: string }>;
+}
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return Object.keys(recovery).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -21,7 +30,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: page.metaTitle,
     description: page.metaDescription,
     alternates: { canonical: `https://kshiteezpuri.com.np/recovery/${slug}` },
-    openGraph: { title: page.metaTitle, description: page.metaDescription },
+    twitter: { card: 'summary_large_image', images: ['/opengraph-image'] },
+    openGraph: {
+      images: ['/opengraph-image'], title: page.metaTitle, description: page.metaDescription },
   };
 }
 
@@ -129,14 +140,9 @@ export default async function RecoveryDetailPage({ params }: Props) {
               ))}
             </div>
           </div>
-          <script type="application/ld+json" dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'FAQPage',
-              mainEntity: page.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-            }),
-          }} />
         </section>
+
+        <RelatedLinks links={buildRelated('recovery', slug, page)} />
 
         <section className="py-16 md:py-24 bg-brand-light">
           <div className="container mx-auto px-6 max-w-4xl text-center">
@@ -154,6 +160,13 @@ export default async function RecoveryDetailPage({ params }: Props) {
           </div>
         </section>
       </main>
+      <JsonLd
+        data={[
+          breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Recovery', path: '/recovery' }, { name: page.title, path: `/recovery/${slug}` }]),
+          medicalPageLd({ path: `/recovery/${slug}`, name: page.h1, description: page.metaDescription, about: page.title }),
+          faqLd(page.faqs),
+        ]}
+      />
       <Footer />
     </div>
   );

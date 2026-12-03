@@ -5,12 +5,16 @@ import { Footer } from '../../components/Footer';
 import { Reveal } from '../../components/Reveal';
 import Link from 'next/link';
 import { Label } from '../../components/Label';
+import { JsonLd } from '../../components/JsonLd';
+import { breadcrumbLd, pageLd } from '../../lib/seo';
 
 export const metadata: Metadata = {
   title: 'Expertise',
   description:
     'What Dr. Kshiteez Puri treats: fractures, trauma and emergency care, joint replacement, sports injuries and spine problems.',
+  twitter: { card: 'summary_large_image', images: ['/opengraph-image'] },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'Expertise | Dr. Kshiteez Puri',
     description: 'What Dr. Kshiteez Puri treats: fractures, trauma and emergency care, joint replacement, sports injuries and spine problems.',
   },
@@ -205,24 +209,11 @@ export default function ExpertisePage() {
         </section>
       </main>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'MedicalBusiness',
-            name: 'Dr. Kshiteez Puri Orthopedic Services',
-            description: 'Specialized orthopedic services: knee replacement surgery, hip replacement, sports injury treatment, spine and back pain management, arthritis care and fracture treatment across Kathmandu and Nepal.',
-            url: 'https://kshiteezpuri.com.np/expertise',
-            serviceType: ['Knee replacement surgery', 'Hip replacement', 'Sports injury treatment', 'Spine and back pain management', 'Arthritis care', 'Fracture treatment'],
-            areaServed: ['Kathmandu', 'Nepal'],
-            provider: {
-              '@type': 'Physician',
-              name: 'Dr. Kshiteez Puri',
-              medicalSpecialty: 'Orthopedics',
-            },
-          }),
-        }}
+      <JsonLd
+        data={[
+          breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Expertise', path: '/expertise' }]),
+          pageLd({ kind: 'WebPage', path: '/expertise', name: 'Expertise', description: 'Areas of orthopedic practice: examination, fracture management and trauma care.' }),
+        ]}
       />
 
       <Footer />

@@ -14,7 +14,6 @@ const PUBLIC_PATHS = [
   '/symptoms',
   '/recovery',
   '/faq',
-  '/patient-guides',
 ];
 
 export function middleware(request: NextRequest) {

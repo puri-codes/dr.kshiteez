@@ -6,11 +6,16 @@ import { Reveal } from '../../components/Reveal';
 import Link from 'next/link';
 import { recovery } from '../../lib/content/recovery';
 import { Label } from '../../components/Label';
+import { JsonLd } from '../../components/JsonLd';
+import { breadcrumbLd, pageLd } from '../../lib/seo';
+import { recovery as ldSource } from '../../lib/content/recovery';
 
 export const metadata: Metadata = {
   title: 'Recovery guides',
   description: 'Recovery guides for after surgery, rehabilitation and fracture healing.',
+  twitter: { card: 'summary_large_image', images: ['/opengraph-image'] },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'Recovery guides | Dr. Kshiteez Puri',
     description: 'Recovery guides for after surgery, rehabilitation and fracture healing.',
   },
@@ -54,6 +59,13 @@ export default function RecoveryPage() {
           </div>
         </section>
       </main>
+      <JsonLd
+        data={[
+          breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Recovery', path: '/recovery' }]),
+          pageLd({ kind: 'CollectionPage', path: '/recovery', name: 'Recovery', description: 'Recovery guides for orthopedic surgery and injuries.', items: Object.entries(ldSource).map(([slug, p]) => ({ name: p.title, path: `/recovery/${slug}` })) }),
+        ]}
+      />
+
       <Footer />
     </div>
   );

@@ -5,12 +5,17 @@ import { Footer } from '../../components/Footer';
 import { Reveal } from '../../components/Reveal';
 import Link from 'next/link';
 import { Label } from '../../components/Label';
+import { JsonLd } from '../../components/JsonLd';
+import { breadcrumbLd, pageLd } from '../../lib/seo';
+import { services as ldSource } from '../../lib/content/services';
 
 export const metadata: Metadata = {
   title: 'Services',
   description:
     'Orthopedic services from Dr. Kshiteez Puri: knee and hip replacement, sports injuries, fractures, arthritis, spine care and arthroscopic surgery.',
+  twitter: { card: 'summary_large_image', images: ['/opengraph-image'] },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'Services | Dr. Kshiteez Puri',
     description: 'Orthopedic services from Dr. Kshiteez Puri: knee and hip replacement, sports injuries, fractures, arthritis, spine care and arthroscopic surgery.',
   },
@@ -188,24 +193,11 @@ export default function ServicesPage() {
         </section>
       </main>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'MedicalBusiness',
-            name: 'Dr. Kshiteez Puri Orthopedic Services',
-            description: 'Comprehensive orthopedic services in Nepal: knee replacement, hip replacement, sports injury treatment, fracture management, arthritis care, spine treatment, and arthroscopic surgery.',
-            url: 'https://kshiteezpuri.com.np/services',
-            serviceType: servicesList.map(s => s.title),
-            areaServed: ['Kathmandu', 'Chitwan', 'Nepal'],
-            provider: {
-              '@type': 'Physician',
-              name: 'Dr. Kshiteez Puri',
-              medicalSpecialty: 'Orthopedics',
-            },
-          }),
-        }}
+      <JsonLd
+        data={[
+          breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }]),
+          pageLd({ kind: 'CollectionPage', path: '/services', name: 'Services', description: 'Orthopedic services offered by Dr. Kshiteez Puri.', items: Object.entries(ldSource).map(([slug, p]) => ({ name: p.title, path: `/services/${slug}` })) }),
+        ]}
       />
 
       <Footer />

@@ -34,6 +34,11 @@ const nextConfig = {
 
     return redirects;
   },
+  async rewrites() {
+    return [
+      { source: '/:type(services|conditions|symptoms|recovery)/:slug.md', destination: '/md/:type/:slug' },
+    ];
+  },
   async headers() {
     return [
       {

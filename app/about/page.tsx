@@ -5,12 +5,16 @@ import { Footer } from '../../components/Footer';
 import { Reveal } from '../../components/Reveal';
 import Link from 'next/link';
 import { Label } from '../../components/Label';
+import { JsonLd } from '../../components/JsonLd';
+import { breadcrumbLd, pageLd } from '../../lib/seo';
 
 export const metadata: Metadata = {
   title: 'About',
   description:
     'Dr. Kshiteez Puri is an orthopedic surgeon in Chitwan, Nepal, with specialist training at Grande International Hospital (NBMS). His focus is joint replacement, fractures, sports injuries and spine care.',
+  twitter: { card: 'summary_large_image', images: ['/opengraph-image'] },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'About | Dr. Kshiteez Puri',
     description: 'Dr. Kshiteez Puri is an orthopedic surgeon in Chitwan, Nepal, with specialist training at Grande International Hospital (NBMS). His focus is joint replacement, fractures, sports injuries and spine care.',
   },
@@ -270,40 +274,11 @@ export default function AboutPage() {
         </section>
       </main>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'Physician',
-            name: 'Dr. Kshiteez Puri',
-            medicalSpecialty: 'Orthopedics',
-            description: 'Orthopedic Surgeon in Nepal with specialist training from Grande International Hospital and NBMS. Expertise in joint replacement, fracture care, sports injuries, and spine care.',
-            url: 'https://kshiteezpuri.com.np/about',
-            image: 'https://kshiteezpuri.com.np/images/dr-kshiteez-puri.jpeg',
-            telephone: '+9779866366061',
-            email: 'kshiteez_puri@outlook.com',
-            address: {
-              '@type': 'PostalAddress',
-              addressLocality: 'Bharatpur 44200, Chitwan',
-              addressCountry: 'NP',
-            },
-            qualification: [
-              { '@type': 'EducationalOccupationalCredential', credentialCategory: 'MBBS', name: 'Bachelor of Medicine, Bachelor of Surgery', educationalInstitution: 'Taishan Medical University' },
-              { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Specialist', name: 'National Board of Medical Specialist in Orthopedics' },
-            ],
-            knowsAbout: [
-              'Knee Replacement', 'Hip Replacement', 'Fracture Management', 'Sports Injury Treatment',
-              'Arthroscopic Surgery', 'Arthritis Management', 'Spine Care', 'Trauma Surgery',
-            ],
-            areaServed: ['Kathmandu', 'Lalitpur', 'Pokhara', 'Chitwan', 'Nepal'],
-            sameAs: [
-              'https://www.linkedin.com/in/dr-kshiteez-puri-9044a6251/',
-              'https://www.instagram.com/kshiteez7/',
-              'https://facebook.com/kshiteez2',
-            ],
-          }),
-        }}
+      <JsonLd
+        data={[
+          breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]),
+          pageLd({ kind: 'AboutPage', path: '/about', name: 'About Dr. Kshiteez Puri', description: 'Qualifications, training and approach of orthopedic surgeon Dr. Kshiteez Puri.' }),
+        ]}
       />
 
       <Footer />

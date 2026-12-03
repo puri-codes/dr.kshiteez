@@ -5,12 +5,21 @@ import { Navbar } from '../../../components/Navbar';
 import { Footer } from '../../../components/Footer';
 import { Reveal } from '../../../components/Reveal';
 import Link from 'next/link';
+import { JsonLd } from '../../../components/JsonLd';
+import { RelatedLinks, buildRelated } from '../../../components/RelatedLinks';
+import { breadcrumbLd, faqLd, medicalPageLd } from '../../../lib/seo';
 import { conditions } from '../../../lib/content/conditions';
 import { services } from '../../../lib/content/services';
 import { Label } from '../../../components/Label';
 
 interface Props {
   params: Promise<{ slug: string }>;
+}
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return Object.keys(conditions).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -21,7 +30,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: condition.metaTitle,
     description: condition.metaDescription,
     alternates: { canonical: `https://kshiteezpuri.com.np/conditions/${slug}` },
-    openGraph: { title: condition.metaTitle, description: condition.metaDescription },
+    twitter: { card: 'summary_large_image', images: ['/opengraph-image'] },
+    openGraph: {
+      images: ['/opengraph-image'], title: condition.metaTitle, description: condition.metaDescription },
   };
 }
 
@@ -146,14 +157,9 @@ export default async function ConditionPage({ params }: Props) {
               ))}
             </div>
           </div>
-          <script type="application/ld+json" dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'FAQPage',
-              mainEntity: condition.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-            }),
-          }} />
         </section>
+
+        <RelatedLinks links={buildRelated('condition', slug, condition)} />
 
         <section className="py-16 md:py-24 bg-brand-light">
           <div className="container mx-auto px-6 max-w-4xl text-center">
@@ -171,6 +177,13 @@ export default async function ConditionPage({ params }: Props) {
           </div>
         </section>
       </main>
+      <JsonLd
+        data={[
+          breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Conditions', path: '/conditions' }, { name: condition.title, path: `/conditions/${slug}` }]),
+          medicalPageLd({ path: `/conditions/${slug}`, name: condition.h1, description: condition.metaDescription, about: condition.title }),
+          faqLd(condition.faqs),
+        ]}
+      />
       <Footer />
     </div>
   );

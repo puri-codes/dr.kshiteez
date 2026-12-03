@@ -3,12 +3,16 @@ import React from 'react';
 import { Navbar } from '../../components/Navbar';
 import { Footer } from '../../components/Footer';
 import { Contact } from '../../components/Contact';
+import { JsonLd } from '../../components/JsonLd';
+import { breadcrumbLd, pageLd } from '../../lib/seo';
 
 export const metadata: Metadata = {
   title: 'Contact',
   description:
     'Book an appointment with Dr. Kshiteez Puri in Bharatpur, Chitwan. Call +977 9866366061 or email kshiteez_puri@outlook.com.',
+  twitter: { card: 'summary_large_image', images: ['/opengraph-image'] },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'Contact | Dr. Kshiteez Puri',
     description: 'Book an appointment with Dr. Kshiteez Puri in Bharatpur, Chitwan. Call +977 9866366061 or email kshiteez_puri@outlook.com.',
   },
@@ -68,6 +72,13 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      <JsonLd
+        data={[
+          breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]),
+          pageLd({ kind: 'ContactPage', path: '/contact', name: 'Contact', description: 'Book an appointment with Dr. Kshiteez Puri in Bharatpur, Chitwan.' }),
+        ]}
+      />
 
       <Footer />
     </div>

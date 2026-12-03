@@ -5,11 +5,15 @@ import { Footer } from '../../components/Footer';
 import { Reveal } from '../../components/Reveal';
 import Link from 'next/link';
 import { Label } from '../../components/Label';
+import { JsonLd } from '../../components/JsonLd';
+import { breadcrumbLd, pageLd } from '../../lib/seo';
 
 export const metadata: Metadata = {
   title: 'FAQs',
   description: 'Answers to common questions about orthopedic surgery, knee and hip replacement, fractures, sports injuries and recovery.',
+  twitter: { card: 'summary_large_image', images: ['/opengraph-image'] },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'FAQs | Dr. Kshiteez Puri',
     description: 'Answers to common questions about orthopedic surgery, knee and hip replacement, fractures, sports injuries and recovery.',
   },
@@ -137,6 +141,13 @@ export default function FAQPage() {
           </div>
         </section>
       </main>
+      <JsonLd
+        data={[
+          breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'FAQs', path: '/faq' }]),
+          pageLd({ kind: 'WebPage', path: '/faq', name: 'Frequently asked questions', description: 'Answers to common questions about orthopedic care and treatment.' }),
+        ]}
+      />
+
       <Footer />
     </div>
   );
